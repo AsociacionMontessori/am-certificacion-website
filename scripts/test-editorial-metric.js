@@ -23,3 +23,24 @@ assert.equal(editorialMetric(landing, "view_program", { search, optedOut: true }
 assert.equal(editorialMetric("/inscripcion/", "view_program", { search }), null)
 assert.deepEqual(editorialMetric(landing, "click_whatsapp", { search }), editorialMetric(landing, "click_whatsapp"))
 console.log("Editorial campaign whitelist passed")
+
+const { editorialBrowserMetric } = require("../src/utils/editorialBrowserMetric")
+const { CONSENT_KEY } = require("../src/utils/analyticsConsent")
+let choice = "granted"
+const runtime = {
+  location: { origin: "https://certificacionmontessori.com", pathname: landing, search },
+  navigator: {},
+  localStorage: { getItem: k => k === CONSENT_KEY ? choice : null },
+}
+assert.deepEqual(editorialBrowserMetric(runtime, "view_program"), { ...base, campaign: "guia_montessori" })
+for (const denied of ["denied", null]) {
+  choice = denied
+  assert.equal(editorialBrowserMetric({ ...runtime }, "view_program"), null)
+}
+choice = "granted"
+for (const navigator of [{ globalPrivacyControl: true }, { doNotTrack: "1" }]) {
+  assert.equal(editorialBrowserMetric({ ...runtime, navigator }, "view_program"), null)
+}
+assert.equal(editorialBrowserMetric({ ...runtime, location: { ...runtime.location, origin: "https://appmontessori.com" } }, "view_program"), null)
+assert.equal(editorialBrowserMetric({ ...runtime, get localStorage() { throw Error() } }, "view_program"), null)
+console.log("Browser editorial privacy gate passed")
