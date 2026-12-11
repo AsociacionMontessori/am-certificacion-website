@@ -44,3 +44,18 @@ for (const navigator of [{ globalPrivacyControl: true }, { doNotTrack: "1" }]) {
 assert.equal(editorialBrowserMetric({ ...runtime, location: { ...runtime.location, origin: "https://appmontessori.com" } }, "view_program"), null)
 assert.equal(editorialBrowserMetric({ ...runtime, get localStorage() { throw Error() } }, "view_program"), null)
 console.log("Browser editorial privacy gate passed")
+
+const { editorialMatomoRequest } = require("../src/utils/editorialMatomoRequest")
+const req = editorialMatomoRequest(runtime, "view_program", 1)
+assert.equal(req.credentials, "omit")
+assert.equal(req.referrerPolicy, "no-referrer")
+assert.equal(req.redirect, "error")
+assert.deepEqual([...req.body.keys()].sort(), ["action_name","apiv","idsite","rec","url"])
+assert.equal(req.body.get("url"), runtime.location.origin + landing + "?mtm_campaign=guia_montessori")
+const event = editorialMatomoRequest(runtime, "click_whatsapp", 1)
+assert.equal(event.body.get("e_a"), "click_whatsapp")
+assert.equal(event.body.get("url"), runtime.location.origin + landing)
+for (const site of [undefined,0,-1,"1"]) assert.equal(editorialMatomoRequest(runtime, "view_program", site), null)
+choice = "denied"
+assert.equal(editorialMatomoRequest(runtime, "view_program", 1), null)
+console.log("Matomo request minimization passed (no network)")
