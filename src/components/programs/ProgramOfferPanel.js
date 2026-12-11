@@ -4,20 +4,12 @@ import { ArrowRightIcon, ClockIcon } from "@heroicons/react/24/outline"
 import { useTranslation } from "react-i18next"
 import { useLocalization } from "../../i18n"
 import { getInscripcionPagarUrl } from "../../data/programasOferta"
-import { useVisitorGeo } from "../../hooks/useVisitorGeo"
-import { getLocalizedPrice } from "../../utils/localizedPrice"
 
 const { trackEvent } = require("../../utils/analytics")
 
 const ProgramOfferPanel = ({ program, programId }) => {
   const { t } = useTranslation(["programs", "diplomados"])
   const { language, localizedPath } = useLocalization()
-  const { geo } = useVisitorGeo()
-  const { coin, price } = getLocalizedPrice(
-    geo,
-    program.priceMx,
-    program.priceUsd
-  )
   const checkoutPath = localizedPath(getInscripcionPagarUrl(programId))
   const duration = t(`diplomados:programas.${programId}.duration`, {
     defaultValue: program.duration,
@@ -50,7 +42,8 @@ const ProgramOfferPanel = ({ program, programId }) => {
             {t("common.currentPrice")}
           </dt>
           <dd className="mt-2 text-lg font-bold text-gray">
-            ${price} <span className="text-sm">{coin}</span>
+            <span className="block">${program.priceMx} <small>MXN</small></span>
+            <span className="block">${program.priceUsd} <small>USD</small></span>
           </dd>
         </div>
       </dl>
