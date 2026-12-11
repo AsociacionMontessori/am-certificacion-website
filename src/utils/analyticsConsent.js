@@ -34,7 +34,8 @@ const getAnalyticsConsent = target => {
     // The in-memory choice remains valid for this page session.
   }
 
-  return memory?.state || "unknown"
+  // Only an explicit in-page choice (handled above) survives unreadable storage.
+  return "unknown"
 }
 
 const isAnalyticsGranted = target => getAnalyticsConsent(target) === "granted"

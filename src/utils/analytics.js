@@ -290,6 +290,8 @@ const getAttribution = search => {
 }
 
 const trackAttributedArrival = (location, target) => {
+  const runtime = getTarget(target)
+  if (!runtime || !isAnalyticsReady(runtime)) return false
   const attribution = getAttribution(location?.search)
   if (!attribution) return false
 
@@ -305,8 +307,7 @@ const trackAttributedArrival = (location, target) => {
     return false
   }
 
-  const runtime = getTarget(target)
-  if (!runtime || !hasTrustedReferrer(runtime)) return false
+  if (!hasTrustedReferrer(runtime)) return false
   const dedupeKey = [
     "ammac-cta-arrival",
     landingPath,

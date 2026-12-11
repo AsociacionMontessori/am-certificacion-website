@@ -467,6 +467,21 @@ for (const content of [
   assert.strictEqual(calls.length, 1)
 }
 
+for (const state of ["denied", null]) {
+  let touches = 0
+  const { calls, target, consentValues } = createTarget({
+    sessionStorage: {
+      getItem() { touches++; return null },
+      setItem() { touches++ },
+    },
+  })
+  consentValues.set("ammac-analytics-consent-v1", state)
+  const location = { pathname: "/diplomados/casa-de-ninos/", search: attributionSearch(opaqueId(999), "casa") }
+  assert.strictEqual(trackAttributedArrival(location, target), false)
+  assert.strictEqual(touches, 0)
+  assert.strictEqual(calls.length, 0)
+}
+
 const expectedIntentLandingPaths = {
   nido: "/diplomados/nido-comunidad-infantil/",
   casa: "/diplomados/casa-de-ninos/",
