@@ -11,3 +11,15 @@ for (const language of LANGUAGE_CODES) {
   for (const p of [path+"?email=example",path+"#private","/checkout/","/inscripcion/","/certificate/","/cuenta/","/unknown/"]) assert.equal(editorialMetric(p, "view_program"), null)
 }
 console.log("Editorial metric privacy contract passed")
+
+const landing = localizePath(LANGUAGE_CODES[0], "/diplomados/casa-de-ninos/")
+const base = editorialMetric(landing, "view_program")
+const search = "?utm_campaign=guia_montessori&utm_term=test%40example.invalid&gclid=synthetic-id"
+assert.deepEqual(editorialMetric(landing, "view_program", { search }), { ...base, campaign: "guia_montessori" })
+for (const query of ["?utm_campaign=unknown", search + "&utm_campaign=unknown", search + "a".repeat(2048)]) {
+  assert.deepEqual(editorialMetric(landing, "view_program", { search: query }), base)
+}
+assert.equal(editorialMetric(landing, "view_program", { search, optedOut: true }), null)
+assert.equal(editorialMetric("/inscripcion/", "view_program", { search }), null)
+assert.deepEqual(editorialMetric(landing, "click_whatsapp", { search }), editorialMetric(landing, "click_whatsapp"))
+console.log("Editorial campaign whitelist passed")
