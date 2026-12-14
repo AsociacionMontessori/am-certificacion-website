@@ -49,7 +49,7 @@ async function test() {
       }
       window.visit = window.pilot.createEditorialVisits(window, false, id)
       window.choice = value => {
-        localStorage.setItem("ammac-analytics-consent-v1", value)
+        localStorage.setItem("ammac-analytics-consent-v2", value)
         dispatchEvent(new Event("ammac:analytics-consent-change"))
       }
       window.visit()

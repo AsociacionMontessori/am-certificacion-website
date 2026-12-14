@@ -109,7 +109,7 @@ test("analytics tag waits for consent and preferences remain reversible", async 
   page,
 }) => {
   await page.addInitScript(() =>
-    localStorage.removeItem("ammac-analytics-consent-v1")
+    localStorage.removeItem("ammac-analytics-consent-v2")
   )
   const analyticsRequests = []
   page.on("request", request => {
@@ -138,7 +138,7 @@ test("analytics tag waits for consent and preferences remain reversible", async 
   ).toBeVisible()
   await expect
     .poll(() =>
-      page.evaluate(() => localStorage.getItem("ammac-analytics-consent-v1"))
+      page.evaluate(() => localStorage.getItem("ammac-analytics-consent-v2"))
     )
     .toBeNull()
   expect(analyticsRequests).toHaveLength(0)
@@ -167,7 +167,7 @@ test("unknown analytics consent auto-minimizes without recording a choice", asyn
 }) => {
   await page.clock.install()
   await page.addInitScript(() =>
-    localStorage.removeItem("ammac-analytics-consent-v1")
+    localStorage.removeItem("ammac-analytics-consent-v2")
   )
 
   await page.goto("/publicaciones/")
@@ -185,7 +185,7 @@ test("unknown analytics consent auto-minimizes without recording a choice", asyn
   ).toBeVisible()
   await expect
     .poll(() =>
-      page.evaluate(() => localStorage.getItem("ammac-analytics-consent-v1"))
+      page.evaluate(() => localStorage.getItem("ammac-analytics-consent-v2"))
     )
     .toBeNull()
 })

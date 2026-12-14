@@ -9,7 +9,7 @@
       "p1": "<blanco>At Asociación Montessori de México A.C., </blanco>we protect the personal data you provide and explain here how we process it."
     },
     "titulo": "Privacy Notice",
-    "actualizacion": "Last updated: 11 July 2026.",
+    "actualizacion": "Last updated: 14 December 2026.",
     "responsable": {
       "titulo": "Data controller",
       "p1": "Asociación Montessori de México A.C. (AMMAC), a private civil association, is the controller of personal data. Its address is Avenida Dos 48, San Pedro de los Pinos, Benito Juárez, 03800 Ciudad de México, CDMX, México."
@@ -24,12 +24,12 @@
     },
     "uso": {
       "titulo": "Purposes of processing",
-      "p1": "Required purposes are responding to requests and contact, managing enrollment and programs, processing and reconciling payments, delivering publications or services, maintaining records, providing support, and meeting legal obligations. These operations do not depend on allowing analytics. Promotional communications and Google Analytics are optional purposes and require the applicable consent."
+      "p1": "Required purposes are responding to requests and contact, managing enrollment and programs, processing and reconciling payments, delivering publications or services, maintaining records, providing support, and meeting legal obligations. These operations do not depend on allowing analytics. Promotional communications and analytics with Google Analytics and Umami are optional purposes and require the applicable consent."
     },
     "analytics": {
       "titulo": "Optional analytics and your choice",
-      "p1": "Google Analytics (GA4, measurement G-P0CNEGW276) loads only when you choose Allow analytics. Google acts as the provider and may process technical and usage information such as pages visited, date and time, browser, device, referrer, and approximate location.",
-      "p2": "Your choice is stored in browser local storage under ammac-analytics-consent-v1. You may decline, revoke, or allow it again at any time through Privacy preferences in the site footer. Declining or revoking does not limit programs, forms, payments, or contact. Revocation blocks later events and attempts to remove first-party GA cookies, but it is not retroactive regarding processing already performed.",
+      "p1": "Google Analytics (GA4, measurement G-P0CNEGW276) loads only when you choose Allow analytics. Google acts as the provider and may process technical and usage information such as pages visited, date and time, browser, device, referrer, and approximate location. If you agree, AMMAC also uses Umami, hosted on SiteGround, to measure program page visits, approved campaigns and WhatsApp clicks. The server may process your IP address and browser information. We do not send Umami the WhatsApp number, message or referring URL.",
+      "p2": "Your choice is stored in browser local storage under ammac-analytics-consent-v2. You may decline, revoke, or allow it again at any time through Privacy preferences in the site footer. Declining or revoking does not limit programs, forms, payments, or contact. Revocation blocks later events and attempts to remove first-party GA cookies, but it is not retroactive regarding processing already performed.",
       "exclusiones": "AMMAC does not send names, email addresses, telephone numbers, messages, postal addresses, order identifiers, or access tokens to GA4.",
       "proveedor": "Read Google's privacy policy.",
       "proveedorUrl": "https://policies.google.com/privacy"

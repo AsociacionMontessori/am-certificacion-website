@@ -188,7 +188,7 @@ const disabledAfterRegrant = [
 ]
 
 const destinationCalls = []
-const destinationStorage = new Map([["ammac-analytics-consent-v1", "granted"]])
+const destinationStorage = new Map([["ammac-analytics-consent-v2", "granted"]])
 const destinationSession = new Map()
 const destinationTarget = {
   document: {

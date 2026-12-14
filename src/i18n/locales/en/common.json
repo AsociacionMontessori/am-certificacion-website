@@ -20,7 +20,7 @@
   },
   "analyticsConsent": {
     "title": "Privacy and analytics",
-    "body": "The site works with required cookies. Google Analytics is enabled only if you allow it.",
+    "body": "The site works without analytics. If you agree, Google Analytics and Umami will measure site usage, including program page visits and WhatsApp clicks.",
     "privacy": "Privacy notice",
     "reject": "Decline",
     "accept": "Allow analytics",

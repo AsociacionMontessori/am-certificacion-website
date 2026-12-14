@@ -20,7 +20,7 @@
   },
   "analyticsConsent": {
     "title": "Privacidad y analítica",
-    "body": "El sitio funciona con cookies necesarias. Google Analytics solo se activa si lo permites.",
+    "body": "El sitio funciona sin analítica. Si aceptas, Google Analytics y Umami medirán el uso del sitio, incluidas las visitas a diplomados y los clics en WhatsApp.",
     "privacy": "Aviso de privacidad",
     "reject": "No aceptar",
     "accept": "Aceptar analítica",

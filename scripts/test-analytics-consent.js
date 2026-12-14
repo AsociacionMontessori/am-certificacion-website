@@ -720,19 +720,19 @@ assert(privacyPage.includes('t("privacy.actualizacion")'))
 const localizedExpectations = {
   es: {
     accept: "Aceptar analítica",
-    lastUpdated: "Última actualización: 11 de julio de 2026.",
+    lastUpdated: "Última actualización: 14 de diciembre de 2026.",
     rectificationChanges: "cambios solicitados",
     rectificationEvidence: "documentación que los sustente",
   },
   en: {
     accept: "Allow analytics",
-    lastUpdated: "Last updated: 11 July 2026.",
+    lastUpdated: "Last updated: 14 December 2026.",
     rectificationChanges: "requested changes",
     rectificationEvidence: "supporting documentation",
   },
   "pt-br": {
     accept: "Aceitar análise",
-    lastUpdated: "Última atualização: 11 de julho de 2026.",
+    lastUpdated: "Última atualização: 14 de dezembro de 2026.",
     rectificationChanges: "alterações solicitadas",
     rectificationEvidence: "documentação que as sustente",
   },
@@ -756,6 +756,8 @@ for (const [locale, expected] of Object.entries(localizedExpectations)) {
     privacy.responsable.p1.includes("Asociación Montessori de México A.C.")
   )
   assert(privacy.responsable.p1.includes("Avenida Dos 48"))
+  assert(common.analyticsConsent.body.includes("Umami"))
+  assert(privacy.analytics.p1.includes("Umami"))
   assert(privacy.analytics.p1.includes("G-P0CNEGW276"))
   assert(privacy.analytics.p2.includes(CONSENT_KEY))
   assert(/retroactiv|retroativ/i.test(privacy.analytics.p2))
@@ -883,3 +885,8 @@ assert(
 )
 
 console.log("analytics consent contract ok")
+
+for (const [previous, expected] of [["granted", "unknown"], ["denied", "denied"]]) {
+  const localStorage = { getItem: key => key === "ammac-analytics-consent-v1" ? previous : null }
+  assert.strictEqual(getAnalyticsConsent({ localStorage }), expected)
+}
