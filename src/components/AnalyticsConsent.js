@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Link } from "gatsby"
-import { ShieldCheckIcon, XMarkIcon } from "@heroicons/react/24/outline"
+import { XMarkIcon } from "@heroicons/react/24/outline"
 import { useTranslation } from "react-i18next"
 import { useLocalization } from "../i18n"
 const {
@@ -12,6 +12,7 @@ const {
   createAnalyticsConsentDomController,
 } = require("../utils/analyticsConsentDom")
 
+let dismissed = false
 const AUTO_MINIMIZE_MS = 12000
 
 const AnalyticsConsent = () => {
@@ -25,20 +26,19 @@ const AnalyticsConsent = () => {
   )
   const [choice, setChoice] = React.useState("unknown")
   const [open, setOpen] = React.useState(false)
-  const [minimized, setMinimized] = React.useState(false)
+  const bar = React.useRef(null)
   const [autoMinimize, setAutoMinimize] = React.useState(false)
 
   React.useEffect(() => {
     const current = getAnalyticsConsent()
     setChoice(current)
-    setOpen(current === "unknown")
-    setAutoMinimize(current === "unknown")
+    setOpen(current === "unknown" && !dismissed)
+    setAutoMinimize(current === "unknown" && !dismissed)
 
     const reopen = () => {
       domController.captureOpener()
       focusOnOpen.current = true
       setChoice(getAnalyticsConsent())
-      setMinimized(false)
       setAutoMinimize(false)
       setOpen(true)
     }
@@ -60,7 +60,7 @@ const AnalyticsConsent = () => {
 
     const timeout = window.setTimeout(() => {
       setOpen(false)
-      setMinimized(true)
+      dismissed = true
       setAutoMinimize(false)
     }, AUTO_MINIMIZE_MS)
 
@@ -69,24 +69,15 @@ const AnalyticsConsent = () => {
 
   const minimize = () => {
     setOpen(false)
-    setMinimized(choice === "unknown")
+    dismissed = true
     setAutoMinimize(false)
     domController.restoreOpener()
-  }
-
-  const expand = () => {
-    domController.captureOpener()
-    focusOnOpen.current = true
-    setMinimized(false)
-    setAutoMinimize(false)
-    setOpen(true)
   }
 
   const choose = next => {
     if (!setAnalyticsConsent(next)) return
     setChoice(next)
     setOpen(false)
-    setMinimized(false)
     setAutoMinimize(false)
     if (next === "granted") {
       trackPageView(window.location)
@@ -95,80 +86,60 @@ const AnalyticsConsent = () => {
     domController.restoreOpener()
   }
 
-  if (!open) {
-    if (!minimized) return null
+  React.useEffect(() => {
+    if (!open || !bar.current) return
+    const root = document.documentElement
+    const resize = () => root.style.setProperty("--consent-height", bar.current.offsetHeight + "px")
+    resize()
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null
+    observer?.observe(bar.current)
+    return () => {
+      observer?.disconnect()
+      root.style.removeProperty("--consent-height")
+    }
+  }, [open])
 
-    return (
-      <button
-        type="button"
-        onClick={expand}
-        className="fixed bottom-3 left-3 z-50 flex min-h-[44px] items-center gap-2 rounded-full border border-blueAccessible/20 bg-white px-3 py-2 text-sm font-semibold text-blueAccessible shadow-lg focus:outline-none focus:ring-2 focus:ring-red focus:ring-offset-2 sm:bottom-5 sm:left-5"
-        aria-label={t("analyticsConsent.expand")}
-        title={t("analyticsConsent.expand")}
-        data-consent-state={choice}
-      >
-        <ShieldCheckIcon className="h-5 w-5" aria-hidden="true" />
-        <span>{t("analyticsConsent.minimized")}</span>
-      </button>
-    )
-  }
+  if (!open) return null
 
   return (
     <aside
-      role="dialog"
-      aria-modal="false"
-      aria-labelledby="analytics-consent-title"
-      className="fixed bottom-3 left-3 right-3 z-50 rounded-md border border-blueAccessible/20 bg-white p-3 text-gray shadow-xl sm:bottom-5 sm:left-auto sm:right-5 sm:w-[24rem]"
+      ref={bar}
+      aria-label={t("analyticsConsent.title")}
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-blueAccessible/20 bg-white px-4 py-2 text-gray shadow-lg"
+      style={{ maxHeight: "45vh", overflowY: "auto", paddingBottom: "max(8px, env(safe-area-inset-bottom))" }}
       data-consent-state={choice}
       onPointerEnter={() => setAutoMinimize(false)}
       onFocusCapture={() => setAutoMinimize(false)}
+      onKeyDown={event => { if (event.key === "Escape") minimize() }}
     >
-      <div className="flex flex-col gap-2">
-        <div className="flex items-start gap-2">
-          <div className="min-w-0 flex-1">
-            <h2
-              id="analytics-consent-title"
-              className="text-sm font-bold text-blueAccessible"
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-2 md:flex-row md:items-center md:gap-4 md:pr-12">
+        <p className="flex-1 pr-10 text-sm leading-snug md:pr-0">
+          {t("analyticsConsent.body")}{" "}
+          <Link to={localizedPath("/privacy/")} className="font-semibold text-blueAccessible underline">
+            {t("analyticsConsent.privacy")}
+          </Link>
+        </p>
+        <div className="grid shrink-0 grid-cols-2 gap-2">
+          {["denied", "granted"].map(state => (
+            <button
+              key={state}
+              type="button"
+              onClick={() => choose(state)}
+              className="min-h-[44px] rounded border border-blueAccessible px-3 text-sm font-semibold text-blueAccessible hover:bg-blueAccessible/10 focus:ring-2 focus:ring-red"
             >
-              {t("analyticsConsent.title")}
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed sm:text-sm">
-              {t("analyticsConsent.body")}{" "}
-              <Link
-                to={localizedPath("/privacy/")}
-                className="font-semibold text-blueAccessible underline decoration-red focus:outline-none focus:ring-2 focus:ring-red"
-              >
-                {t("analyticsConsent.privacy")}
-              </Link>
-            </p>
-          </div>
-          <button
-            ref={closeButton}
-            type="button"
-            onClick={minimize}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded text-blueAccessible hover:bg-blueAccessible/10 focus:outline-none focus:ring-2 focus:ring-red focus:ring-offset-2"
-            aria-label={t("analyticsConsent.close")}
-            title={t("analyticsConsent.close")}
-          >
-            <XMarkIcon className="h-5 w-5" aria-hidden="true" />
-          </button>
+              {t(state === "granted" ? "analyticsConsent.accept" : "analyticsConsent.reject")}
+            </button>
+          ))}
         </div>
-        <div className="grid w-full grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => choose("denied")}
-            className="min-h-[44px] rounded border border-blueAccessible px-3 py-2 text-sm font-semibold text-blueAccessible focus:outline-none focus:ring-2 focus:ring-red focus:ring-offset-2"
-          >
-            {t("analyticsConsent.reject")}
-          </button>
-          <button
-            type="button"
-            onClick={() => choose("granted")}
-            className="min-h-[44px] rounded bg-blueAccessible px-3 py-2 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-red focus:ring-offset-2"
-          >
-            {t("analyticsConsent.accept")}
-          </button>
-        </div>
+        <button
+          ref={closeButton}
+          type="button"
+          onClick={minimize}
+          className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center text-blueAccessible focus:ring-2 focus:ring-red"
+          aria-label={t("analyticsConsent.close")}
+        >
+          <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+        </button>
       </div>
     </aside>
   )

@@ -20,10 +20,10 @@
   },
   "analyticsConsent": {
     "title": "Privacidade e análise",
-    "body": "O site funciona sem análise. Se você aceitar, o Google Analytics e o Umami medirão o uso do site, incluindo visitas às páginas de cursos e cliques no WhatsApp.",
+    "body": "Com sua permissão, o Google Analytics e o Umami medem visitas e cliques.",
     "privacy": "Aviso de privacidade",
-    "reject": "Não aceitar",
-    "accept": "Aceitar análise",
+    "reject": "Recusar",
+    "accept": "Aceitar",
     "settings": "Preferências de privacidade",
     "close": "Minimizar aviso de privacidade",
     "expand": "Abrir preferências de privacidade",

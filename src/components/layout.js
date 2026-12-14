@@ -44,7 +44,7 @@ const Layout = ({ children }) => {
               }}
             >
 
-              <div className="wa__btn_popup" style={{ left: 'unset', right: '20px', bottom: '30px' }}>
+              <div className="wa__btn_popup" style={{ left: 'unset', right: '20px' }}>
                 <Transition
                   show={showWABtn}
                   enter="transition-opacity duration-75"

@@ -120,10 +120,10 @@ test("analytics tag waits for consent and preferences remain reversible", async 
 
   await page.goto("/publicaciones/")
   await expect(
-    page.getByRole("dialog", { name: "Privacidad y analítica" })
+    page.getByRole("complementary", { name: "Privacidad y analítica" })
   ).toBeVisible()
   await expect(
-    page.getByRole("button", { name: "No aceptar" })
+    page.getByRole("button", { name: "Rechazar" })
   ).not.toBeFocused()
   expect(analyticsRequests).toHaveLength(0)
 
@@ -131,10 +131,10 @@ test("analytics tag waits for consent and preferences remain reversible", async 
     .getByRole("button", { name: "Minimizar aviso de privacidad" })
     .click()
   await expect(
-    page.getByRole("dialog", { name: "Privacidad y analítica" })
+    page.getByRole("complementary", { name: "Privacidad y analítica" })
   ).toHaveCount(0)
   await expect(
-    page.getByRole("button", { name: "Abrir preferencias de privacidad" })
+    page.getByRole("button", { name: "Preferencias de privacidad" })
   ).toBeVisible()
   await expect
     .poll(() =>
@@ -144,21 +144,21 @@ test("analytics tag waits for consent and preferences remain reversible", async 
   expect(analyticsRequests).toHaveLength(0)
 
   await page
-    .getByRole("button", { name: "Abrir preferencias de privacidad" })
+    .getByRole("button", { name: "Preferencias de privacidad" })
     .click()
   await expect(
-    page.getByRole("dialog", { name: "Privacidad y analítica" })
+    page.getByRole("complementary", { name: "Privacidad y analítica" })
   ).toBeVisible()
-  await page.getByRole("button", { name: "Aceptar analítica" }).click()
+  await page.getByRole("button", { name: "Aceptar" }).click()
   await expect.poll(() => analyticsRequests.length).toBeGreaterThan(0)
 
   await page.getByRole("button", { name: "Preferencias de privacidad" }).click()
   await expect(
-    page.getByRole("dialog", { name: "Privacidad y analítica" })
+    page.getByRole("complementary", { name: "Privacidad y analítica" })
   ).toBeVisible()
-  await page.getByRole("button", { name: "No aceptar" }).click()
+  await page.getByRole("button", { name: "Rechazar" }).click()
   await expect(
-    page.getByRole("dialog", { name: "Privacidad y analítica" })
+    page.getByRole("complementary", { name: "Privacidad y analítica" })
   ).toHaveCount(0)
 })
 
@@ -172,16 +172,16 @@ test("unknown analytics consent auto-minimizes without recording a choice", asyn
 
   await page.goto("/publicaciones/")
   await expect(
-    page.getByRole("dialog", { name: "Privacidad y analítica" })
+    page.getByRole("complementary", { name: "Privacidad y analítica" })
   ).toBeVisible()
 
   await page.clock.fastForward(12000)
 
   await expect(
-    page.getByRole("dialog", { name: "Privacidad y analítica" })
+    page.getByRole("complementary", { name: "Privacidad y analítica" })
   ).toHaveCount(0)
   await expect(
-    page.getByRole("button", { name: "Abrir preferencias de privacidad" })
+    page.getByRole("button", { name: "Preferencias de privacidad" })
   ).toBeVisible()
   await expect
     .poll(() =>
