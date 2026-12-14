@@ -16,7 +16,8 @@ export const wrapPageElement = wrapPage
 
 export const onClientEntry = () => {
   recordEditorialVisit = createEditorialVisits(
-    window, process.env.GATSBY_EDITORIAL_MATOMO === "enabled"
+    window, process.env.GATSBY_EDITORIAL_MATOMO === "enabled",
+    process.env.GATSBY_EDITORIAL_UMAMI_SITE
   )
   initializeAnalyticsConsent()
   maybeRedirectToBrowserLanguage()
