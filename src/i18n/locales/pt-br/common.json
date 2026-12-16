@@ -20,10 +20,10 @@
   },
   "analyticsConsent": {
     "title": "Privacidade e análise",
-    "body": "O site funciona com cookies necessários. O Google Analytics só é ativado se você permitir.",
+    "body": "Com sua permissão, o Google Analytics e o Umami medem visitas e cliques.",
     "privacy": "Aviso de privacidade",
-    "reject": "Não aceitar",
-    "accept": "Aceitar análise",
+    "reject": "Recusar",
+    "accept": "Aceitar",
     "settings": "Preferências de privacidade",
     "close": "Minimizar aviso de privacidade",
     "expand": "Abrir preferências de privacidade",

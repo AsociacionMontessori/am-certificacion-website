@@ -9,7 +9,7 @@
       "p1": "<blanco>En la Asociación Montessori de México A.C. </blanco>protegemos los datos personales que nos proporcionas y explicamos aquí cómo los tratamos."
     },
     "titulo": "Aviso de Privacidad",
-    "actualizacion": "Última actualización: 11 de julio de 2026.",
+    "actualizacion": "Última actualización: 14 de diciembre de 2026.",
     "responsable": {
       "titulo": "Responsable del tratamiento",
       "p1": "Asociación Montessori de México A.C. (AMMAC), asociación civil privada, es responsable del tratamiento de los datos personales. Su domicilio es Avenida Dos 48, San Pedro de los Pinos, Benito Juárez, 03800 Ciudad de México, CDMX, México."
@@ -24,12 +24,12 @@
     },
     "uso": {
       "titulo": "Finalidades del tratamiento",
-      "p1": "Las finalidades necesarias son atender solicitudes y contacto, gestionar inscripciones y programas, procesar y conciliar pagos, entregar publicaciones o servicios, mantener expedientes, brindar soporte y cumplir obligaciones legales. Estas operaciones no dependen de aceptar analítica. Las comunicaciones promocionales y Google Analytics son finalidades opcionales y requieren el consentimiento que corresponda."
+      "p1": "Las finalidades necesarias son atender solicitudes y contacto, gestionar inscripciones y programas, procesar y conciliar pagos, entregar publicaciones o servicios, mantener expedientes, brindar soporte y cumplir obligaciones legales. Estas operaciones no dependen de aceptar analítica. Las comunicaciones promocionales y la analítica con Google Analytics y Umami son finalidades opcionales y requieren el consentimiento que corresponda."
     },
     "analytics": {
       "titulo": "Analítica opcional y tu elección",
-      "p1": "Google Analytics (GA4, medición G-P0CNEGW276) se carga únicamente cuando eliges Aceptar analítica. Google actúa como proveedor y puede tratar información técnica y de uso, como páginas visitadas, fecha y hora, navegador, dispositivo, referencia y ubicación aproximada.",
-      "p2": "La elección se conserva en el almacenamiento local del navegador con la clave ammac-analytics-consent-v1. Puedes rechazarla, revocarla o volver a aceptarla en cualquier momento desde Preferencias de privacidad en el pie del sitio. Rechazar o revocar no limita programas, formularios, pagos ni contacto. La revocación bloquea eventos posteriores y procura eliminar cookies propias de GA, pero no es retroactiva respecto del tratamiento ya realizado.",
+      "p1": "Google Analytics (GA4, medición G-P0CNEGW276) se carga únicamente cuando eliges Aceptar. Google actúa como proveedor y puede tratar información técnica y de uso, como páginas visitadas, fecha y hora, navegador, dispositivo, referencia y ubicación aproximada. Si aceptas, AMMAC también usa Umami, alojado en SiteGround, para medir visitas a páginas de diplomados, campañas autorizadas y clics en WhatsApp. El servidor puede procesar tu dirección IP y datos del navegador. No enviamos a Umami el número de WhatsApp, el mensaje ni la URL de origen.",
+      "p2": "La elección se conserva en el almacenamiento local del navegador con la clave ammac-analytics-consent-v2. Puedes rechazarla, revocarla o volver a aceptarla en cualquier momento desde Preferencias de privacidad en el pie del sitio. Rechazar o revocar no limita programas, formularios, pagos ni contacto. La revocación bloquea eventos posteriores y procura eliminar cookies propias de GA, pero no es retroactiva respecto del tratamiento ya realizado.",
       "exclusiones": "AMMAC no envía a GA4 nombres, correos electrónicos, teléfonos, mensajes, domicilios postales, identificadores de orden ni tokens de acceso.",
       "proveedor": "Consulta la política de privacidad de Google.",
       "proveedorUrl": "https://policies.google.com/privacy"

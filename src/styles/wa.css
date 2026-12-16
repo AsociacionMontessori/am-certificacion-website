@@ -1,7 +1,11 @@
 /* WhatsApp widget: container, popup, label and icon styles. */
 
-body.analytics-consent-open #wa {
-    display: none;
+body.analytics-consent-open {
+    padding-bottom: var(--consent-height, 0px);
+}
+
+body.analytics-consent-open #wa .wa__btn_popup {
+    bottom: calc(var(--consent-height, 0px) + 12px);
 }
 
 .wa__btn_popup,.wa__btn_popup *,.wa__btn_popup :after,.wa__btn_popup :before,.wa__button,.wa__button *,.wa__button :after,.wa__button :before,.wa__popup_chat_box,.wa__popup_chat_box *,.wa__popup_chat_box :after,.wa__popup_chat_box :before {

@@ -9,9 +9,16 @@ const {
   trackPageView,
 } = require("./src/utils/analytics")
 
+const { createEditorialVisits } = require("./src/utils/editorialVisits")
+let recordEditorialVisit = () => {}
+
 export const wrapPageElement = wrapPage
 
 export const onClientEntry = () => {
+  recordEditorialVisit = createEditorialVisits(
+    window, process.env.GATSBY_EDITORIAL_MATOMO === "enabled",
+    process.env.GATSBY_EDITORIAL_UMAMI_SITE
+  )
   initializeAnalyticsConsent()
   maybeRedirectToBrowserLanguage()
 }
@@ -20,4 +27,5 @@ export const onRouteUpdate = ({ location }) => {
   registerAnalyticsNavigation(location)
   trackPageView(location)
   trackAttributedArrival(location)
+  recordEditorialVisit()
 }

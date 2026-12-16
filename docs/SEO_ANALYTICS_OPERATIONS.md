@@ -3,7 +3,7 @@
 ## Gatsby consent boundary
 
 - Gatsby uses Google Basic Consent Mode for measurement ID `G-P0CNEGW276`.
-- Until `ammac-analytics-consent-v1` is explicitly `granted`, the site creates no Google tag queue, script, request, event, or page view. A fresh denial also sends nothing to Google.
+- Until `ammac-analytics-consent-v2` is explicitly `granted`, the site creates no Google tag queue, script, request, event, or page view. A fresh denial also sends nothing to Google.
 - The first grant queues consent default denied, consent update with analytics granted, `js`, and `config` with `send_page_view: false`, then appends the tag script.
 - An explicit grant or denial remains authoritative in memory for the current page runtime even when local storage throws, silently ignores the write, or returns a stale opposite value. A new page runtime may read valid persisted consent normally.
 - Application events require fully queued initialization: current granted consent plus successful default-denied, granted-update, `js`, and config commands. A failed `js` or config blocks custom events, page views, and attributed arrival until retry. A script network failure after those commands are queued does not roll readiness back.

@@ -1,4 +1,4 @@
-const CONSENT_KEY = "ammac-analytics-consent-v1"
+const CONSENT_KEY = "ammac-analytics-consent-v2"
 const MEASUREMENT_ID = "G-P0CNEGW276"
 const SCRIPT_ID = "ammac-google-tag"
 const CONSENT_CHANGE_EVENT = "ammac:analytics-consent-change"
@@ -26,6 +26,10 @@ const getAnalyticsConsent = target => {
 
   try {
     const stored = runtime.localStorage?.getItem(CONSENT_KEY)
+    // A GA-only grant cannot authorize Umami. Keep prior refusals.
+    if (stored == null && runtime.localStorage?.getItem("ammac-analytics-consent-v1") === "denied") {
+      return "denied"
+    }
     if (isConsentState(stored)) {
       memoryConsent.set(runtime, { state: stored, authoritative: false })
       return stored
@@ -34,7 +38,8 @@ const getAnalyticsConsent = target => {
     // The in-memory choice remains valid for this page session.
   }
 
-  return memory?.state || "unknown"
+  // Only an explicit in-page choice (handled above) survives unreadable storage.
+  return "unknown"
 }
 
 const isAnalyticsGranted = target => getAnalyticsConsent(target) === "granted"

@@ -13,7 +13,7 @@ module.exports = defineConfig({
         {
           origin: "http://127.0.0.1:9000",
           localStorage: [
-            { name: "ammac-analytics-consent-v1", value: "denied" },
+            { name: "ammac-analytics-consent-v2", value: "denied" },
             { name: "cm-language", value: "es" },
           ],
         },

@@ -42,7 +42,7 @@ const createStorage = () => ({
 
 const createTarget = (overrides = {}) => {
   const calls = []
-  const consentValues = new Map([["ammac-analytics-consent-v1", "granted"]])
+  const consentValues = new Map([["ammac-analytics-consent-v2", "granted"]])
   const result = {
     calls,
     consentValues,
@@ -467,6 +467,21 @@ for (const content of [
   assert.strictEqual(calls.length, 1)
 }
 
+for (const state of ["denied", null]) {
+  let touches = 0
+  const { calls, target, consentValues } = createTarget({
+    sessionStorage: {
+      getItem() { touches++; return null },
+      setItem() { touches++ },
+    },
+  })
+  consentValues.set("ammac-analytics-consent-v2", state)
+  const location = { pathname: "/diplomados/casa-de-ninos/", search: attributionSearch(opaqueId(999), "casa") }
+  assert.strictEqual(trackAttributedArrival(location, target), false)
+  assert.strictEqual(touches, 0)
+  assert.strictEqual(calls.length, 0)
+}
+
 const expectedIntentLandingPaths = {
   nido: "/diplomados/nido-comunidad-infantil/",
   casa: "/diplomados/casa-de-ninos/",
@@ -620,7 +635,7 @@ for (const [referrer, expected, label] of [
       throw new Error("gtag unavailable")
     },
     localStorage: {
-      getItem: key => (key === "ammac-analytics-consent-v1" ? "granted" : null),
+      getItem: key => (key === "ammac-analytics-consent-v2" ? "granted" : null),
     },
     sessionStorage: createStorage(),
     document: { referrer: "https://montessorimexico.org/universo-y-vida/" },
@@ -767,10 +782,10 @@ for (const [referrer, expected, label] of [
     assert.strictEqual(trackPageView({ pathname }, target), false, pathname)
   }
 
-  consentValues.set("ammac-analytics-consent-v1", "denied")
+  consentValues.set("ammac-analytics-consent-v2", "denied")
   assert.strictEqual(trackEvent("click_whatsapp", {}, target), false)
   assert.strictEqual(trackPageView({ pathname: "/contact/" }, target), false)
-  consentValues.delete("ammac-analytics-consent-v1")
+  consentValues.delete("ammac-analytics-consent-v2")
   assert.strictEqual(trackEvent("click_whatsapp", {}, target), false)
   assert.strictEqual(trackPageView({ pathname: "/contact/" }, target), false)
 }
