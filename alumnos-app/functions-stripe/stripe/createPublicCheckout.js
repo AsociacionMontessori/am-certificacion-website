@@ -160,7 +160,14 @@ exports.createPublicCheckoutHandler = onRequest(
         const requestedTipos = skus
             .map((sku) => CATALOG_META[sku]?.tipo)
             .filter(Boolean);
-        if (rejectIfFlowDisabled(res, requestedTipos)) return;
+        const neuro = promoInscripcionIncluida && modoPago === "inicio_completo_promo" &&
+            items.length === 1 && items[0].sku === "diplomado_neuroeducacion" &&
+            items[0].quantity === 1;
+        if (rejectIfFlowDisabled(res, neuro ? ["inscripcion"] : requestedTipos)) return;
+        if (neuro && !["MXN", "USD"].includes(body.currency)) {
+          res.status(400).json({error: "Moneda no válida"});
+          return;
+        }
 
         // Códigos promocionales (incl. cupones 100% «descarga gratis») solo en
         // órdenes 100% digitales (ebooks). Así un cupón nunca puede regalar un
@@ -224,6 +231,19 @@ exports.createPublicCheckoutHandler = onRequest(
         const ordenLineItems = [];
 
         for (const {sku, quantity} of items) {
+          if (neuro) {
+            const name = "Neuroeducación: diplomado e inscripción";
+            lineItems.push({
+              quantity: 1,
+              price_data: {
+                currency: body.currency.toLowerCase(),
+                unit_amount: body.currency === "USD" ? 25000 : 450000,
+                product_data: {name},
+              },
+            });
+            ordenLineItems.push({sku, quantity, descripcion: name, currency: body.currency});
+            continue;
+          }
           const resolved = await resolveSku(db, sku);
           if (!resolved) {
             res.status(503).json({
@@ -263,6 +283,7 @@ exports.createPublicCheckoutHandler = onRequest(
           customer_email: email,
           locale: getStripeCheckoutLocale(language),
           line_items: lineItems,
+          ...(neuro ? {adaptive_pricing: {enabled: false}} : {}),
           ...(promotionCodeId ?
             {discounts: [{promotion_code: promotionCodeId}]} :
             allowPromotionCodes ? {allow_promotion_codes: true} : {}),

@@ -1,4 +1,10 @@
 {
+  "neuroPay": {
+    "title": "Diplomado en Neuroeducación",
+    "included": "Pago único: diplomado e inscripción incluidos.",
+    "card": "Pagar con tarjeta",
+    "transfer": "Transfiere {{amount}} MXN por el diplomado y la inscripción. Elige la cuenta según el comprobante que necesites e incluye tu nombre completo en el concepto."
+  },
   "common": {
     "back": "Volver",
     "cancel": "Cancelar",

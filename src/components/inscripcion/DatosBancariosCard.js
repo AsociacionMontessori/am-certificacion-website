@@ -33,7 +33,7 @@ const OpcionFiscal = ({ id, selected, onSelect, titulo, subtitulo }) => (
   </label>
 )
 
-const DatosBancariosCard = ({ compact = false, value, onChange, esMexico = true }) => {
+const DatosBancariosCard = ({ compact = false, montoReferencia, value, onChange, esMexico = true }) => {
   const { t } = useTranslation("checkout")
   const { language } = useLocalization()
   const permiteFacturaFiscal = esMexico && language === "es"
@@ -105,7 +105,7 @@ const DatosBancariosCard = ({ compact = false, value, onChange, esMexico = true 
           </li>
           <li>
             <span className="text-gray">{t("bank.amount")}: </span>
-            {datos.montoReferencia} {datos.moneda}
+            {montoReferencia || datos.montoReferencia} {datos.moneda}
           </li>
           <li>
             <span className="text-gray">{t("bank.concept")}: </span>

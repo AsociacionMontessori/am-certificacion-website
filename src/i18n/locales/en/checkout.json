@@ -1,4 +1,10 @@
 {
+  "neuroPay": {
+    "title": "Neuroeducation Diploma",
+    "included": "One payment includes the diploma program and enrollment.",
+    "card": "Pay by card",
+    "transfer": "Transfer {{amount}} MXN for the program and enrollment. Choose the account for your receipt type and include your full name in the reference."
+  },
   "common": {
     "back": "Back",
     "cancel": "Cancel",

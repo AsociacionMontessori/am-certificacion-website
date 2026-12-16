@@ -1,3 +1,4 @@
+import { neuroCheckout } from "../../data/programasOferta"
 import * as React from "react"
 import { Link } from "gatsby"
 import { useTranslation } from "react-i18next"
@@ -8,7 +9,9 @@ import DatosBancariosCard from "../../components/inscripcion/DatosBancariosCard"
 import { DATOS_BANCARIOS_INSCRIPCION } from "../../data/datosBancarios"
 import { useVisitorGeo } from "../../hooks/useVisitorGeo"
 
-const InscripcionTransferenciaPage = () => {
+const InscripcionTransferenciaPage = ({ location }) => {
+  const neuro = neuroCheckout(location.search)
+  const amount = neuro ? "$" + neuro.priceMx : undefined
   const { t } = useTranslation("checkout")
   const { localizedPath } = useLocalization()
   const { esMexico } = useVisitorGeo()
@@ -20,19 +23,19 @@ const InscripcionTransferenciaPage = () => {
   return (
   <CheckoutPageShell
     title={t("transferPage.title")}
-    description={t("transferPage.description")}
-    backTo="/inscripcion/pagar"
+    description={neuro ? neuro.cardTitle + " · " + t("neuroPay.included") : t("transferPage.description")}
+    backTo={neuro ? "/inscripcion/pagar/?programa=neuro" : "/inscripcion/pagar"}
   >
-    <DatosBancariosCard esMexico={esMexico} />
+    <DatosBancariosCard montoReferencia={amount} esMexico={esMexico} />
 
     <div className="mt-6 space-y-4">
-      {pasosTransferencia.map((paso) => (
+      {pasosTransferencia.map((paso, index) => (
         <article
           key={paso.title}
           className="rounded-2xl border border-gray/20 bg-white px-4 py-4 shadow-sm"
         >
           <h2 className="text-sm font-semibold text-blue mb-2">{paso.title}</h2>
-          <p className="text-sm text-gray leading-relaxed">{paso.text}</p>
+          <p className="text-sm text-gray leading-relaxed">{neuro && index === 0 ? t("neuroPay.transfer", { amount }) : paso.text}</p>
         </article>
       ))}
     </div>

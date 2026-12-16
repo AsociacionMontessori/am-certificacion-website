@@ -11,13 +11,7 @@ import { useVisitorGeo } from "../../hooks/useVisitorGeo"
 
 const { trackEvent } = require("../../utils/analytics")
 
-/**
- * Formulario para apartar el lugar pagando solo la inscripción con tarjeta.
- * Siempre cobra `inscripcion_diplomado` (no expone programas/colegiaturas, que
- * aún no tienen precio live). (El regalo de ebooks se retiró por exclusividad
- * KDP Select; ver roxanaBooks.js / digitalBooks.js.)
- */
-const ApartarInscripcionForm = ({ coin = "MXN", price, cancelHref = "/" }) => {
+const ApartarInscripcionForm = ({ neuro, coin = "MXN", price, cancelHref = "/" }) => {
   const { t } = useTranslation("checkout")
   const { language, localizedPath } = useLocalization()
   const [nombre, setNombre] = useState("")
@@ -44,9 +38,9 @@ const ApartarInscripcionForm = ({ coin = "MXN", price, cancelHref = "/" }) => {
     const stripeTab = typeof window !== "undefined" ? window.open("", "_blank") : null
     try {
       const { url } = await createPublicCheckoutSession({
-        sku: INSCRIPCION_PUBLIC.sku,
-        quantity: 1,
-        soloInscripcion: true,
+        ...(neuro
+          ? { programa: neuro.checkoutLabel, currency: coin }
+          : { sku: INSCRIPCION_PUBLIC.sku, quantity: 1, soloInscripcion: true }),
         requiereFacturaFiscal: permiteFacturaFiscal && requiereFacturaFiscal,
         cuentaContable: getCuentaContableId(permiteFacturaFiscal && requiereFacturaFiscal),
         language,
@@ -54,7 +48,7 @@ const ApartarInscripcionForm = ({ coin = "MXN", price, cancelHref = "/" }) => {
       })
       trackEvent("begin_checkout", {
         language,
-        program_id: "inscripcion",
+        program_id: neuro ? neuro.id : "inscripcion",
         landing_path: typeof window === "undefined" ? "" : window.location.pathname,
         cta_position: "enrollment_reservation_form",
         lead_channel: "stripe",
@@ -77,8 +71,10 @@ const ApartarInscripcionForm = ({ coin = "MXN", price, cancelHref = "/" }) => {
     <form onSubmit={handleSubmit} className="w-full text-left space-y-4">
       <div className="rounded-xl border border-blue/25 bg-blue/5 px-4 py-4 space-y-1">
         <p className="text-sm text-gray leading-relaxed">
+          {neuro ? <strong>{price} {coin} · {t("neuroPay.included")}</strong> : <>
           <strong className="text-blue">{t("apartarForm.introStrong")}</strong> {t("apartarForm.intro")}
           {price ? <> ({coin} {price})</> : null}. {t("apartarForm.introAfter")}
+          </>}
         </p>
       </div>
 
@@ -166,6 +162,7 @@ const ApartarInscripcionForm = ({ coin = "MXN", price, cancelHref = "/" }) => {
         >
           {loading
             ? t("common.redirecting")
+            : neuro ? t("neuroPay.card") + " (" + price + " " + coin + ")"
             : price
               ? t("apartarForm.submitWithPrice", { coin, price })
               : t("apartarForm.submit")}

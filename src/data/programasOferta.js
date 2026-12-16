@@ -216,3 +216,10 @@ export const mapProgramaCheckoutANivel = (checkoutLabel) => {
   const p = getProgramaByCheckoutLabel(checkoutLabel)
   return p?.nivelFormulario || ""
 }
+
+export const neuroCheckout = (search) => {
+  const ids = new URLSearchParams(search).getAll("programa")
+  return ids.length === 1 && ids[0] === "neuro" && PROMO_NEURO_INSCRIPCION_INCLUIDA.activa
+    ? getProgramaById("neuro")
+    : null
+}
