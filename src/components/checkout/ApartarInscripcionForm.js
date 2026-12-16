@@ -48,7 +48,7 @@ const ApartarInscripcionForm = ({ neuro, coin = "MXN", price, cancelHref = "/" }
       })
       trackEvent("begin_checkout", {
         language,
-        program_id: neuro ? neuro.id : "inscripcion",
+        program_id: "inscripcion",
         landing_path: typeof window === "undefined" ? "" : window.location.pathname,
         cta_position: "enrollment_reservation_form",
         lead_channel: "stripe",
