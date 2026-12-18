@@ -225,9 +225,9 @@ const CertificadoDigital = () => {
                       </>
                     )}
                   </p>
-                  {promedio && (
+                  {Number.isFinite(promedio) && (
                     <p className="text-center text-lg">
-                      <strong>Promedio final:</strong> {promedio}
+                      <strong>Promedio final:</strong> {promedio.toFixed(2)}
                     </p>
                   )}
                 </>

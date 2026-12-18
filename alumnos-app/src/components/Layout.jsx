@@ -1,3 +1,4 @@
+import ThemeButton from './ThemeButton';
 import InstallApp from './InstallApp';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -7,18 +8,15 @@ import {
   ChartBarIcon,
   DocumentTextIcon,
   HomeIcon,
-  MoonIcon,
-  SunIcon,
 } from '@heroicons/react/24/outline';
 import { useAuth } from '../contexts/AuthContext';
-import { useTheme } from '../contexts/ThemeContext';
 import WhatsAppButton from './WhatsAppButton';
 
 const NAVIGATION = [
   { name: 'Inicio', mobileName: 'Inicio', href: '/', icon: HomeIcon },
   { name: 'Mi Expediente', mobileName: 'Expediente', href: '/expediente', icon: DocumentTextIcon },
   { name: 'Calendario', mobileName: 'Calendario', href: '/calendario', icon: CalendarIcon },
-  { name: 'Calificaciones', mobileName: 'Calificaciones', href: '/calificaciones', icon: ChartBarIcon },
+  { name: 'Calificaciones', mobileName: 'Notas', href: '/calificaciones', icon: ChartBarIcon },
   { name: 'Graduación', mobileName: 'Graduación', href: '/graduacion', icon: AcademicCapIcon },
 ];
 
@@ -32,27 +30,6 @@ const getInitials = (name = '') => {
     .toUpperCase();
 
   return initials || 'AM';
-};
-
-const ThemeButton = ({ compact = false }) => {
-  const { theme, toggleTheme } = useTheme();
-  const Icon = theme === 'dark' ? SunIcon : MoonIcon;
-  const label = theme === 'dark' ? 'Usar tema claro' : 'Usar tema oscuro';
-
-  return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      className={`apple-press inline-flex min-h-11 items-center justify-center rounded-2xl border border-slate-200/80 bg-white/80 text-slate-700 shadow-sm backdrop-blur-xl hover:bg-white dark:border-white/10 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:bg-slate-800 ${
-        compact ? 'h-11 w-11' : 'gap-2 px-4 text-sm font-semibold'
-      }`}
-      aria-label={label}
-      title={label}
-    >
-      <Icon className="h-5 w-5" aria-hidden="true" />
-      {!compact && <span>Cambiar tema</span>}
-    </button>
-  );
 };
 
 const Layout = ({ children, previewUserData = null }) => {
@@ -95,6 +72,7 @@ const Layout = ({ children, previewUserData = null }) => {
                 to={item.href}
                 className={`student-nav-item apple-press ${isActive ? 'student-nav-item-active' : ''}`}
                 aria-current={isActive ? 'page' : undefined}
+                aria-label={item.name}
               >
                 <item.icon className="h-5 w-5" aria-hidden="true" />
                 <span>{item.name}</span>
@@ -135,7 +113,7 @@ const Layout = ({ children, previewUserData = null }) => {
           <img src="/images/lasc.png" alt="" className="h-10 w-10 object-contain" />
           <span className="text-base font-bold tracking-[-0.02em] text-slate-900 dark:text-white">Portal Alumnos</span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeButton compact />
           <span className="flex h-11 w-11 items-center justify-center rounded-full border border-blue/10 bg-blue/10 text-sm font-bold text-slate-700 dark:border-blue/20 dark:text-slate-100">
             {initials}
@@ -143,18 +121,20 @@ const Layout = ({ children, previewUserData = null }) => {
         </div>
       </header>
 
-      <div className="student-desktop-tools hidden lg:flex">
-        <ThemeButton />
-        <span
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-blue/10 bg-blue/10 text-sm font-bold text-slate-700 dark:border-blue/20 dark:text-slate-100"
-          aria-label={`Perfil de ${resolvedUserData?.nombre || 'alumno'}`}
-        >
-          {initials}
-        </span>
-      </div>
-
-      <main className="student-main pb-[calc(7.25rem+env(safe-area-inset-bottom))] pt-24 lg:pb-16 lg:pt-12">
-        <div className="mb-4 flex justify-end"><InstallApp /></div>
+      <main className="student-main pb-[calc(7.25rem+env(safe-area-inset-bottom))] pt-24 lg:pb-16 lg:pt-6">
+        <div className="portal-tools">
+          {!isPreview && <WhatsAppButton />}
+          <InstallApp />
+          <div className="hidden flex-wrap items-center gap-3 lg:flex">
+            <ThemeButton />
+            <span
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-blue/10 bg-blue/10 text-sm font-bold text-slate-700 dark:border-blue/20 dark:text-slate-100"
+              aria-label={`Perfil de ${resolvedUserData?.nombre || 'alumno'}`}
+            >
+              {initials}
+            </span>
+          </div>
+        </div>
         {resolvedUserData?.estado === 'Inactivo' && (
           <section className="mb-6 rounded-3xl border border-red/20 bg-red/5 p-5" role="alert">
             <h2 className="text-lg font-bold text-red">Usuario inactivo</h2>
@@ -166,8 +146,6 @@ const Layout = ({ children, previewUserData = null }) => {
         {children}
       </main>
 
-      {!isPreview && <WhatsAppButton />}
-
       <nav className="student-bottom-nav glass-material lg:hidden" aria-label="Navegación principal">
         <div className="mx-auto grid max-w-lg grid-cols-5 gap-1 px-2 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-2">
           {navigation.map((item) => {
@@ -178,6 +156,7 @@ const Layout = ({ children, previewUserData = null }) => {
                 to={item.href}
                 className={`student-bottom-item apple-press ${isActive ? 'student-bottom-item-active' : ''}`}
                 aria-current={isActive ? 'page' : undefined}
+                aria-label={item.name}
               >
                 <item.icon className="h-5 w-5" aria-hidden="true" />
                 <span>{item.mobileName}</span>

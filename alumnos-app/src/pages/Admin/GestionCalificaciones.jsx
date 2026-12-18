@@ -10,6 +10,7 @@ import LoadingButton from '../../components/LoadingButton';
 import { useNotifications } from '../../contexts/NotificationContext';
 import useCanEdit from '../../hooks/useCanEdit';
 import {
+  leerCalificacion,
   normalizarTexto,
   formatearValorCalificacion,
   obtenerColorCalificacion
@@ -300,6 +301,11 @@ const GestionCalificaciones = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const nota = leerCalificacion(formData.calificacion);
+    if (nota === null) {
+      showError('Escribe una calificación entre 0 y 10.');
+      return;
+    }
     try {
       const nivelSeleccionado = nivelesOpciones.find((nivel) => nivel.id === formData.nivelId) ||
         nivelesHistorial.find((nivel) => nivel.id === formData.nivelId) ||
@@ -309,7 +315,7 @@ const GestionCalificaciones = () => {
       const calificacionData = {
         alumnoId: id,
         materia: formData.materia,
-        calificacion: parseFloat(formData.calificacion),
+        calificacion: nota,
         nivel: nivelNombreFinal,
         nivelId: nivelIdFinal,
         nivelNombre: nivelNombreFinal,
@@ -473,11 +479,11 @@ const GestionCalificaciones = () => {
       }
 
       // Formato: Calificación | Materia
-      const calificacion = parseFloat(columnas[0]);
+      const calificacion = leerCalificacion(columnas[0]);
       const materia = columnas[1] || '';
 
       // Validar
-      if (isNaN(calificacion) || calificacion < 0 || calificacion > 10) {
+      if (calificacion === null) {
         setBulkError(`Error en línea ${index + 1}: Calificación inválida: "${columnas[0]}" (debe ser un número entre 0 y 10)`);
         return;
       }
@@ -515,6 +521,7 @@ const GestionCalificaciones = () => {
   };
 
   const handleBulkSubmit = async () => {
+    if (bulkError || bulkProcessing) return;
     if (bulkPreview.length === 0) {
       setBulkError('No hay calificaciones válidas para agregar');
       return;
@@ -763,10 +770,8 @@ const GestionCalificaciones = () => {
                   };
 
                   calificaciones.forEach(cal => {
-                    const num = Number(cal.calificacion);
-                    if (isNaN(num)) {
-                      grupos['Por cursar/Cursando'].push(cal);
-                    } else if (num === 0 || num === 1) {
+                    const num = leerCalificacion(cal.calificacion);
+                    if (num === null || num === 0 || num === 1) {
                       grupos['Por cursar/Cursando'].push(cal);
                     } else if (num >= 9) {
                       grupos['Excelente (9-10)'].push(cal);
@@ -785,12 +790,12 @@ const GestionCalificaciones = () => {
                 const calificacionesPorRango = agruparPorRango(calificacionesFiltradas);
 
                 const renderTarjetaCalificacion = (calificacion) => {
-                  const num = Number(calificacion.calificacion);
+                  const num = leerCalificacion(calificacion.calificacion);
                   const color = obtenerColorCalificacion(calificacion.calificacion);
                   let borderColor = 'border-gray-200 dark:border-gray-600';
                   let bgColor = 'bg-gray-50 dark:bg-gray-700/50';
 
-                  if (!isNaN(num)) {
+                  if (num !== null) {
                     if (num >= 9) {
                       borderColor = 'border-green-300 dark:border-green-700';
                       bgColor = 'bg-green-50 dark:bg-green-900/20';
@@ -809,8 +814,8 @@ const GestionCalificaciones = () => {
                   return (
                     <div key={calificacion.id} className={`${bgColor} rounded-lg p-4 border-2 ${borderColor} shadow-sm hover:shadow-md transition-shadow ${isSelecting && selectedCalificaciones.includes(calificacion.id) ? 'ring-2 ring-blue' : ''}`}>
                       <div className="flex flex-col h-full">
-                        <div className="flex items-center justify-between mb-3">
-                          <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <h3 className="min-w-0 break-words font-semibold text-gray-900 dark:text-white text-sm">
                             {calificacion.materia}
                           </h3>
                           <span className={`text-xl font-bold ${color}`}>
@@ -1099,7 +1104,7 @@ const GestionCalificaciones = () => {
                   <li>Revisa la vista previa y guarda</li>
                 </ol>
                 <p className="text-xs text-gray-500 dark:text-gray-500 mt-2">
-                  Usa números con punto decimal si necesitas promedios (ejemplo: 9.5)
+                  Usa punto o coma para decimales. 0 = Por cursar y 1 = Cursando; ninguno cuenta para el promedio.
                 </p>
               </div>
 
@@ -1197,7 +1202,7 @@ const GestionCalificaciones = () => {
                   onClick={handleBulkSubmit}
                   isLoading={bulkProcessing}
                   variant="success"
-                  disabled={bulkPreview.length === 0}
+                  disabled={bulkPreview.length === 0 || Boolean(bulkError) || bulkProcessing}
                 >
                   Agregar {bulkPreview.length > 0 ? `${bulkPreview.length} ` : ''}Calificaciones
                 </LoadingButton>

@@ -11,23 +11,71 @@ export const CALIFICACION_CURSANDO = 1;
 
 export const normalizarTexto = (valor) => (valor || '').toString().trim().toLowerCase();
 
+// Firestore y las importaciones históricas pueden usar números o texto.
+export const leerCalificacion = (valor) => {
+  if (typeof valor === 'string') {
+    const texto = valor.trim().replace(',', '.');
+    if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(texto)) return null;
+    valor = Number(texto);
+  }
+  return Number.isFinite(valor) && valor >= 0 && valor <= 10 ? valor : null;
+};
+
 export const formatearValorCalificacion = (valor) => {
-  const numero = Number(valor);
-  if (valor === null || valor === undefined || valor === '' || Number.isNaN(numero)) {
-    return 'N/A';
-  }
-  if (numero === CALIFICACION_POR_CURSAR) {
-    return 'Por cursar';
-  }
-  if (numero === CALIFICACION_CURSANDO) {
-    return 'Cursando';
-  }
+  const numero = leerCalificacion(valor);
+  if (numero === null) return 'Sin nota';
+  if (numero === CALIFICACION_POR_CURSAR) return 'Por cursar';
+  if (numero === CALIFICACION_CURSANDO) return 'Cursando';
   return numero;
 };
 
+export const resumirCalificaciones = (registros) => {
+  let suma = 0;
+  let evaluadas = 0;
+  let cursando = 0;
+  let pendientes = 0;
+  for (const registro of registros) {
+    const nota = leerCalificacion(registro.calificacion);
+    if (nota === CALIFICACION_POR_CURSAR) pendientes++;
+    else if (nota === CALIFICACION_CURSANDO) cursando++;
+    else if (nota !== null) {
+      suma += nota;
+      evaluadas++;
+    }
+  }
+  return {
+    evaluadas, cursando, pendientes,
+    promedio: evaluadas ? Math.round((suma / evaluadas + Number.EPSILON) * 100) / 100 : null,
+  };
+};
+
+// Si se repite un nivel, el nombre por sí solo no identifica la inscripción.
+export function resolverNivelNota(registro, historial = []) {
+  const id = registro.nivelId || registro.nivelActualId;
+  const nombre = String(registro.nivelNombre || registro.nivel || '').trim();
+  const candidatos = historial.filter(n => id ? n?.id === id :
+    nombre && normalizarTexto(n?.nombre) === normalizarTexto(nombre));
+  const nivel = !id && !nombre && historial.length === 1
+    ? historial[0]
+    : candidatos.length === 1 ? candidatos[0] : null;
+  return { id: id || nivel?.id || null, nombre: nivel?.nombre || nombre };
+}
+
+export const notasDelNivel = (registros, nivel, historial = []) => {
+  if (!nivel) return registros;
+  const nombre = normalizarTexto(nivel.nombre);
+  const repetido = historial.filter(n => normalizarTexto(n?.nombre) === nombre).length > 1;
+  return registros.filter(registro => {
+    const asignado = resolverNivelNota(registro, historial);
+    if (nivel.id && asignado.id) return nivel.id === asignado.id;
+    if (asignado.nombre) return !repetido && normalizarTexto(asignado.nombre) === nombre;
+    return !asignado.id && historial.length === 0;
+  });
+};
+
 export const obtenerColorCalificacion = (calificacion) => {
-  const numero = Number(calificacion);
-  if (Number.isNaN(numero)) return 'text-gray-500';
+  const numero = leerCalificacion(calificacion);
+  if (numero === null) return 'text-gray-500';
   if (numero === CALIFICACION_POR_CURSAR) return 'text-gray-500';
   if (numero === CALIFICACION_CURSANDO) return 'text-blue';
   if (numero >= 9) return 'text-green';

@@ -1,4 +1,5 @@
 import Layout from '../components/Layout';
+import ResumenAcademico from '../components/ResumenAcademico';
 import Dashboard from './Dashboard';
 
 const PREVIEW_USER = {
@@ -15,9 +16,19 @@ const PREVIEW_USER = {
   fechaGraduacion: null,
 };
 
+const REGISTROS = [
+  ['Taller', 'Filosofía Montessori', 10],
+  ['Taller', 'Psicología educativa', '9.5'],
+  ['Taller', 'Métodos de observación', '1'],
+  ['Taller', 'Neuroeducación', 0],
+  ['Casa de Niños', 'Desarrollo del lenguaje y preparación para la lectoescritura', 8],
+].map(([nivel, materia, calificacion], id) => ({ id, nivel, materia, calificacion }));
+
 const DesignPreview = () => (
   <Layout previewUserData={PREVIEW_USER}>
-    <Dashboard previewUserData={PREVIEW_USER} previewMode />
+    {new URLSearchParams(window.location.search).has('notas')
+      ? <ResumenAcademico registros={REGISTROS} />
+      : <Dashboard previewUserData={PREVIEW_USER} previewMode />}
   </Layout>
 );
 
