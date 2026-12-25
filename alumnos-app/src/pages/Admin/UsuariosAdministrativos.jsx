@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { collection, getDocs } from 'firebase/firestore';
 import { ClipboardDocumentIcon, ArrowLeftIcon, IdentificationIcon, UserGroupIcon } from '@heroicons/react/24/outline';
-import { db } from '../../config/firebase';
+import { db } from '../../config/data';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { useNotifications } from '../../contexts/NotificationContext';
 import useCanEdit from '../../hooks/useCanEdit';

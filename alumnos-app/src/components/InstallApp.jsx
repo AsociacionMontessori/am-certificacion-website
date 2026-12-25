@@ -21,7 +21,7 @@ export default function InstallApp() {
       <ArrowDownTrayIcon className="h-5 w-5" aria-hidden="true" />
       Instalar app
     </button>
-    <Dialog open={open} onClose={setOpen} className="relative z-[100]">
+    <Dialog open={open} onClose={setOpen} className="fixed inset-0 z-[100]">
       <div className="fixed inset-0 bg-black/40" aria-hidden="true" />
       <div className="fixed inset-0 flex items-center justify-center overflow-y-auto p-4">
         <DialogPanel className="max-h-full w-full max-w-md overflow-y-auto rounded-3xl bg-white p-6 text-slate-700 shadow-xl dark:bg-slate-900 dark:text-slate-200">

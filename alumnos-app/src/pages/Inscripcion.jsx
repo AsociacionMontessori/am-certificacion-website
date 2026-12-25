@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { collection, addDoc } from 'firebase/firestore';
-import { db } from '../config/firebase';
 import { DocumentTextIcon } from '@heroicons/react/24/outline';
 import { useAuth } from '../contexts/AuthContext';
 import { useNotifications } from '../contexts/NotificationContext';
 
 const Inscripcion = () => {
   const navigate = useNavigate();
-  const { currentUser } = useAuth();
+  const { currentUser, userData } = useAuth();
   const [submitted, setSubmitted] = useState(false);
   const { success, error: showError } = useNotifications();
   const [loading, setLoading] = useState(false);
@@ -37,7 +35,7 @@ const Inscripcion = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!currentUser || submitted || loading) return;
+    if (!currentUser || !userData || submitted || loading) return;
     if (!formData.nombreCompleto.trim() || !formData.telefono.trim()) {
       showError('Revisa tu nombre y teléfono.');
       return;
@@ -47,6 +45,7 @@ const Inscripcion = () => {
     try {
       // Crear documento en Firestore
       const inscripcionData = {
+        creadoPor: currentUser.uid,
         nombre: formData.nombreCompleto.trim(),
         email: formData.email.trim(),
         telefono: formData.telefono.trim(),
@@ -58,6 +57,9 @@ const Inscripcion = () => {
         fechaInscripcion: new Date(),
       };
 
+      const [{ collection, addDoc }, { db }] = await Promise.all([
+        import('firebase/firestore'), import('../config/data'),
+      ]);
       await addDoc(collection(db, 'inscripciones'), inscripcionData);
 
       success('¡Inscripción enviada exitosamente! Te contactaremos pronto.');
@@ -76,10 +78,10 @@ const Inscripcion = () => {
           <div className="mb-6">
             <DocumentTextIcon className="mb-4 h-8 w-8 text-[#007084] dark:text-cyan-300" aria-hidden="true" />
             <h1 className="text-2xl font-bold sm:text-3xl">
-              {submitted ? 'Solicitud enviada' : currentUser ? 'Solicitud de inscripción' : 'Inscripción al diplomado'}
+              {submitted ? 'Solicitud enviada' : userData ? 'Solicitud de inscripción' : 'Inscripción al diplomado'}
             </h1>
           </div>
-          {!currentUser ? (
+          {!userData ? (
             <div className="space-y-5 text-base leading-relaxed">
               <p>Si ya tienes cuenta del portal, inicia sesión para enviar tu solicitud. No necesitas compartir tu contraseña de Classroom.</p>
               <Link to="/login" state={{ from: '/inscripcion' }}

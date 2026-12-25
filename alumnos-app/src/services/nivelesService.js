@@ -9,7 +9,7 @@ import {
   orderBy,
   serverTimestamp 
 } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { db } from '../config/data';
 
 /**
  * Obtiene todos los niveles desde Firestore

@@ -1,9 +1,28 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
+// A CI build without site settings remains useful for compilation tests,
+// but must never be mistaken for the production student portal.
+function portalRelease() {
+  let configured = false
+  return {
+    name: 'portal-release',
+    apply: 'build',
+    configResolved({ env }) {
+      const expectedBucket = ['certificacionmontessori.appspot.com', 'certificacionmontessori.firebasestorage.app']
+      configured = expectedBucket.includes(env.VITE_FIREBASE_STORAGE_BUCKET)
+        && Boolean(env.VITE_FIREBASE_API_KEY && env.VITE_FIREBASE_APP_ID && env.VITE_FIREBASE_AUTH_DOMAIN)
+    },
+    transformIndexHtml() {
+      return configured
+        ? [{ tag: 'meta', attrs: { name: 'ammac-release', content: 'portal' } }]
+        : []
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), portalRelease()],
   build: {
     rollupOptions: {
       output: {

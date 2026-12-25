@@ -1,3 +1,4 @@
+import Login from './pages/Login';
 import { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
@@ -5,12 +6,12 @@ import { ThemeProvider } from './contexts/ThemeContext';
 import { NotificationProvider } from './contexts/NotificationContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
-import Layout from './components/Layout';
-import AdminLayout from './components/AdminLayout';
+import DocumentAccess from './components/DocumentAccess';
 import LoadingSpinner from './components/LoadingSpinner';
 
 // Lazy loading de todas las páginas para reducir el bundle inicial
-const Login = lazy(() => import('./pages/Login'));
+const Layout = lazy(() => import('./components/Layout'));
+const AdminLayout = lazy(() => import('./components/AdminLayout'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Expediente = lazy(() => import('./pages/Expediente'));
 const Calendario = lazy(() => import('./pages/Calendario'));
@@ -64,16 +65,8 @@ const DashboardRedirect = () => {
     return <Navigate to="/login" replace />;
   }
   
-  // Si no hay userData, puede ser que el documento no existe
-  if (!userData) {
-    console.warn('⚠️ DashboardRedirect - No hay userData, mostrando dashboard de alumno por defecto');
-    return (
-      <Suspense fallback={<LoadingSpinner fullScreen size="xl" variant="montessori" message="Cargando..." />}>
-        <Dashboard />
-      </Suspense>
-    );
-  }
-  
+  if (!userData) return <Navigate to="/login" replace />;
+
   // Si el usuario es admin, directivo o grupos, redirigir al panel de administración
   if (userData.rol === 'admin' || userData.rol === 'directivo' || userData.rol === 'grupos' || userData.rol === 'catedratico') {
     return <Navigate to="/admin" replace />;
@@ -93,6 +86,7 @@ function App() {
       <NotificationProvider>
         <AuthProvider>
           <Router>
+        <Suspense fallback={<LoadingSpinner fullScreen message="Cargando…" />}>
         <Routes>
           {/* Rutas públicas */}
           <Route 
@@ -145,7 +139,9 @@ function App() {
             path="/public/alumno/:id" 
             element={
               <Suspense fallback={<LoadingSpinner fullScreen size="xl" variant="montessori" message="Cargando..." />}>
-                <PublicProfile />
+                <DocumentAccess verification={<VerificarCertificado />}>
+                  <PublicProfile />
+                </DocumentAccess>
               </Suspense>
             } 
           />
@@ -153,12 +149,14 @@ function App() {
             path="/certificado/:id" 
             element={
               <Suspense fallback={<LoadingSpinner fullScreen size="xl" variant="montessori" message="Cargando..." />}>
-                <CertificadoDigital />
+                <DocumentAccess verification={<VerificarCertificado />}>
+                  <CertificadoDigital />
+                </DocumentAccess>
               </Suspense>
             } 
           />
           <Route 
-            path="/verificar/:folio/:codigo" 
+            path="/verificar/:folio?/:codigo?"
             element={
               <Suspense fallback={<LoadingSpinner fullScreen size="xl" variant="montessori" message="Cargando..." />}>
                 <VerificarCertificado />
@@ -206,7 +204,7 @@ function App() {
           <Route
             path="/admin/crear-usuario"
             element={
-              <AdminRoute>
+              <AdminRoute allowedRoles={['admin']}>
                 <AdminLayout>
                   <Suspense fallback={<LoadingSpinner fullScreen size="xl" variant="montessori" message="Cargando..." />}>
                     <CrearUsuario />
@@ -218,7 +216,7 @@ function App() {
           <Route
             path="/admin/regenerar-codigos"
             element={
-              <AdminRoute>
+              <AdminRoute allowedRoles={['admin']}>
                 <AdminLayout>
                   <Suspense fallback={<LoadingSpinner fullScreen size="xl" variant="montessori" message="Cargando..." />}>
                     <RegenerarCodigos />
@@ -242,7 +240,7 @@ function App() {
           <Route
             path="/admin/diagnostico-codigos"
             element={
-              <AdminRoute>
+              <AdminRoute allowedRoles={['admin']}>
                 <AdminLayout>
                   <Suspense fallback={<LoadingSpinner fullScreen size="xl" variant="montessori" message="Cargando..." />}>
                     <DiagnosticoCodigos />
@@ -438,6 +436,7 @@ function App() {
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
         </Router>
         </AuthProvider>
       </NotificationProvider>

@@ -81,7 +81,7 @@ const FormationList = ({ inactive = false }) => (
 );
 
 const CredentialsPanel = ({ userData, showPassword, onTogglePassword, onCopy }) => {
-  const hasCredentials = userData?.mailClassroom && userData?.passwordClassroom;
+  const hasCredentials = Boolean(userData?.mailClassroom);
 
   return (
     <section className="dashboard-panel p-5 sm:p-6" aria-labelledby="classroom-access-title">
@@ -110,6 +110,7 @@ const CredentialsPanel = ({ userData, showPassword, onTogglePassword, onCopy }) 
               </button>
             </div>
           </div>
+          {userData.passwordClassroom && (
           <div>
             <p className="mb-1.5 text-xs font-semibold tracking-[0.01em] text-slate-500 dark:text-slate-400">Contraseña de acceso</p>
             <div className="secure-field">
@@ -134,6 +135,7 @@ const CredentialsPanel = ({ userData, showPassword, onTogglePassword, onCopy }) 
               </button>
             </div>
           </div>
+          )}
           <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
             Usa estos accesos para Classroom, correo, Drive y Calendar.
           </p>
@@ -155,7 +157,7 @@ const CertificatesPanel = ({ userData, onCopy }) => {
     : '';
 
   const links = [
-    { label: 'Vista pública del perfil', value: publicProfileUrl },
+    { label: 'Perfil académico · uso privado', value: publicProfileUrl },
     ...obtenerDocumentosPorNivel(userData, origin).map(documento => ({
       label: documento.label, value: documento.url,
     })),
@@ -166,7 +168,7 @@ const CertificatesPanel = ({ userData, onCopy }) => {
     <details className="dashboard-panel group overflow-hidden" open={false}>
       <summary className="apple-press flex min-h-16 cursor-pointer list-none items-center gap-3 px-5 py-4 marker:hidden sm:px-6">
         <FolderOpenIcon className="h-5 w-5 text-blue" aria-hidden="true" />
-        <span className="min-w-0 flex-1 text-base font-bold text-slate-900 dark:text-white">Certificados y enlaces públicos</span>
+        <span className="min-w-0 flex-1 text-base font-bold text-slate-900 dark:text-white">Certificados y verificación</span>
         <ChevronRightIcon className="h-5 w-5 text-slate-400 transition-transform duration-300 group-open:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
       </summary>
       <div className="divide-y divide-slate-200/80 border-t border-slate-200/80 px-5 dark:divide-white/10 dark:border-white/10 sm:px-6">

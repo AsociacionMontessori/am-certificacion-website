@@ -11,7 +11,7 @@ import {
   orderBy,
   serverTimestamp 
 } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { db } from '../config/data';
 import { getMateriasPorNivel } from '../data/materiasPorNivel';
 
 /**

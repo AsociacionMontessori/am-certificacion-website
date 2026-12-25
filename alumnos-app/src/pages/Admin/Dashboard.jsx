@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { collection, getDocs, query, orderBy, getDoc, doc } from 'firebase/firestore';
-import { db } from '../../config/firebase';
+import { db } from '../../config/data';
 import { 
   UserGroupIcon, 
   MagnifyingGlassIcon,
@@ -25,6 +25,7 @@ const AdminDashboard = () => {
   const [alumnos, setAlumnos] = useState([]);
   const [ultimoAlumnoId, setUltimoAlumnoId] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [unavailable, setUnavailable] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filtroNivel, setFiltroNivel] = useState('');
   const [filtroEstado, setFiltroEstado] = useState('');
@@ -37,8 +38,11 @@ const AdminDashboard = () => {
   const [nivelesDisponibles, setNivelesDisponibles] = useState([]);
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState(() => {
-    const saved = localStorage.getItem('adminViewMode');
-    return saved || 'table'; // tabla por defecto; tarjetas siguen disponibles como preferencia
+    try {
+      return localStorage.getItem('adminViewMode') === 'cards' ? 'cards' : 'table';
+    } catch {
+      return 'table';
+    }
   });
 
   useEffect(() => {
@@ -47,12 +51,13 @@ const AdminDashboard = () => {
         let alumnosData;
         
         // Si es usuario de grupos, solo cargar alumnos asignados
-        if (userData?.rol === 'grupos' && userData?.alumnosAsignados?.length > 0) {
+        if (userData?.rol === 'grupos') {
           // Cargar solo los alumnos asignados
-          const alumnosPromises = userData.alumnosAsignados.map(async (alumnoId) => {
+          const ids = Array.isArray(userData.alumnosAsignados) ? userData.alumnosAsignados : [];
+          const alumnosPromises = ids.map(async (alumnoId) => {
             const alumnoDoc = await getDoc(doc(db, 'alumnos', alumnoId));
             if (alumnoDoc.exists()) {
-              return { id: alumnoDoc.id, ...alumnoDoc.data() };
+              return { ...alumnoDoc.data(), id: alumnoDoc.id };
             }
             return null;
           });
@@ -65,8 +70,8 @@ const AdminDashboard = () => {
           );
           const querySnapshot = await getDocs(alumnosQuery);
           alumnosData = querySnapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data()
+            ...doc.data(),
+            id: doc.id
           }));
         }
         
@@ -91,8 +96,8 @@ const AdminDashboard = () => {
           }
         }
         setUltimoAlumnoId(latest?.id || null);
-      } catch (error) {
-        console.error('Error al cargar alumnos:', error);
+      } catch {
+        setUnavailable(true);
       }
       setLoading(false);
     };
@@ -227,6 +232,17 @@ const AdminDashboard = () => {
     inactivos: alumnos.filter(a => a.estado === 'Inactivo').length
   };
 
+  if (unavailable) {
+    return (
+      <div role="alert" className="space-y-4 p-6 text-slate-900 dark:text-white">
+        <h1 className="text-xl font-bold">No se pudo cargar el listado</h1>
+        <p>Revisa tu conexión y los permisos de tu cuenta. Tus registros no se han modificado.</p>
+        <button type="button" className="min-h-11 rounded-xl bg-blue px-4 font-semibold text-white"
+          onClick={() => window.location.reload()}>Volver a intentar</button>
+      </div>
+    );
+  }
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -321,11 +337,11 @@ const AdminDashboard = () => {
               <button
                 onClick={() => {
                   setViewMode('table');
-                  localStorage.setItem('adminViewMode', 'table');
+                  try { localStorage.setItem('adminViewMode', 'table'); } catch { /* Preferencia opcional. */ }
                 }}
                 className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   viewMode === 'table'
-                    ? 'bg-white dark:bg-gray-600 text-blue shadow-sm'
+                    ? 'bg-white dark:bg-gray-600 text-blue dark:text-cyan-100 shadow-sm'
                     : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                 }`}
                 title="Vista de tabla"
@@ -336,11 +352,11 @@ const AdminDashboard = () => {
               <button
                 onClick={() => {
                   setViewMode('cards');
-                  localStorage.setItem('adminViewMode', 'cards');
+                  try { localStorage.setItem('adminViewMode', 'cards'); } catch { /* Preferencia opcional. */ }
                 }}
                 className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   viewMode === 'cards'
-                    ? 'bg-white dark:bg-gray-600 text-blue shadow-sm'
+                    ? 'bg-white dark:bg-gray-600 text-blue dark:text-cyan-100 shadow-sm'
                     : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                 }`}
                 title="Vista de tarjetas"
@@ -497,7 +513,7 @@ const AdminDashboard = () => {
                 <tr key={alumno.id} className={`hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors ${esReciente ? 'bg-yellow/5 dark:bg-yellow/10' : ''}`}>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
                     <div className="flex items-center gap-2">
-                      {alumno.nombre || 'N/A'}
+                      <span>{alumno.nombre || 'N/A'}</span>
                       {esReciente && (
                         <SparklesIcon 
                           className="w-5 h-5 text-yellow"
@@ -563,7 +579,7 @@ const AdminDashboard = () => {
               <div className="flex items-start justify-between mb-3">
                 <div className="flex-1 min-w-0">
                   <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white mb-1 truncate flex items-center gap-2">
-                    {alumno.nombre || 'N/A'}
+                    <span>{alumno.nombre || 'N/A'}</span>
                     {esReciente && (
                       <SparklesIcon 
                         className="w-5 h-5 text-yellow flex-shrink-0"

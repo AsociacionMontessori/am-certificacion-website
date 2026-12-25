@@ -6,7 +6,7 @@ import {
   getDoc,
   doc
 } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { db } from '../config/data';
 
 const normalizarTexto = (valor) => (valor || '').toString().trim().toLowerCase();
 

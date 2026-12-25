@@ -8,7 +8,7 @@ import {
   orderBy,
   limit
 } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { db } from '../config/data';
 import { formatearMateriasParaEmail, formatearMateriasParaEmailTexto } from './notificacionesService';
 
 /**

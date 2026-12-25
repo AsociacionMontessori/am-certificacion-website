@@ -1,4 +1,5 @@
 import { auth } from '../config/firebase';
+import { stripeDestination } from '../utils/stripeDestination';
 
 const DEFAULT_ALUMNO_CHECKOUT =
   'https://us-central1-certificacionmontessori.cloudfunctions.net/createAlumnoCheckout';
@@ -19,9 +20,10 @@ const getAuthHeaders = async () => {
   };
 };
 
-const postStripeEndpoint = async (url, body = {}) => {
+const postStripeEndpoint = async (url, body = {}, portal = false) => {
   const headers = await getAuthHeaders();
   const response = await fetch(url, {
+    redirect: 'error', cache: 'no-store', referrerPolicy: 'no-referrer',
     method: 'POST',
     headers,
     body: JSON.stringify(body),
@@ -33,7 +35,7 @@ const postStripeEndpoint = async (url, body = {}) => {
   if (!data.url) {
     throw new Error('Respuesta de pago incompleta');
   }
-  return data.url;
+  return stripeDestination(data.url, portal);
 };
 
 export const redirectToAlumnoCheckout = (pagoId) =>
@@ -52,7 +54,7 @@ export const redirectToSubscriptionCheckout = () =>
   });
 
 export const redirectToCustomerPortal = () =>
-  postStripeEndpoint(import.meta.env.VITE_STRIPE_PORTAL_URL || DEFAULT_PORTAL, {}).then(
+  postStripeEndpoint(import.meta.env.VITE_STRIPE_PORTAL_URL || DEFAULT_PORTAL, {}, true).then(
     (url) => {
       window.location.href = url;
     },

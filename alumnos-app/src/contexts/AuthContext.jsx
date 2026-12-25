@@ -1,155 +1,72 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useState } from 'react';
-import { 
-  onAuthStateChanged, 
-  signInWithEmailAndPassword, 
-  signOut
-} from 'firebase/auth';
+import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { auth } from '../config/firebase';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { loginMessage } from '../utils/session';
+import LoadingSpinner from '../components/LoadingSpinner';
 
-const AuthContext = createContext({});
+const AuthContext = createContext(null);
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth debe usarse dentro de AuthProvider');
-  }
+  if (!context) throw new Error('useAuth debe usarse dentro de AuthProvider');
   return context;
 };
 
-export const AuthProvider = ({ children }) => {
-  const [currentUser, setCurrentUser] = useState(null);
-  const [userData, setUserData] = useState(null);
-  const [loading, setLoading] = useState(true);
+const empty = { currentUser: null, userData: null, loading: false };
+
+async function login(email, password) {
+  try {
+    const { user } = await signInWithEmailAndPassword(auth, email.trim(), password);
+    return { success: true, user };
+  } catch (error) {
+    return { success: false, error: loginMessage(error.code) };
+  }
+}
+
+async function logout() {
+  try {
+    await signOut(auth);
+    return { success: true };
+  } catch {
+    return { success: false, error: 'No se pudo cerrar la sesión. Inténtalo de nuevo.' };
+  }
+}
+
+export function AuthProvider({ children }) {
+  const [session, setSession] = useState({ ...empty, loading: true });
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        setCurrentUser(user);
-        setLoading(true);
-        // Cargar datos adicionales del usuario desde Firestore
-        try {
-          // Primero intentar cargar como admin
-          const adminDoc = await getDoc(doc(db, 'admins', user.uid));
-          
-          if (adminDoc.exists()) {
-            const adminData = adminDoc.data();
-            const userDataWithRole = { 
-              id: adminDoc.id, 
-              ...adminData, 
-              rol: 'admin' 
-            };
-            setUserData(userDataWithRole);
-          } else {
-            // Si no es admin, intentar como directivo
-            const directivoDoc = await getDoc(doc(db, 'directivos', user.uid));
-            
-            if (directivoDoc.exists()) {
-              const directivoData = directivoDoc.data();
-              const userDataWithRole = { 
-                id: directivoDoc.id, 
-                ...directivoData, 
-                rol: 'directivo' 
-              };
-              setUserData(userDataWithRole);
-            } else {
-              // Si no es directivo, intentar como catedrático
-              const catedraticoDoc = await getDoc(doc(db, 'catedraticos', user.uid));
-
-              if (catedraticoDoc.exists()) {
-                const catedraticoData = catedraticoDoc.data();
-                const userDataWithRole = {
-                  id: catedraticoDoc.id,
-                  ...catedraticoData,
-                  rol: 'catedratico'
-                };
-                setUserData(userDataWithRole);
-              } else {
-                // Si no es directivo, intentar como grupos
-                const gruposDoc = await getDoc(doc(db, 'grupos', user.uid));
-                
-                if (gruposDoc.exists()) {
-                  const gruposData = gruposDoc.data();
-                  const userDataWithRole = { 
-                    id: gruposDoc.id, 
-                    ...gruposData, 
-                    rol: 'grupos' 
-                  };
-                  setUserData(userDataWithRole);
-                } else {
-                  // Si no es grupos, intentar como alumno
-                  const alumnoDoc = await getDoc(doc(db, 'alumnos', user.uid));
-                  
-                  if (alumnoDoc.exists()) {
-                    const alumnoData = alumnoDoc.data();
-                    const userDataWithRole = { 
-                      id: alumnoDoc.id, 
-                      ...alumnoData, 
-                      rol: 'alumno' 
-                    };
-                    setUserData(userDataWithRole);
-                  } else {
-                    console.warn('⚠️ Usuario no encontrado en admins, directivos, catedráticos, grupos ni alumnos:', user.uid);
-                    console.warn('⚠️ Verifica que exista un documento en Firestore con ID =', user.uid);
-                    // Si no existe en ninguna colección, no establecer userData
-                    setUserData(null);
-                  }
-                }
-              }
-            }
-          }
-        } catch (error) {
-          console.error('❌ Error al cargar datos del usuario:', error);
-          setUserData(null);
-        }
-      } else {
-        setCurrentUser(null);
-        setUserData(null);
+    let generation = 0;
+    const unsubscribe = onAuthStateChanged(auth, async user => {
+      const request = ++generation;
+      if (!user) {
+        setSession(empty);
+        return;
       }
-      setLoading(false);
+      // Descartar lecturas que terminen después de salir o cambiar de usuario.
+      const isCurrent = () => request === generation && auth.currentUser?.uid === user.uid;
+      setSession({ ...empty, loading: true });
+      let userData = null;
+      try {
+        const { loadProfile } = await import('../services/sessionProfile');
+        userData = await loadProfile(user, isCurrent);
+      } catch {
+        // Nunca entrar a una vista privada con un perfil sin verificar.
+      }
+      if (isCurrent()) setSession({ currentUser: user, userData, loading: false });
     });
-
-    return unsubscribe;
+    return () => {
+      generation++;
+      unsubscribe();
+    };
   }, []);
 
-  const login = async (email, password) => {
-    try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      return { success: true, user: userCredential.user };
-    } catch (error) {
-      console.error('Error al iniciar sesión:', error);
-      return { 
-        success: false, 
-        error: error.message 
-      };
-    }
-  };
-
-  const logout = async () => {
-    try {
-      await signOut(auth);
-      setUserData(null);
-      return { success: true };
-    } catch (error) {
-      console.error('Error al cerrar sesión:', error);
-      return { success: false, error: error.message };
-    }
-  };
-
-  const value = {
-    currentUser,
-    userData,
-    login,
-    logout,
-    loading
-  };
-
   return (
-    <AuthContext.Provider value={value}>
-      {!loading && children}
+    <AuthContext.Provider value={{ ...session, login, logout }}>
+      {session.loading
+        ? <LoadingSpinner fullScreen message="Preparando tu portal…" />
+        : children}
     </AuthContext.Provider>
   );
-};
-
+}

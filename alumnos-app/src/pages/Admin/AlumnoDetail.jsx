@@ -1,10 +1,9 @@
 import EnlacesDocumentosPorNivel from '../../components/EnlacesDocumentosPorNivel';
 import { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { doc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { db, auth } from '../../config/firebase';
-import { ArrowLeftIcon, CalendarIcon, ChartBarIcon, AcademicCapIcon, CurrencyDollarIcon, PencilIcon, CheckIcon, XMarkIcon, EyeIcon, EyeSlashIcon, ClipboardDocumentIcon, ArrowRightOnRectangleIcon } from '@heroicons/react/24/outline';
+import { db } from '../../config/data';
+import { ArrowLeftIcon, CalendarIcon, ChartBarIcon, AcademicCapIcon, CurrencyDollarIcon, PencilIcon, CheckIcon, XMarkIcon, ClipboardDocumentIcon } from '@heroicons/react/24/outline';
 import { formatearFechaLarga, formatearFechaInput } from '../../utils/formatearFecha';
 import { useNotifications } from '../../contexts/NotificationContext';
 import useCanEdit from '../../hooks/useCanEdit';
@@ -17,13 +16,11 @@ import MensajesDelAlumno from '../../components/MensajesDelAlumno';
 
 const AlumnoDetail = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
   const canEdit = useCanEdit();
   const [alumno, setAlumno] = useState(null);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [signingIn, setSigningIn] = useState(false);
   const [formData, setFormData] = useState({
     matricula: '',
     email: '',
@@ -36,12 +33,10 @@ const AlumnoDetail = () => {
     fechaEgresoEstimada: '',
     estado: 'Activo',
     mailClassroom: '',
-    passwordClassroom: ''
   });
   const [nivelesHistorialEdit, setNivelesHistorialEdit] = useState([]);
   const [nivelesDisponibles, setNivelesDisponibles] = useState([]);
   const [selectedNivelId, setSelectedNivelId] = useState(null);
-  const [showPassword, setShowPassword] = useState(false);
   const [notasPrivadas, setNotasPrivadas] = useState('');
   const [notasOriginales, setNotasOriginales] = useState('');
   const [guardandoNotas, setGuardandoNotas] = useState(false);
@@ -84,7 +79,6 @@ const AlumnoDetail = () => {
       fechaEgresoEstimada: fechaEgresoEstimada,
       estado: datos.estado || 'Activo',
       mailClassroom: datos.mailClassroom || '',
-      passwordClassroom: datos.passwordClassroom || ''
     });
     const historial = getHistorialNiveles(datos);
     setNivelesHistorialEdit(historial);
@@ -219,7 +213,6 @@ const AlumnoDetail = () => {
         fechaEgresoEstimada: formData.fechaEgresoEstimada ? new Date(formData.fechaEgresoEstimada) : null,
         estado: estadoActualizado,
         mailClassroom: formData.mailClassroom || null,
-        passwordClassroom: formData.passwordClassroom || null
       };
 
       await updateDoc(doc(db, 'alumnos', id), updateData);
@@ -266,71 +259,6 @@ const AlumnoDetail = () => {
       showError('Error al guardar las notas privadas');
     } finally {
       setGuardandoNotas(false);
-    }
-  };
-
-  // Función para iniciar sesión como este usuario
-  const handleSignInAsUser = async () => {
-    if (!alumno?.email) {
-      showError('No se puede iniciar sesión: el usuario no tiene email');
-      return;
-    }
-
-    // Obtener la contraseña del documento del alumno en Firestore
-    const password = alumno.passwordTemporal;
-
-    if (!password) {
-      const userPassword = await showPrompt(
-        'La contraseña no está disponible en el sistema. Por favor, ingresa la contraseña del usuario:',
-        {
-          title: 'Ingresar contraseña',
-          type: 'password',
-          placeholder: 'Contraseña del usuario'
-        }
-      );
-      if (!userPassword) {
-        return;
-      }
-      try {
-        setSigningIn(true);
-        await signInWithEmailAndPassword(auth, alumno.email, userPassword);
-        // Redirigir al dashboard del alumno
-        navigate('/');
-      } catch (error) {
-        console.error('Error al iniciar sesión:', error);
-        showError(`Error al iniciar sesión: ${error.message}`);
-      } finally {
-        setSigningIn(false);
-      }
-      return;
-    }
-
-    try {
-      setSigningIn(true);
-      await signInWithEmailAndPassword(auth, alumno.email, password);
-      // Redirigir al dashboard del alumno
-      navigate('/');
-    } catch (error) {
-      console.error('Error al iniciar sesión:', error);
-      // Si la contraseña no funciona, pedirla manualmente
-      const userPassword = await showPrompt(
-        'La contraseña registrada no funcionó. Por favor, ingresa la contraseña del usuario:',
-        {
-          title: 'Ingresar contraseña',
-          type: 'password',
-          placeholder: 'Contraseña del usuario'
-        }
-      );
-      if (userPassword) {
-        try {
-          await signInWithEmailAndPassword(auth, alumno.email, userPassword);
-          navigate('/');
-        } catch (retryError) {
-          showError(`Error al iniciar sesión: ${retryError.message}`);
-        }
-      }
-    } finally {
-      setSigningIn(false);
     }
   };
 
@@ -381,23 +309,6 @@ const AlumnoDetail = () => {
             Detalles del alumno
           </p>
         </div>
-        <button
-          onClick={handleSignInAsUser}
-          disabled={signingIn}
-          className="inline-flex items-center px-4 py-2 bg-blue text-white rounded-lg hover:bg-blue/90 font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {signingIn ? (
-            <>
-              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-              Iniciando sesión...
-            </>
-          ) : (
-            <>
-              <ArrowRightOnRectangleIcon className="w-5 h-5 mr-2" />
-              Iniciar sesión como este usuario
-            </>
-          )}
-        </button>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -879,50 +790,6 @@ const AlumnoDetail = () => {
                 </dd>
               )}
             </div>
-            <div>
-              <dt className="text-sm font-medium text-gray-500">Contraseña de Classroom</dt>
-              {editing && canEdit ? (
-                <input
-                  type="text"
-                  value={formData.passwordClassroom}
-                  onChange={(e) => setFormData({ ...formData, passwordClassroom: e.target.value })}
-                  className="mt-1 w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
-                  placeholder="Contraseña de Classroom"
-                />
-              ) : (
-                <dd className="text-sm text-gray-900 dark:text-white mt-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono flex-1">
-                      {showPassword ? (alumno.passwordClassroom || 'N/A') : (alumno.passwordClassroom ? '••••••••' : 'N/A')}
-                    </span>
-                    {alumno.passwordClassroom && (
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => handleCopyToClipboard(alumno.passwordClassroom, 'Contraseña de Classroom')}
-                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue dark:hover:text-blue"
-                          title="Copiar contraseña"
-                        >
-                          <ClipboardDocumentIcon className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword(!showPassword)}
-                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
-                          title={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                        >
-                          {showPassword ? (
-                            <EyeSlashIcon className="w-4 h-4" />
-                          ) : (
-                            <EyeIcon className="w-4 h-4" />
-                          )}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </dd>
-              )}
-            </div>
           </dl>
         </div>
 
@@ -1103,14 +970,14 @@ const AlumnoDetail = () => {
         {/* Vista Pública y Certificado */}
         <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
           <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-            Enlaces Públicos
+            Documentos del alumno
 
           </h2>
 
           {/* Vista Pública */}
           <div className="mb-4">
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
-              Vista pública del perfil:
+              Perfil académico (requiere acceso):
             </p>
             <div className="flex flex-col sm:flex-row gap-2">
               <input

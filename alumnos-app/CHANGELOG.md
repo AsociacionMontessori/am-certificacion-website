@@ -5,6 +5,14 @@ Todos los cambios notables de este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.5.0] - Candidata, 25 de diciembre de 2026
+
+- Acceso más ligero en móvil, con navegación de teclado, avisos de sesión y carga por sección.
+- Los expedientes y enlaces personales requieren una cuenta autorizada. La verificación pública por folio y código no muestra los datos del expediente.
+- Altas administrativas sin sustituir la sesión del operador ni solicitar la contraseña de Classroom.
+- Controles coordinados de perfiles, documentos y comprobantes. Las reglas y funciones se publican por separado.
+- Pruebas de privacidad y permisos con datos de ejemplo, además de las pruebas académicas existentes.
+
 ## [0.4.0] - 18 de diciembre de 2026
 
 - Barra de acciones adaptable en administración y alumnos; ayuda en línea sin tapar la navegación.

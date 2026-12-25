@@ -17,51 +17,22 @@ const CertificadoDigital = () => {
   const forzarConstancia = tipoDocumento === 'constancia';
 
   useEffect(() => {
-    const loadCertificado = async () => {
-      // Log para debugging en Safari iOS
-      if (typeof window !== 'undefined') {
-        console.log('🔍 CertificadoDigital - Cargando certificado:', {
-          id,
-          userAgent: navigator.userAgent,
-          url: window.location.href,
-          pathname: window.location.pathname
-        });
-      }
-
-      if (!id) {
-        console.error('❌ CertificadoDigital - No se proporcionó ID');
-        setLoading(false);
-        return;
-      }
-
-      try {
-        const data = await obtenerCertificado(id, nivelIdParam || undefined);
-
-        if (!data) {
-          console.error('❌ CertificadoDigital - No se encontró certificado para ID:', id);
-        } else {
-          console.log('✅ CertificadoDigital - Certificado cargado exitosamente');
-        }
-
+    let active = true;
+    setCertificado(null);
+    setLoading(true);
+    obtenerCertificado(id, nivelIdParam || undefined).then(data => {
+      if (active) {
         setCertificado(data);
-      } catch (error) {
-        console.error('❌ CertificadoDigital - Error al cargar certificado:', error);
-        console.error('Detalles del error:', {
-          message: error.message,
-          code: error.code,
-          stack: error.stack
-        });
+        setLoading(false);
       }
-      setLoading(false);
-    };
-
-    loadCertificado();
+    });
+    return () => { active = false; };
   }, [id, nivelIdParam]);
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue"></div>
+        <span role="status">Consultando el documento…</span>
       </div>
     );
   }
@@ -84,7 +55,7 @@ const CertificadoDigital = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
-          <p className="text-gray-600">Certificado no encontrado</p>
+          <p className="text-gray-600">No pudimos abrir el certificado. Revisa tu conexión o solicita apoyo a la Asociación.</p>
         </div>
       </div>
     );
@@ -114,17 +85,10 @@ const CertificadoDigital = () => {
   const esCursoCertificado = esCurso(nivelCertificado);
   const esCursoActual = esCurso(nivelActual);
 
-  // Asegurar que el código esté presente antes de generar la URL
-  if (!codigoVerificacion) {
-    console.error('⚠️ No hay código de verificación disponible');
-  }
-
-  // Generar URL de verificación (React Router maneja automáticamente la codificación)
-  // Nota: No usar encodeURIComponent aquí porque React Router ya maneja los parámetros
-  // Safari iOS puede tener problemas con parámetros, por eso normalizamos al recibirlos
-  const urlVerificacion = codigoVerificacion
-    ? `${window.location.origin}/verificar/${folio}/${codigoVerificacion}`
-    : `${window.location.origin}/verificar/${folio}/PENDIENTE`;
+  const urlVerificacion = new URL(
+    '/verificar/' + encodeURIComponent(folio) + '/' + encodeURIComponent(codigoVerificacion),
+    window.location.origin,
+  ).href;
   const formatearFechaSiExiste = (fecha) => (fecha ? formatearFechaLarga(fecha) : null);
   const fechaIngresoCertificado = formatearFechaSiExiste(graduacion?.fechaIngresoNivel || alumno.fechaIngreso);
   const fechaEgresoCertificado = formatearFechaSiExiste(graduacion?.fechaEgresoNivel || alumno.fechaEgreso);
@@ -141,17 +105,17 @@ const CertificadoDigital = () => {
   const descripcionProgramaConstancia = programaActual || (esNivelGuia ? `Guía Montessori` : nivelActual || 'Certificación Montessori');
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-8 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto certificado-print">
         {/* Certificado */}
         <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border-4 border-blue">
           {/* Header con sello */}
-          <div className="bg-gradient-to-r from-blue via-blue-600 to-blue relative px-8 py-12 text-center">
+          <div className="bg-gradient-to-r from-[#005668] to-[#006579] relative px-5 py-8 sm:px-8 sm:py-12 text-center">
             <div className="absolute top-4 right-4">
               <ShieldCheckIcon className="w-16 h-16 text-white/20" />
             </div>
             <div className="relative z-10">
-              <h1 className="text-4xl font-bold text-white mb-4">
+              <h1 className="text-2xl sm:text-4xl font-bold text-white mb-4">
                 {mostrarCertificado ? 'CERTIFICADO DIGITAL' : 'CONSTANCIA DE ESTUDIOS'}
               </h1>
               <p className="text-white/90 text-lg">Asociación Montessori de México A.C.</p>
@@ -194,7 +158,7 @@ const CertificadoDigital = () => {
           {/* Contenido del certificado */}
           <div className="px-8 py-12 space-y-8">
             {/* Texto de certificación */}
-            <div className="text-justify leading-relaxed text-gray-800 space-y-4">
+            <div className="text-left sm:text-justify leading-relaxed text-gray-800 space-y-4">
               <p className="text-base">
                 La <strong>Asociación Montessori de México A.C.</strong> (RFC: AMM6502191Y4),
                 constituida el 2 de febrero de 1965 mediante Escritura Pública No. 41,568 ante
@@ -271,7 +235,7 @@ const CertificadoDigital = () => {
                 </p>
                 <p className="text-sm">
                   Este documento cuenta con un código de verificación y sello digital.
-                  Verifica su autenticidad en: <a href={urlVerificacion} className="text-blue hover:underline break-all">{urlVerificacion}</a> usando el folio y el código QR.
+                  Verifica su autenticidad en: <a href={urlVerificacion} className="text-blue dark:text-cyan-200 print:text-black underline underline-offset-2 break-all">{urlVerificacion}</a> usando el folio y el código QR.
                 </p>
                 <p className="text-sm">
                   <strong>Firmante evaluador CONOCER:</strong> Ana Daniela García González Vega,
@@ -283,7 +247,7 @@ const CertificadoDigital = () => {
             {/* Código QR y verificación */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t-2 border-gray-200">
               <div className="flex flex-col items-center">
-                <h3 className="text-sm font-semibold text-gray-700 mb-4">Código de Verificación</h3>
+                <h2 className="text-sm font-semibold text-gray-700 mb-4">Código de Verificación</h2>
                 <div className="bg-gray-100 rounded-lg p-4 font-mono text-lg font-bold text-gray-800">
                   {codigoVerificacion || 'Generando...'}
                 </div>
@@ -301,9 +265,10 @@ const CertificadoDigital = () => {
                 </a>
               </div>
               <div className="flex flex-col items-center">
-                <h3 className="text-sm font-semibold text-gray-700 mb-4">Código QR</h3>
+                <h2 className="text-sm font-semibold text-gray-700 mb-4">Código QR</h2>
                 <div className="bg-white p-4 rounded-lg border-2 border-gray-200">
                   <QRCodeSVG
+                    title="Código QR de verificación del documento"
                     value={urlVerificacion}
                     size={150}
                     level="H"
@@ -363,13 +328,14 @@ const CertificadoDigital = () => {
           </button>
           <button
             onClick={async () => {
-              const url = window.location.href;
+              const url = urlVerificacion;
               if (navigator.share) {
                 navigator.share({
                   title: `${mostrarCertificado ? 'Certificado Digital' : 'Constancia de Estudios'} - ${alumno.nombreCompleto}`,
                   text: `Certificado digital de ${alumno.nombreCompleto}`,
                   url: url
-                }).catch(async () => {
+                }).catch(async error => {
+                  if (error.name === "AbortError") return;
                   // Si falla, copiar al portapapeles
                   try {
                     await navigator.clipboard.writeText(url);
@@ -391,7 +357,7 @@ const CertificadoDigital = () => {
             className="inline-flex items-center px-6 py-3 bg-green text-gray-900 dark:text-gray-900 rounded-lg hover:bg-green/90 transition-colors shadow-lg"
           >
             <ShareIcon className="w-5 h-5 mr-2" />
-            Compartir Certificado
+            Compartir verificación
           </button>
         </div>
       </div>
@@ -527,7 +493,7 @@ const CertificadoDigital = () => {
           }
         }
       `}</style>
-    </div>
+    </main>
   );
 };
 

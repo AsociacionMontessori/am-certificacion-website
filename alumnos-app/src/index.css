@@ -389,7 +389,7 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
 
   .student-nav-item-active {
     background: rgba(0, 151, 178, 0.08);
-    color: #0097b2;
+    color: #006579;
   }
 
   .student-nav-item-active::before {
@@ -438,7 +438,7 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
   }
 
   .student-bottom-item-active {
-    color: #0097b2;
+    color: #006579;
   }
 
   .student-bottom-item-active::before {
@@ -529,7 +529,7 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
 
   .attention-icon-blue {
     background: rgba(0, 151, 178, 0.1);
-    color: #0097b2;
+    color: #006579;
   }
 
   .secure-field {
@@ -560,7 +560,7 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
 
   .secure-field-button:hover {
     background: white;
-    color: #0097b2;
+    color: #006579;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   }
 
@@ -570,6 +570,7 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
 
   .login-screen {
     display: grid;
+    align-content: start;
   }
 
   .login-brand-panel,
@@ -580,11 +581,11 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
 
   .login-brand-panel {
     display: flex;
-    min-height: 22rem;
+    min-height: auto;
     align-items: flex-start;
     justify-content: center;
     overflow: hidden;
-    padding: 3rem 1.5rem 1.5rem;
+    padding: 1.5rem 1rem 0;
   }
 
   .login-brand-copy {
@@ -594,7 +595,7 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
     max-width: 34rem;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: 0.5rem;
     text-align: center;
   }
 
@@ -607,7 +608,7 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 2rem 1rem 3rem;
+    padding: 1.25rem 1rem 1.5rem;
   }
 
   .login-form-surface {
@@ -616,7 +617,7 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
     border: 1px solid rgba(226, 232, 240, 0.9);
     border-radius: 1.75rem;
     background: rgba(255, 255, 255, 0.96);
-    padding: clamp(1.5rem, 5vw, 3.5rem);
+    padding: clamp(1.125rem, 5vw, 2.5rem);
     box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
   }
 
@@ -830,7 +831,7 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
 
 .admin-nav-item-active {
   background: rgba(0, 151, 178, 0.08);
-  color: #0097b2;
+  color: #006579;
 }
 
 .admin-nav-item-active::before {
@@ -879,7 +880,7 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
 }
 
 .admin-bottom-item-active {
-  color: #0097b2;
+  color: #006579;
 }
 
 .admin-bottom-item-active::before {
@@ -1203,5 +1204,54 @@ html.dark .bg-gray-200:not([class*="dark:bg-"]) {
 
   .admin-content table {
     font-size: 0.78rem;
+  }
+}
+
+.login-screen :focus-visible { outline: 3px solid #00657b; outline-offset: 3px; }
+.dark .login-screen :focus-visible { outline-color: #67e8f9; }
+.login-screen .apple-input::placeholder { color: #607085; }
+.dark .login-screen .apple-input::placeholder { color: #a2b4cb; }
+.login-screen .apple-input { border-color: #8191a5; }
+.dark .login-screen .apple-input { border-color: #72859d; }
+.login-screen .apple-input#password { padding-right: 3.5rem; }
+@media (max-height: 710px) and (max-width: 899px) {
+  .login-brand-panel { padding-top: 1rem; }
+  .login-brand-copy { flex-direction: row; gap: 0.75rem; text-align: left; }
+  .login-brand-copy img { width: 3.25rem; height: 3.25rem; }
+  .login-brand-copy h1 { font-size: 1.375rem; line-height: 1.2; }
+  .login-brand-copy p { margin-top: 0.15rem; font-size: 1rem; }
+  .login-brand-copy p:last-child { display: none; }
+}
+
+/* Mantener contraste en el tema oscuro sin alterar el azul de los botones. */
+.dark :where(.bg-gray-800, .bg-gray-900, .bg-slate-800, .bg-slate-900, .admin-shell, .dashboard-panel) .text-blue:not(.bg-white) {
+  color: #82e2f1;
+}
+
+.dark :is(.student-nav-item-active, .student-bottom-item-active, .admin-nav-item-active, .admin-bottom-item-active) {
+  color: #82e2f1;
+}
+
+/* A printed verification should stay legible even if the device is in dark mode. */
+@media print {
+  html body .verification-sheet,
+  html body .verification-sheet * {
+    background: white !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+  }
+
+  .verification-sheet {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .verification-sheet a,
+  .verification-sheet button {
+    display: none !important;
+  }
+
+  .verification-sheet dl {
+    break-inside: avoid;
   }
 }

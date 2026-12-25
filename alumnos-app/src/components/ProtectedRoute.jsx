@@ -1,10 +1,11 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import LoadingSpinner from './LoadingSpinner';
 
 const ProtectedRoute = ({ children }) => {
-  const { currentUser, loading } = useAuth();
+  const { currentUser, userData, loading } = useAuth();
 
+  const { pathname } = useLocation();
   if (loading) {
     return (
       <LoadingSpinner 
@@ -16,8 +17,8 @@ const ProtectedRoute = ({ children }) => {
     );
   }
 
-  if (!currentUser) {
-    return <Navigate to="/login" replace />;
+  if (!currentUser || !userData) {
+    return <Navigate to="/login" state={{ from: pathname }} replace />;
   }
 
   return children;

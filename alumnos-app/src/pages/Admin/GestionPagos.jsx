@@ -1,7 +1,8 @@
+import { receiptUrl } from '../../../../src/utils/documentDestinations.mjs';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { collection, query, getDocs, getDoc, doc, updateDoc, serverTimestamp, Timestamp, orderBy } from 'firebase/firestore';
-import { db } from '../../config/firebase';
+import { db } from '../../config/data';
 import { useNotifications } from '../../contexts/NotificationContext';
 import { useAuth } from '../../contexts/AuthContext';
 import useCanEdit from '../../hooks/useCanEdit';
@@ -1166,9 +1167,9 @@ const GestionPagos = () => {
           </div>
           
           <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600 flex flex-col gap-2">
-            {pago.comprobanteUrl && (
+            {receiptUrl(pago.comprobanteUrl) && (
               <a
-                href={pago.comprobanteUrl}
+                href={receiptUrl(pago.comprobanteUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center px-3 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-semibold text-sm"
@@ -2737,13 +2738,13 @@ const GestionPagos = () => {
                   <span className="font-medium">Monto:</span> {formatearMoneda(selectedPago.monto || 0)}
                 </p>
               </div>
-              {selectedPago.comprobanteUrl && (
+              {receiptUrl(selectedPago.comprobanteUrl) && (
                 <div className="bg-yellow/10 border border-yellow/20 rounded-lg p-3 mb-4">
                   <p className="text-sm text-yellow">
                     ⚠️ Ya existe un comprobante para este pago. Se reemplazará por el nuevo archivo.
                   </p>
                   <a
-                    href={selectedPago.comprobanteUrl}
+                    href={receiptUrl(selectedPago.comprobanteUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs text-blue hover:underline mt-1 inline-block"
@@ -2971,13 +2972,13 @@ const GestionPagos = () => {
               </div>
 
               {/* Comprobante */}
-              {selectedPago.comprobanteUrl && (
+              {receiptUrl(selectedPago.comprobanteUrl) && (
                 <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 border border-gray-200 dark:border-gray-600">
                   <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">
                     <span className="font-medium">Comprobante:</span>
                   </p>
                   <a
-                    href={selectedPago.comprobanteUrl}
+                    href={receiptUrl(selectedPago.comprobanteUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-blue hover:underline inline-flex items-center gap-1"

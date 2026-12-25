@@ -37,6 +37,12 @@ export default {
         },
         green: "#7ED957"
       },
+      textColor: {
+        blue: "#006579",
+      },
+      backgroundColor: {
+        blue: "#006579",
+      },
       spacing: {
         '-241': '-241px',
         '144': '144px',

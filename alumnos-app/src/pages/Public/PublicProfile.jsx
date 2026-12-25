@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { doc, getDoc, collection, query, where, getDocs } from 'firebase/firestore';
-import { db } from '../../config/firebase';
+import { db } from '../../config/data';
 import { AcademicCapIcon, UserIcon, CalendarIcon, DocumentTextIcon, PrinterIcon, ClipboardDocumentIcon, LinkIcon } from '@heroicons/react/24/outline';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { formatearFechaLarga } from '../../utils/formatearFecha';
@@ -209,7 +209,7 @@ const PublicProfile = () => {
   // Función para copiar el enlace de verificación
   const handleCopyVerificationLink = async () => {
     if (alumno?.folioCertificado && alumno?.codigoVerificacion) {
-      const link = `alumnos.certificacionmontessori.com/verificar?folio=${alumno.folioCertificado}&t=${alumno.codigoVerificacion}`;
+      const link = `${window.location.origin}/verificar/${encodeURIComponent(alumno.folioCertificado)}/${encodeURIComponent(alumno.codigoVerificacion)}`;
       await handleCopyToClipboard(link, 'Enlace de verificación');
     }
   };
@@ -242,7 +242,7 @@ const PublicProfile = () => {
       <div className="min-h-screen flex items-center justify-center bg-red/10">
         <div className="bg-white rounded-xl shadow p-6 border border-red/30 max-w-md text-center">
           <h1 className="text-xl font-semibold text-red mb-2">Usuario inactivo</h1>
-          <p className="text-gray-700">El perfil público no está disponible porque la cuenta se encuentra inactiva.</p>
+          <p className="text-gray-700">El perfil académico no está disponible porque la cuenta se encuentra inactiva.</p>
         </div>
       </div>
     );
@@ -689,7 +689,7 @@ const PublicProfile = () => {
                               rel="noopener noreferrer"
                               className="text-blue hover:underline"
                             >
-                              alumnos.certificacionmontessori.com/verificar?folio={alumno.folioCertificado || ''}&t={alumno.codigoVerificacion || ''}
+                              Verificar el documento
                             </a>
                           </p>
                           <button

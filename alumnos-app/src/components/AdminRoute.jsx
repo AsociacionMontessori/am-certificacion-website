@@ -1,4 +1,4 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import LoadingSpinner from './LoadingSpinner';
 
@@ -7,6 +7,7 @@ const AdminRoute = ({ children, allowedRoles }) => {
 
   const rolesPermitidos = allowedRoles || ['admin', 'directivo', 'grupos', 'catedratico'];
 
+  const { pathname } = useLocation();
   if (loading) {
     return (
       <LoadingSpinner 
@@ -18,8 +19,8 @@ const AdminRoute = ({ children, allowedRoles }) => {
     );
   }
 
-  if (!currentUser) {
-    return <Navigate to="/login" replace />;
+  if (!currentUser || !userData) {
+    return <Navigate to="/login" state={{ from: pathname }} replace />;
   }
 
   if (!rolesPermitidos.includes(userData?.rol)) {

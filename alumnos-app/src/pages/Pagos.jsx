@@ -1,3 +1,4 @@
+import { receiptUrl } from '../../../src/utils/documentDestinations.mjs';
 import { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -560,10 +561,10 @@ const Pagos = () => {
                       </div>
                     </div>
                     
-                    {pago.comprobanteUrl && (
+                    {receiptUrl(pago.comprobanteUrl) && (
                       <div className="mt-3 pt-3 border-t border-green-200 dark:border-green-800">
                         <a
-                          href={pago.comprobanteUrl}
+                          href={receiptUrl(pago.comprobanteUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="w-full inline-flex items-center justify-center px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-semibold text-sm"
@@ -930,9 +931,9 @@ const Pagos = () => {
                     </div>
                     
                     <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600 flex flex-col gap-2">
-                      {pago.comprobanteUrl && (
+                      {receiptUrl(pago.comprobanteUrl) && (
                         <a
-                          href={pago.comprobanteUrl}
+                          href={receiptUrl(pago.comprobanteUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="w-full inline-flex items-center justify-center px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-semibold text-sm"

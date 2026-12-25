@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNotifications } from '../contexts/NotificationContext';
 import { doc, getDoc } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { db } from '../config/data';
 import { DocumentTextIcon, UserIcon, AcademicCapIcon, LinkIcon, ShareIcon, EyeIcon } from '@heroicons/react/24/outline';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ExpedienteDocumentos from '../components/ExpedienteDocumentos';
@@ -13,6 +13,9 @@ import { getEstadoBadgeClasses } from '../utils/estadoBadgeClasses';
 
 const Expediente = () => {
   const { currentUser, userData } = useAuth();
+  const verificationUrl = userData?.folioCertificado && userData?.codigoVerificacion
+    ? `${window.location.origin}/verificar/${encodeURIComponent(userData.folioCertificado)}/${encodeURIComponent(userData.codigoVerificacion)}`
+    : null;
   const { success } = useNotifications();
   const [expediente, setExpediente] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -114,12 +117,6 @@ const Expediente = () => {
                 <dd className="text-sm text-gray-900 dark:text-white mt-1">{expediente.mailClassroom}</dd>
               </div>
             )}
-            {expediente?.passwordClassroom && (
-              <div>
-                <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">Contraseña de Classroom</dt>
-                <dd className="text-sm text-gray-900 dark:text-white mt-1 font-mono">{expediente.passwordClassroom}</dd>
-              </div>
-            )}
           </dl>
         </div>
 
@@ -179,31 +176,31 @@ const Expediente = () => {
         <ExpedienteDatos alumnoId={alumnoId} />
       </div>
 
-      {/* Enlaces Públicos - Ocultos si usuario inactivo */}
+      {/* Documentos y verificación - Ocultos si usuario inactivo */}
       {userData?.estado !== 'Inactivo' && (
         <div className="mt-6 bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
           <div className="flex items-center mb-4">
             <LinkIcon className="w-6 h-6 text-blue mr-2" />
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-              Enlaces Públicos
+              Documentos y verificación
             </h2>
           </div>
           <div className="space-y-4">
-            {/* Vista Pública */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Vista pública del perfil
+            {verificationUrl && <div>
+              <label htmlFor="verificacion-publica" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Verificación pública (sin calificaciones)
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   readOnly
-                  value={`${window.location.origin}/public/alumno/${currentUser?.uid}`}
+                  id="verificacion-publica"
+                  value={verificationUrl}
                   className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm min-w-0"
                 />
                 <div className="flex gap-2 sm:flex-shrink-0">
                   <a
-                    href={`/public/alumno/${currentUser?.uid}`}
+                    href={verificationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center px-3 sm:px-4 py-2 bg-blue text-white rounded-lg hover:bg-blue/90 transition-colors text-sm whitespace-nowrap"
@@ -213,7 +210,7 @@ const Expediente = () => {
                   </a>
                   <button
                     onClick={async () => {
-                      const url = `${window.location.origin}/public/alumno/${currentUser?.uid}`;
+                      const url = verificationUrl;
                       try {
                         await navigator.clipboard.writeText(url);
                         success('URL copiada al portapapeles');
@@ -228,7 +225,7 @@ const Expediente = () => {
                   </button>
                 </div>
               </div>
-            </div>
+            </div>}
 
             <EnlacesDocumentosPorNivel alumno={expediente} />
           </div>

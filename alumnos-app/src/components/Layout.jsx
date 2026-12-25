@@ -111,13 +111,17 @@ const Layout = ({ children, previewUserData = null }) => {
       <header className="glass-material fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between border-b border-slate-200/70 px-4 lg:hidden dark:border-white/10">
         <Link to="/" className="apple-press flex min-h-11 items-center gap-2.5 rounded-2xl pr-2">
           <img src="/images/lasc.png" alt="" className="h-10 w-10 object-contain" />
-          <span className="text-base font-bold tracking-[-0.02em] text-slate-900 dark:text-white">Portal Alumnos</span>
+          <span className="text-sm font-bold tracking-[-0.02em] text-slate-900 dark:text-white min-[380px]:text-base">Portal Alumnos</span>
         </Link>
         <div className="flex shrink-0 items-center gap-2">
           <ThemeButton compact />
-          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-blue/10 bg-blue/10 text-sm font-bold text-slate-700 dark:border-blue/20 dark:text-slate-100">
-            {initials}
-          </span>
+          {!isPreview && (
+            <button type="button" onClick={handleLogout}
+              className="apple-press inline-flex min-h-11 items-center gap-1 rounded-xl px-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/10">
+              <ArrowRightOnRectangleIcon className="h-5 w-5" aria-hidden="true" />
+              Salir
+            </button>
+          )}
         </div>
       </header>
 

@@ -6,7 +6,7 @@ import {
   updateProfile,
 } from 'firebase/auth';
 import { collection, doc, getDocFromServer, serverTimestamp, writeBatch } from 'firebase/firestore';
-import { auth, db } from '../config/firebase';
+import { auth, db } from '../config/data';
 import { getMateriasPorNivel } from '../data/materiasPorNivel';
 import { buildNivelEntry } from '../utils/alumnos';
 import { generarFolio, generarCodigoVerificacion } from './certificadoService';
@@ -44,11 +44,10 @@ function prepararAlumno(batch, user, { nombre, email, ...datosAdicionales }) {
     creadoPor: auth.currentUser.uid,
   };
 
-  // Emitir folio y código de verificación desde la creación: sin ellos las
-  // reglas de Firestore bloquean el acceso público a certificado/constancia
-  const folioCertificado = generarFolio(user.uid);
+  // Asignar una única referencia para la verificación remota de documentos.
+  const folioCertificado = generarFolio();
   alumnoData.folioCertificado = folioCertificado;
-  alumnoData.codigoVerificacion = generarCodigoVerificacion(user.uid, folioCertificado);
+  alumnoData.codigoVerificacion = generarCodigoVerificacion();
   alumnoData.fechaEmisionCertificado = serverTimestamp();
 
   if (datosAdicionales.nivel) {

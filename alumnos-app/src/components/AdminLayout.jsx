@@ -88,7 +88,7 @@ const AdminLayout = ({ children, previewUserData = null, previewCanEdit = null }
       ? [
           { name: 'Niveles', href: '/admin/gestion-niveles', icon: BuildingLibraryIcon },
           { name: 'Usuarios administrativos', href: '/admin/usuarios-administrativos', icon: IdentificationIcon },
-          { name: 'Regenerar códigos', href: '/admin/regenerar-codigos', icon: ArrowPathIcon },
+          { name: 'Completar códigos', href: '/admin/regenerar-codigos', icon: ArrowPathIcon },
           { name: 'Diagnóstico', href: '/admin/diagnostico-codigos', icon: WrenchScrewdriverIcon },
         ]
       : [];
@@ -138,7 +138,7 @@ const AdminLayout = ({ children, previewUserData = null, previewCanEdit = null }
 
         {navigation.tools.length > 0 && (
           <div className="mt-7">
-            <p className="px-4 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">Herramientas</p>
+            <p className="px-4 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300">Herramientas</p>
             <nav className="mt-2 space-y-1" aria-label="Herramientas administrativas">
               {navigation.tools.map((item) => (
                 <NavigationLink key={item.href} item={item} active={isActive(item.href)} />
@@ -255,6 +255,12 @@ const AdminLayout = ({ children, previewUserData = null, previewCanEdit = null }
                 </Link>
               ))}
             </div>
+            {!isPreview && (
+              <button type="button" onClick={handleLogout}
+                className="mt-3 min-h-12 w-full rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 dark:text-white">
+                Cerrar sesión
+              </button>
+            )}
           </DialogPanel>
         </div>
       </Dialog>

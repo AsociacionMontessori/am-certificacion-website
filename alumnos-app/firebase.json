@@ -17,10 +17,12 @@
   "hosting": {
     "site": "alumnos-certificacionmontessori",
     "public": "dist",
+    "predeploy": ["node scripts/check-hosting.mjs"],
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/*.map"
     ],
     "rewrites": [
       {
@@ -42,7 +44,15 @@
           },
           {
             "key": "Referrer-Policy",
-            "value": "strict-origin-when-cross-origin"
+            "value": "no-referrer"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow, noarchive"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://apis.google.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://us-central1-certificacionmontessori.cloudfunctions.net https://storage.googleapis.com https://*.firebasestorage.app; frame-src 'self' https://certificacionmontessori.firebaseapp.com https://calendar.google.com https://drive.google.com https://docs.google.com blob:; worker-src 'self'"
           },
           {
             "key": "Permissions-Policy",

@@ -3,24 +3,11 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { registerPwa } from './pwa'
+import { applyTheme, initialTheme } from './utils/session'
 
 registerPwa()
 
-// Aplicar tema antes de renderizar para evitar flash
-const applyInitialTheme = () => {
-  const savedTheme = localStorage.getItem('theme');
-  const root = document.documentElement;
-  
-  if (savedTheme === 'dark') {
-    root.classList.add('dark');
-    root.classList.remove('light');
-  } else {
-    root.classList.remove('dark');
-    root.classList.add('light');
-  }
-};
-
-applyInitialTheme();
+applyTheme(initialTheme())
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

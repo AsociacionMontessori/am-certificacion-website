@@ -1,3 +1,4 @@
+import { documentUrl, privateRequest } from '../../../src/utils/documentDestinations.mjs';
 import { auth } from '../config/firebase';
 
 const BASE_URL = 'https://us-central1-certificacionmontessori.cloudfunctions.net';
@@ -23,6 +24,7 @@ const getAuthHeaders = async () => {
 export const getExpedienteDocsUrls = async (alumnoId) => {
   const headers = await getAuthHeaders();
   const response = await fetch(`${BASE_URL}/getExpedienteDocsUrls`, {
+    ...privateRequest,
     method: 'POST',
     headers,
     body: JSON.stringify({ alumnoId }),
@@ -31,14 +33,16 @@ export const getExpedienteDocsUrls = async (alumnoId) => {
   if (!response.ok) {
     throw new Error(data.error || 'No se pudieron obtener los documentos');
   }
+  const verifiedLinks = entries => (Array.isArray(entries) ? entries : [])
+    .map(entry => ({ ...entry, url: documentUrl(entry.url) }));
   return {
-    docs: data.docs || [],
+    docs: verifiedLinks(data.docs),
     datos: data.datos || {},
     datosFaltantes: data.datosFaltantes || [],
     documentosCompletos: Boolean(data.documentosCompletos),
     // Versiones reemplazadas. Solo llegan con lectura privilegiada
     // (administración o directivos); al alumno le llega vacío.
-    historial: data.historial || [],
+    historial: verifiedLinks(data.historial),
     requeridos: data.requeridos || [],
     opcionales: data.opcionales || [],
     faltantes: data.faltantes || [],
@@ -68,6 +72,7 @@ export const ESCOLARIDAD_OPCIONES = [
 export const guardarDatosExpediente = async (alumnoId, datos) => {
   const headers = await getAuthHeaders();
   const response = await fetch(`${BASE_URL}/guardarDatosExpediente`, {
+    ...privateRequest,
     method: 'POST',
     headers,
     body: JSON.stringify({ alumnoId, ...datos }),
@@ -87,6 +92,7 @@ export const subirDocumentoExpediente = async (alumnoId, docType, file) => {
 
   const headers = await getAuthHeaders();
   const response = await fetch(`${BASE_URL}/getExpedienteUploadUrl`, {
+    ...privateRequest,
     method: 'POST',
     headers,
     body: JSON.stringify({
@@ -102,7 +108,8 @@ export const subirDocumentoExpediente = async (alumnoId, docType, file) => {
     throw new Error(data.error || 'No se pudo preparar la subida');
   }
 
-  const put = await fetch(data.uploadUrl, {
+  const put = await fetch(documentUrl(data.uploadUrl), {
+    ...privateRequest,
     method: 'PUT',
     headers: { 'Content-Type': file.type },
     body: file,

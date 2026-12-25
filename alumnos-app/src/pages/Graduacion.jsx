@@ -2,7 +2,7 @@ import EnlacesDocumentosPorNivel from '../components/EnlacesDocumentosPorNivel';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { doc, getDoc } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { db } from '../config/data';
 import { AcademicCapIcon, CheckCircleIcon, ClockIcon } from '@heroicons/react/24/outline';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { formatearFechaLarga } from '../utils/formatearFecha';

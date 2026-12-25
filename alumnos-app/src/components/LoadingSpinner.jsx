@@ -39,7 +39,7 @@ const LoadingSpinner = ({
   };
 
   const content = (
-    <div className={`flex flex-col items-center justify-center ${className}`}>
+    <div role="status" aria-live="polite" className={`flex flex-col items-center justify-center ${className}`}>
       {spinnerVariants[variant]}
       {message && (
         <p className="mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 animate-pulse">

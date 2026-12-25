@@ -5,7 +5,7 @@ import {
   PhoneIcon
 } from '@heroicons/react/24/outline';
 import { collection, query, where, getDocs } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { db } from '../config/data';
 import { useAuth } from '../contexts/AuthContext';
 import LoadingSpinner from './LoadingSpinner';
 

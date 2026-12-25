@@ -7,6 +7,10 @@ const EnlacesDocumentosPorNivel = ({ alumno }) => {
 
   return (
     <div className="space-y-4">
+      <p className="text-sm text-gray-700 dark:text-gray-300">
+        Estos enlaces son privados y requieren iniciar sesión con una cuenta autorizada.
+        Para acreditar un certificado ante otra persona, comparte el código QR del documento.
+      </p>
       {documentos.map(documento => (
         <div key={documento.url}>
           <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{documento.label}</p>

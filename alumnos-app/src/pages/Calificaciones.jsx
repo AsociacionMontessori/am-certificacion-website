@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { collection, query, where, getDocs } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { db } from '../config/data';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ResumenAcademico from '../components/ResumenAcademico';
 

@@ -16,7 +16,10 @@ import {
   deleteField
 } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
-import { db, storage } from '../config/firebase';
+import { getStorage } from 'firebase/storage';
+import { db } from '../config/data';
+import app from '../config/firebase';
+const storage = getStorage(app);
 import { getNivelActivo } from '../utils/alumnos';
 
 const normalizarFecha = (valor) => {

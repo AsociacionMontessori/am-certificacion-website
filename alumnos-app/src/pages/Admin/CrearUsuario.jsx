@@ -93,12 +93,9 @@ const CrearUsuario = ({ previewMode = false }) => {
   };
 
   const generarPassword = () => {
-    const length = 12;
-    const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
-    let password = '';
-    for (let i = 0; i < length; i++) {
-      password += charset.charAt(Math.floor(Math.random() * charset.length));
-    }
+    // 64 symbols, 6 unbiased random bits per character.
+    const charset = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+    const password = Array.from(crypto.getRandomValues(new Uint8Array(20)), byte => charset[byte & 63]).join('');
     setFormData(prev => ({
       ...prev,
       password,
@@ -197,7 +194,7 @@ const CrearUsuario = ({ previewMode = false }) => {
               ? 'El alumno puede entrar con su cuenta del portal.'
               : formData.rol === 'grupos'
               ? 'El usuario de grupos ha sido registrado correctamente. Puedes asignarle alumnos desde la gestión de grupos.'
-              : `El ${formData.rol === 'admin' ? 'administrador' : formData.rol === 'directivo' ? 'directivo' : 'catedrático'} ha sido registrado correctamente.`
+              : `El ${formData.rol === 'directivo' ? 'directivo' : 'catedrático'} ha sido registrado correctamente.`
             }
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -445,6 +442,7 @@ const CrearUsuario = ({ previewMode = false }) => {
                 id="password"
                 type="password"
                 name="password"
+                autoComplete="new-password"
                 required
                 value={formData.password}
                 onChange={handleChange}
@@ -459,6 +457,7 @@ const CrearUsuario = ({ previewMode = false }) => {
               <input
                 type="password"
                 name="confirmPassword"
+                autoComplete="new-password"
                 required
                 value={formData.confirmPassword}
                 onChange={handleChange}
