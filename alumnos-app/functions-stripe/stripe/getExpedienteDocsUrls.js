@@ -1,3 +1,4 @@
+const {isCallerAdminOrDirectivo, isSessionError} = require("./expedienteAccess");
 const {onRequest} = require("firebase-functions/v2/https");
 const admin = require("firebase-admin");
 const {handleCors, rejectIfOriginNotAllowed} = require("./cors");
@@ -13,13 +14,6 @@ const {getDocumentosParte2} = require("./inscripcionCatalog");
  * - Admin o directivo pueden ver el expediente de cualquier alumno.
  * - El propio alumno puede ver el suyo.
  */
-async function isCallerAdminOrDirectivo(db, uid) {
-  const [adminSnap, directivoSnap] = await Promise.all([
-    db.collection("admins").doc(uid).get(),
-    db.collection("directivos").doc(uid).get(),
-  ]);
-  return adminSnap.exists || directivoSnap.exists;
-}
 
 /**
  * Documentos que exige el expediente de un alumno. La constancia fiscal solo
@@ -71,6 +65,7 @@ exports.getExpedienteDocsUrlsHandler = onRequest(
       invoker: "public",
     },
     async (req, res) => {
+      res.set("Cache-Control", "private, no-store");
       if (handleCors(req, res)) return;
       if (rejectIfOriginNotAllowed(req, res)) return;
 
@@ -94,7 +89,7 @@ exports.getExpedienteDocsUrlsHandler = onRequest(
           return;
         }
 
-        const decoded = await admin.auth().verifyIdToken(token);
+        const decoded = await admin.auth().verifyIdToken(token, true);
         const callerUid = decoded.uid;
         const alumnoId = String(req.body?.alumnoId || "").trim();
         if (!alumnoId) {
@@ -218,7 +213,7 @@ exports.getExpedienteDocsUrlsHandler = onRequest(
         });
       } catch (err) {
         console.error("getExpedienteDocsUrls:", err);
-        if (err.code === "auth/id-token-expired" || err.code === "auth/argument-error") {
+        if (isSessionError(err)) {
           res.status(401).json({error: "Sesión inválida o expirada"});
           return;
         }

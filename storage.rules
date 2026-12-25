@@ -6,19 +6,22 @@ service firebase.storage {
     // Función helper para verificar si el usuario es admin
     function isAdmin() {
       return request.auth != null && 
-             firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+             firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid)) &&
+             firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.get('activo', true) == true;
     }
     
     // Función helper para verificar si el usuario es directivo
     function isDirectivo() {
       return request.auth != null && 
-             firestore.exists(/databases/(default)/documents/directivos/$(request.auth.uid));
+             firestore.exists(/databases/(default)/documents/directivos/$(request.auth.uid)) &&
+             firestore.get(/databases/(default)/documents/directivos/$(request.auth.uid)).data.get('activo', true) == true;
     }
     
     // Función helper para verificar si el usuario es grupos
     function isGrupos() {
       return request.auth != null && 
-             firestore.exists(/databases/(default)/documents/grupos/$(request.auth.uid));
+             firestore.exists(/databases/(default)/documents/grupos/$(request.auth.uid)) &&
+             firestore.get(/databases/(default)/documents/grupos/$(request.auth.uid)).data.get('activo', true) == true;
     }
     
     // Función helper para verificar si el usuario puede leer un alumno específico
@@ -30,22 +33,16 @@ service firebase.storage {
     
     // Comprobantes de pago
     match /comprobantes/{alumnoId}/{archivo} {
-      // El alumno puede leer y escribir en su propia carpeta
-      allow read: if request.auth != null && request.auth.uid == alumnoId;
-      allow write: if request.auth != null && 
-                     request.auth.uid == alumnoId &&
-                     request.resource.size < 5 * 1024 * 1024 && // Max 5MB
-                     request.resource.contentType.matches('image/.*|application/pdf');
-      
-      // Admin, directivo y grupos pueden leer todos los comprobantes
-      allow read: if isAdmin() || isDirectivo() || canReadAlumno(alumnoId);
-      
-      // Admin puede escribir (subir) comprobantes para cualquier alumno
-      allow write: if isAdmin() &&
-                     request.resource.size < 5 * 1024 * 1024 && // Max 5MB
-                     request.resource.contentType.matches('image/.*|application/pdf');
-      
-      // Solo admin puede eliminar comprobantes
+      // Formatos admitidos por los dos formularios del portal; no contenido activo.
+      function validReceipt() {
+        return request.resource.size > 0 && request.resource.size <= 5 * 1024 * 1024
+               && request.resource.contentType.matches('image/(jpeg|jpg|png)|application/pdf');
+      }
+      allow read: if (request.auth != null && request.auth.uid == alumnoId)
+                  || canReadAlumno(alumnoId);
+      allow create: if resource == null && validReceipt()
+                    && ((request.auth != null && request.auth.uid == alumnoId) || isAdmin());
+      allow update: if isAdmin() && validReceipt();
       allow delete: if isAdmin();
     }
     

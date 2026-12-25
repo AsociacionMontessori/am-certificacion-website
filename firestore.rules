@@ -5,25 +5,29 @@ service cloud.firestore {
     // Función helper para verificar si el usuario es admin
     function isAdmin() {
       return request.auth != null && 
-             exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+             exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('activo', true) == true;
     }
     
     // Función helper para verificar si el usuario es directivo
     function isDirectivo() {
       return request.auth != null && 
-             exists(/databases/$(database)/documents/directivos/$(request.auth.uid));
+             exists(/databases/$(database)/documents/directivos/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/directivos/$(request.auth.uid)).data.get('activo', true) == true;
     }
 
     // Función helper para verificar si el usuario es catedrático
     function isCatedratico() {
       return request.auth != null &&
-             exists(/databases/$(database)/documents/catedraticos/$(request.auth.uid));
+             exists(/databases/$(database)/documents/catedraticos/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/catedraticos/$(request.auth.uid)).data.get('activo', true) == true;
     }
     
     // Función helper para verificar si el usuario es grupos
     function isGrupos() {
       return request.auth != null && 
-             exists(/databases/$(database)/documents/grupos/$(request.auth.uid));
+             exists(/databases/$(database)/documents/grupos/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/grupos/$(request.auth.uid)).data.get('activo', true) == true;
     }
     
     // Función helper para verificar si el usuario puede leer un alumno específico
@@ -45,14 +49,12 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == alumnoId;
     }
     
-    // Certificado válido para acceso público (folio + código y no inactivo)
-    function hasValidCertificate(alumnoId) {
-      return exists(/databases/$(database)/documents/alumnos/$(alumnoId)) &&
-             get(/databases/$(database)/documents/alumnos/$(alumnoId)).data.folioCertificado != null &&
-             get(/databases/$(database)/documents/alumnos/$(alumnoId)).data.codigoVerificacion != null &&
-             get(/databases/$(database)/documents/alumnos/$(alumnoId)).data.estado != 'Inactivo';
+    // La verificación pública pasa por la respuesta mínima del servicio.
+    // Nunca se entregan documentos privados a usuarios sin sesión.
+    function sinClavesNuevas() {
+      return !request.resource.data.keys().hasAny(['password', 'passwordClassroom', 'passwordTemporal']);
     }
-    
+
     // Colección: admins
     // PERMITE que un usuario autenticado lea su propio documento de admin
     match /admins/{adminId} {
@@ -91,21 +93,22 @@ service cloud.firestore {
     
     // Colección: alumnos
     match /alumnos/{alumnoId} {
-      // Las ligas de documentos admiten consulta individual, no listados.
-      allow get: if isOwnAlumno(alumnoId) || canReadAlumno(alumnoId)
-                  || (request.auth == null && hasValidCertificate(alumnoId));
+      // El identificador de un perfil no es una autorización de acceso.
+      allow get: if isOwnAlumno(alumnoId) || canReadAlumno(alumnoId);
       allow list: if canReadAdmin() || (isGrupos() && canReadAlumno(alumnoId));
       // Los cambios en expedientes se hacen por administración o por el
       // servicio de expedientes, no desde el navegador del alumno.
-      allow create, update, delete: if isAdmin();
+      allow create: if isAdmin() && sinClavesNuevas();
+      allow update: if isAdmin() && !request.resource.data.diff(resource.data).affectedKeys()
+                    .hasAny(['password', 'passwordClassroom', 'passwordTemporal']);
+      allow delete: if isAdmin();
     }
     
     // Colección: materias
     match /materias/{materiaId} {
-      // Lectura: propio alumno o pública si el alumno tiene certificado válido
+      // Lectura del alumno y personal autorizado
       // Admin y directivo pueden leer todas, grupos solo de alumnos asignados
       allow read: if (request.auth != null && resource.data.alumnoId == request.auth.uid)
-                   || (request.auth == null && hasValidCertificate(resource.data.alumnoId))
                    || canReadAdmin()
                    || (isGrupos() && canReadAlumno(resource.data.alumnoId));
       // Escritura solo admin
@@ -114,10 +117,9 @@ service cloud.firestore {
     
     // Colección: calificaciones
     match /calificaciones/{calificacionId} {
-      // Lectura: propio alumno o pública si el alumno tiene certificado válido
+      // Lectura del alumno y personal autorizado
       // Admin y directivo pueden leer todas, grupos solo de alumnos asignados
       allow read: if (request.auth != null && resource.data.alumnoId == request.auth.uid)
-                   || (request.auth == null && hasValidCertificate(resource.data.alumnoId))
                    || canReadAdmin()
                    || (isGrupos() && canReadAlumno(resource.data.alumnoId));
       // Escritura solo admin
@@ -128,11 +130,9 @@ service cloud.firestore {
     match /graduacion/{alumnoId} {
       // El alumno solo puede leer su propia información
       // Admin y directivo pueden leer todas, grupos solo de alumnos asignados
-      // También permitir acceso público si el alumno tiene certificado válido
       allow read: if isOwnAlumno(alumnoId) 
                    || canReadAdmin() 
-                   || canReadAlumno(alumnoId)
-                   || (request.auth == null && hasValidCertificate(alumnoId));
+                   || canReadAlumno(alumnoId);
       // Solo admin puede escribir
       allow write: if isAdmin();
     }
@@ -142,15 +142,21 @@ service cloud.firestore {
       // Cualquiera autenticado puede crear una inscripción
       // Una solicitud puede contener un correo de Classroom, nunca la clave.
       allow create: if request.auth != null
-                    && !request.resource.data.keys().hasAny(['password', 'passwordClassroom', 'passwordTemporal'])
+                    && sinClavesNuevas()
                     && (isAdmin() || (request.resource.data.estadoInscripcion == 'Pendiente'
-                        && request.resource.data.keys().hasOnly(['nombre', 'email', 'telefono', 'nivel',
+                        && request.resource.data.get('creadoPor', request.auth.uid) == request.auth.uid
+                        && request.resource.data.nombre is string
+                        && request.resource.data.nombre.size() > 0 && request.resource.data.nombre.size() <= 200
+                        && request.resource.data.email is string
+                        && request.resource.data.email.size() > 0 && request.resource.data.email.size() <= 254
+                        && request.resource.data.fechaInscripcion is timestamp
+                        && request.resource.data.keys().hasOnly(['creadoPor', 'nombre', 'email', 'telefono', 'nivel',
                               'fechaIngreso', 'fechaEgresoEstimada', 'mailClassroom',
                               'estadoInscripcion', 'fechaInscripcion'])));
       // Admin y directivo pueden leer todas las inscripciones
       // Solo admin puede actualizar
-      allow read: if canReadAdmin() || 
-                     (request.auth != null && resource.data.email == request.auth.token.email);
+      allow read: if canReadAdmin() ||
+                     (request.auth != null && resource.data.get('creadoPor', null) == request.auth.uid);
       allow update: if isAdmin();
       // Los usuarios solo pueden leer sus propias inscripciones
     }
@@ -170,16 +176,40 @@ service cloud.firestore {
       allow read: if isOwnAlumno(resource.data.alumnoId) 
                    || canReadAdmin() 
                    || (isGrupos() && canReadAlumno(resource.data.alumnoId));
-      // El alumno solo puede crear pagos pendientes (no validados)
-      allow create: if request.auth != null && 
-                      request.resource.data.alumnoId == request.auth.uid &&
-                      request.resource.data.estado == 'Pendiente';
-      // El alumno puede actualizar sus pagos pendientes (comprobante, ids Stripe)
-      // No puede cambiar estado a Validado (solo webhook/admin)
-      allow update: if isOwnAlumno(resource.data.alumnoId) &&
-                      request.resource.data.alumnoId == resource.data.alumnoId &&
-                      resource.data.estado == 'Pendiente' &&
-                      request.resource.data.estado == 'Pendiente';
+      // El registro de un comprobante no es una validación de pago.
+      // Solo la administración y el backend fijan descuentos e IDs del proveedor.
+      allow create: if isOwnAlumno(request.resource.data.alumnoId)
+                    && exists(/databases/$(database)/documents/alumnos/$(request.auth.uid))
+                    && request.resource.data.keys().hasOnly(['alumnoId', 'tipo', 'monto', 'montoOriginal',
+                      'descuentoAplicado', 'fechaVencimiento', 'estado', 'recargoPorcentaje',
+                      'recargoActivo', 'fechaCreacion', 'fechaActualizacion'])
+                    && request.resource.data.estado == 'Pendiente'
+                    && request.resource.data.tipo is string && request.resource.data.tipo.size() <= 100
+                    && request.resource.data.monto is number && request.resource.data.monto > 0
+                    && request.resource.data.monto == request.resource.data.montoOriginal
+                    && request.resource.data.descuentoAplicado == 0
+                    && request.resource.data.fechaCreacion == request.time
+                    && request.resource.data.fechaActualizacion == request.time;
+
+      function validProofUpdate() {
+        let data = request.resource.data;
+        let changed = data.diff(resource.data).affectedKeys();
+        return changed.hasOnly(['nota', 'comprobantePath', 'comprobanteUrl',
+                    'nombreArchivo', 'fechaSubida', 'fechaActualizacion'])
+               && (!changed.hasAny(['nota']) || (data.nota is string && data.nota.size() <= 500))
+               && (!changed.hasAny(['fechaActualizacion']) || data.fechaActualizacion == request.time)
+               && (!changed.hasAny(['comprobantePath', 'comprobanteUrl', 'nombreArchivo', 'fechaSubida'])
+                   || (data.comprobantePath is string && data.comprobanteUrl is string
+                       && data.nombreArchivo is string && data.nombreArchivo.size() <= 255
+                       && data.fechaSubida is timestamp
+                       && data.comprobantePath.matches('comprobantes/[^/]+/[^/]+')
+                       && data.comprobantePath.split('/')[1] == request.auth.uid
+                       && data.comprobanteUrl.matches('https://firebasestorage[.]googleapis[.]com/v0/b/certificacionmontessori[.](appspot[.]com|firebasestorage[.]app)/o/comprobantes%2F[^/]+')
+                       && data.comprobanteUrl.split('%2F')[1] == request.auth.uid));
+      }
+      allow update: if isOwnAlumno(resource.data.alumnoId)
+                    && resource.data.estado == 'Pendiente'
+                    && validProofUpdate();
       // Solo admin puede validar/rechazar pagos y crear/actualizar pagos validados
       allow write: if isAdmin();
     }
@@ -214,16 +244,10 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Colección: alumnoCredenciales (F-03 — credenciales cifradas).
-    // Solo el propio alumno o un admin/directivo pueden leer su documento.
-    // Catedráticos y grupos no acceden a credenciales aunque puedan ver al alumno.
-    // Listado nunca permitido; escritura solo desde Admin SDK (Cloud Functions).
+    // El servicio autenticado para el titular usa Admin SDK. Ningún cliente
+    // debe leer o copiar directamente el almacén de credenciales históricas.
     match /alumnoCredenciales/{alumnoId} {
-      allow get: if (request.auth != null && request.auth.uid == alumnoId)
-                    || isAdmin()
-                    || isDirectivo();
-      allow list: if false;
-      allow write: if false;
+      allow read, write: if false;
     }
 
     // Colección: becas

@@ -1,3 +1,4 @@
+const {isCallerAdmin, isSessionError} = require("./expedienteAccess");
 const {onRequest} = require("firebase-functions/v2/https");
 const admin = require("firebase-admin");
 const {handleCors, rejectIfOriginNotAllowed} = require("./cors");
@@ -17,14 +18,11 @@ const {ESCOLARIDAD, getDocumentosParte2} = require("./inscripcionCatalog");
  * un expediente cerrado por esta vía sea indistinguible de uno cerrado por el
  * formulario original.
  */
-async function isCallerAdmin(db, uid) {
-  const snap = await db.collection("admins").doc(uid).get();
-  return snap.exists;
-}
 
 exports.guardarDatosExpedienteHandler = onRequest(
     {region: "us-central1", cors: false, invoker: "public"},
     async (req, res) => {
+      res.set("Cache-Control", "private, no-store");
       if (handleCors(req, res)) return;
       if (rejectIfOriginNotAllowed(req, res)) return;
       if (req.method !== "POST") {
@@ -46,7 +44,7 @@ exports.guardarDatosExpedienteHandler = onRequest(
           res.status(401).json({error: "No autenticado"});
           return;
         }
-        const decoded = await admin.auth().verifyIdToken(token);
+        const decoded = await admin.auth().verifyIdToken(token, true);
         const callerUid = decoded.uid;
 
         const body = req.body || {};
@@ -161,7 +159,7 @@ exports.guardarDatosExpedienteHandler = onRequest(
         res.json({ok: true, expedienteCompleto: completo, faltantes});
       } catch (err) {
         console.error("guardarDatosExpediente:", err);
-        if (err.code === "auth/id-token-expired" || err.code === "auth/argument-error") {
+        if (isSessionError(err)) {
           res.status(401).json({error: "Sesión inválida o expirada"});
           return;
         }

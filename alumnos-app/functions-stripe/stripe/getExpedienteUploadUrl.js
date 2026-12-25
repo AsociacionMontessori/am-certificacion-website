@@ -1,3 +1,4 @@
+const {isCallerAdmin, isSessionError} = require("./expedienteAccess");
 const {onRequest} = require("firebase-functions/v2/https");
 const admin = require("firebase-admin");
 const {handleCors, rejectIfOriginNotAllowed} = require("./cors");
@@ -30,14 +31,11 @@ function sanitizeFileName(name) {
       .slice(0, 120);
 }
 
-async function isCallerAdmin(db, uid) {
-  const snap = await db.collection("admins").doc(uid).get();
-  return snap.exists;
-}
 
 exports.getExpedienteUploadUrlHandler = onRequest(
     {region: "us-central1", cors: false, invoker: "public"},
     async (req, res) => {
+      res.set("Cache-Control", "private, no-store");
       if (handleCors(req, res)) return;
       if (rejectIfOriginNotAllowed(req, res)) return;
       if (req.method !== "POST") {
@@ -59,7 +57,7 @@ exports.getExpedienteUploadUrlHandler = onRequest(
           res.status(401).json({error: "No autenticado"});
           return;
         }
-        const decoded = await admin.auth().verifyIdToken(token);
+        const decoded = await admin.auth().verifyIdToken(token, true);
         const callerUid = decoded.uid;
 
         const body = req.body || {};
@@ -153,7 +151,7 @@ exports.getExpedienteUploadUrlHandler = onRequest(
         res.json({ok: true, uploadUrl, storagePath, docType});
       } catch (err) {
         console.error("getExpedienteUploadUrl:", err);
-        if (err.code === "auth/id-token-expired" || err.code === "auth/argument-error") {
+        if (isSessionError(err)) {
           res.status(401).json({error: "Sesión inválida o expirada"});
           return;
         }
