@@ -1,11 +1,12 @@
 {
   "seo": {
-    "title": "Contact Us | Montessori Guide Certification – AMMAC",
-    "description": "Contact AMMAC, the Montessori Association of Mexico, by email, phone, or WhatsApp — or visit us in Mexico City. Ask about our online Montessori diploma courses."
+    "title": "Montessori Training Admissions and Contact",
+    "description": "Ask AMMAC in Mexico about Montessori programs, start dates, tuition and enrollment requirements. Contact us by WhatsApp, phone or email."
   },
   "hero": {
-    "title": "Send Us a Message",
-    "description": "Our team will be delighted to hear from you. Communication is always the key."
+    "title": "Admissions and contact",
+    "description": "Tell us which age group you want to work with and where you live. We can help you choose a program and explain the fees and enrollment dates.",
+    "compare": "Compare programs, duration and tuition"
   },
   "methods": {
     "email": {
@@ -18,11 +19,11 @@
     },
     "telefono": {
       "title": "Call Us",
-      "description": "Calls answered from 8:00 a.m. to 5:00 p.m.\nPhone number: 55 5515 2701"
+      "description": "8 am–5 pm, Mexico City time.\n+52 55 5515 2701"
     },
     "whatsapp": {
       "title": "WhatsApp",
-      "description": "Available from 9:00 a.m. to 6:00 p.m.\nChat only: 55 4888 5013"
+      "description": "Chat only, 9 am–6 pm, Mexico City time.\n+52 55 4888 5013"
     }
   },
   "social": {

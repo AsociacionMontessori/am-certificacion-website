@@ -1,16 +1,18 @@
 import * as React from "react"
-import { graphql } from "gatsby"
+import { graphql, Link } from "gatsby"
+import { getProgramLandingRoute } from "../data/programLandingRoutes"
 import { useTranslation } from "react-i18next"
 
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 import PublicationsTabs from "../components/publications/PublicationsTabs"
 import { roxanaBooks } from "../data/roxanaBooks"
-import { getT } from "../i18n"
+import { getT, useLocalization } from "../i18n"
 import { buildPublicationSchemas } from "../utils/publicationSchemas"
 
 const PublicacionesPage = ({ data }) => {
   const { t } = useTranslation("publicaciones")
+  const { localizedPath } = useLocalization()
   const posts = data?.allWordpressEditorialPost?.nodes || []
 
   return (
@@ -46,6 +48,21 @@ const PublicacionesPage = ({ data }) => {
       <section className="bg-white px-4 py-10 sm:px-6 lg:px-12">
         <div className="mx-auto max-w-6xl">
           <PublicationsTabs posts={posts} />
+          <aside className="mt-12 border-t border-gray/20 pt-8 text-gray">
+            <h2 className="text-2xl font-bold">{t("hero.learn")}</h2>
+            <p className="mt-2 max-w-2xl leading-relaxed">{t("hero.study")}</p>
+            <div className="mt-3 flex flex-wrap gap-x-8">
+              {["cosmica", "neuro"].map(id => (
+                <Link
+                  key={id}
+                  to={localizedPath(`/diplomados/${getProgramLandingRoute(id).slug}/`)}
+                  className="inline-flex min-h-[44px] items-center font-semibold text-blue underline underline-offset-4"
+                >
+                  {t(`programs:${id}.title`)}
+                </Link>
+              ))}
+            </div>
+          </aside>
         </div>
       </section>
     </Layout>

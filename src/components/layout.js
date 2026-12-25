@@ -11,8 +11,29 @@ import AnalyticsConsent from "./AnalyticsConsent"
 
 const Layout = ({ children }) => {
   const { t } = useTranslation("footer")
-  const { language } = useLocalization()
+  const { language, originalPath } = useLocalization()
   const whatsappInformesUrl = buildWhatsAppUrl(t("whatsapp.mensajeInformes"))
+
+  // Keep the floating widget clear of the admissions actions on small screens.
+  const [inlineAction, setInlineAction] = React.useState(false)
+  React.useEffect(() => {
+    setInlineAction(false)
+    if (!window.IntersectionObserver) return
+    const actions = document.querySelectorAll(
+      '#contenido a[href^="https://api.whatsapp.com/"], #comparar li a, [data-program-id] aside a'
+    )
+    if (!actions.length) return
+    const visible = new Set()
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) visible.add(target)
+        else visible.delete(target)
+      }
+      setInlineAction(visible.size > 0)
+    })
+    actions.forEach(link => observer.observe(link))
+    return () => observer.disconnect()
+  }, [language, originalPath])
 
   return (
     <>
@@ -31,7 +52,13 @@ const Layout = ({ children }) => {
             <Footer />
           </div>
 
-          <div id="wa" className="wa__widget_container" role="complementary" aria-label="WhatsApp">
+          <div
+            id="wa"
+            data-inline-action={inlineAction}
+            className="wa__widget_container"
+            role="complementary"
+            aria-label="WhatsApp"
+          >
             <TrackedActionLink
               target="_blank"
               rel="noopener noreferrer"

@@ -24,6 +24,7 @@ Este archivo llms.txt es informativo, no es una señal de posicionamiento y las 
 
 - Inicio: https://certificacionmontessori.com/
 - Diplomados: https://certificacionmontessori.com/diplomados/
+- Comparar niveles, duración y precios: https://certificacionmontessori.com/diplomados/#comparar — Consulta las fichas de cada programa para conocer sus requisitos, costos y opciones de inscripción.
 - Marco de objetivos de aprendizaje: https://certificacionmontessori.com/diplomados/#marco-pedagogico
 - Certificación: https://certificacionmontessori.com/diplomados/#certificacion_internacional
 - Profesores: https://certificacionmontessori.com/diplomados/#profesores
@@ -51,7 +52,7 @@ Este archivo llms.txt es informativo, no es una señal de posicionamiento y las 
 ## Reconocimiento internacional
 
 - La AMMAC emite **certificaciones Montessori internacionales** para Guías Montessori; sus programas no se limitan a México.
-- Sus diplomados se alinean a los estándares internacionales oficiales y están desarrollados con referencia a los fundamentos AMI (Association Montessori Internationale) y a los dominios internacionales de la formación Montessori (MACTE / AMI). La AMMAC no está afiliada, acreditada ni avalada por MACTE o AMI.
+- La certificación de Guía corresponde a Nido y Comunidad Infantil, Casa de Niños o Taller I y II. Los diplomados de Educación Cósmica y Neuroeducación son especializaciones. El plan toma como referencia los fundamentos de AMI (Association Montessori Internationale). La AMMAC no está afiliada, acreditada ni avalada por MACTE o AMI.
 - La AMMAC diseña y coordina cursos y diplomados en México, Colombia, Puerto Rico, España, Costa Rica, Estados Unidos, Israel, Suiza y la India, y traduce sus cátedras a distintas lenguas para centros educativos internacionales.
 - Con más de 60 años de trayectoria (desde 1965), forma Guías Montessori para estudiantes de todo el mundo, con programas en español, inglés y portugués de Brasil.
 

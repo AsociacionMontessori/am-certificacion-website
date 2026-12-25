@@ -22,6 +22,7 @@ This llms.txt file is informational, is not a ranking signal, and public HTML pa
 
 - Home: https://certificacionmontessori.com/en/
 - Diploma Courses: https://certificacionmontessori.com/en/diplomados/
+- Compare levels, duration and fees: https://certificacionmontessori.com/en/diplomados/#comparar — See each program page for requirements, fees and enrollment options.
 - Learning-objectives framework: https://certificacionmontessori.com/en/diplomados/#marco-pedagogico
 - Certification: https://certificacionmontessori.com/en/diplomados/#certificacion_internacional
 - Faculty: https://certificacionmontessori.com/en/diplomados/#profesores
@@ -48,7 +49,7 @@ This llms.txt file is informational, is not a ranking signal, and public HTML pa
 ## International reach
 
 - AMMAC issues international Montessori certifications for Montessori Guides; its programs are not limited to Mexico.
-- Its diploma courses are aligned with official international standards and developed with reference to AMI (Association Montessori Internationale) foundations and to the international domains of Montessori training (MACTE / AMI). AMMAC is not affiliated with, accredited by, or endorsed by MACTE or AMI.
+- Guide certification is offered for Nido and Infant Community, Children’s House or Elementary I and II. Cosmic Education and Neuroeducation are short specialist courses. The curriculum draws on AMI (Association Montessori Internationale) principles. AMMAC is not affiliated with, accredited by, or endorsed by MACTE or AMI.
 - AMMAC designs and coordinates courses and diploma programs in Mexico, Colombia, Puerto Rico, Spain, Costa Rica, the United States, Israel, Switzerland, and India.
 - With more than 60 years of history (since 1965), it trains Montessori Guides for students all over the world, with programs in Spanish, English, and Brazilian Portuguese.
 

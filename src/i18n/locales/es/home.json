@@ -1,20 +1,20 @@
 {
   "seo": {
     "title": "Certificación de Guía Montessori Online",
-    "description": "Inscríbete a diplomados Guía Montessori 100% en línea. Certificación internacional, próximo ciclo con cupo limitado. Aparta tu lugar desde $4,900 MXN."
+    "description": "Fórmate como Guía Montessori en línea con la Asociación Montessori de México. Compara los niveles de 0 a 12 años, colegiaturas y requisitos de inscripción."
   },
   "hero": {
     "imagenAlt": "Formación Montessori en línea",
     "eyebrow": "Certificación internacional • Guía Montessori",
     "titulo": "Conviértete en Guía Montessori <enLinea>100% en línea</enLinea>",
-    "descripcion": "Estudia a tu ritmo desde cualquier país, con asesoría de especialistas y certificación internacional de la Asociación Montessori de México (AMMAC).",
-    "quienesSomos": "Somos la Asociación Montessori de México, una institución mexicana con proyección internacional: formamos Guías Montessori en línea para estudiantes de todo el mundo.",
+    "descripcion": "Elige la etapa que quieres acompañar: primera infancia, preescolar o primaria. Estudia a tu ritmo con docentes de la Asociación Montessori de México (AMMAC).",
+    "quienesSomos": "La AMMAC se fundó en México en 1965. Hoy puedes estudiar desde cualquier país y consultar tus dudas con tus profesores.",
     "badges": [
-      "Certificación internacional",
-      "Compatible con MACTE / AMI",
+      "Certificación internacional AMMAC",
+      "Materiales por nivel",
       "100% en línea",
-      "Google for Education",
-      "Estándar CONOCER (SEP)"
+      "Acompañamiento docente",
+      "Google for Education"
     ],
     "ctaInscribete": "Inscríbete ahora",
     "verProgramas": "Ver programas y precios"
@@ -22,13 +22,13 @@
   "whatsapp": {
     "mensajeDudas": "Hola, estoy revisando los diplomados Montessori en línea y tengo algunas dudas antes de inscribirme. ¿Me pueden orientar?",
     "ariaLabel": "Resolver dudas por WhatsApp antes de inscribirte",
-    "titulo": "Resolver dudas",
-    "subtitulo": "Por WhatsApp antes de pagar"
+    "titulo": "Pedir informes por WhatsApp",
+    "subtitulo": "Te ayudamos a elegir un nivel"
   },
   "oferta": {
     "badge": "Oferta de inicio",
-    "titulo": "Próximo diplomado en línea",
-    "subtitulo": "Transforma la manera en que acompañas a niñas y niños.",
+    "titulo": "Inscripciones a los diplomados en línea",
+    "subtitulo": "Consulta el calendario y el costo de tu primera inscripción.",
     "inscripcionPortal": "Inscripción + acceso al portal",
     "beneficioUnica": "Inscripción única de por vida en la institución",
     "beneficioNota": "{{beneficio}}. Colegiaturas según el programa que elijas."
@@ -36,12 +36,12 @@
   "pagos": {
     "titulo": "Pagos sin sorpresas",
     "hoy": {
-      "titulo": "Qué pagas hoy",
-      "texto": "Inscripción única de <fuerte>${{precio}} {{coin}}</fuerte>. Si eliges inicio completo, también cubres el primer pago del programa en este mismo paso."
+      "titulo": "Para apartar tu lugar",
+      "texto": "Inscripción única de <fuerte>${{precio}} {{coin}}</fuerte>. El cobro ordinario es en pesos mexicanos. Neuroeducación incluye la inscripción y admite pago con tarjeta en MXN o USD."
     },
     "despues": {
-      "titulo": "Qué pagas después",
-      "texto": "Guías desde <fuerte>${{guia}} {{coin}} al mes</fuerte> o diplomados cortos desde <fuerte>${{diplomado}} {{coin}}</fuerte>. La inscripción no se repite."
+      "titulo": "Costo del programa",
+      "texto": "Guías desde <fuerte>${{guia}} {{coin}} al mes</fuerte> o diplomados cortos desde <fuerte>${{diplomado}} {{coin}}</fuerte> por el programa completo."
     }
   },
   "beneficios": [
@@ -64,8 +64,8 @@
   ],
   "catalogo": {
     "eyebrow": "Catálogo de formación",
-    "titulo": "Programas disponibles",
-    "descripcion": "Recorre las portadas y compara el inicio de cada programa.",
+    "titulo": "Formación de Guías y diplomados Montessori",
+    "descripcion": "Consulta qué aprenderás, cuánto dura cada programa y cómo se paga antes de inscribirte.",
     "anteriores": "Ver programas anteriores",
     "siguientes": "Ver programas siguientes",
     "comparar": "Comparar"
@@ -76,7 +76,7 @@
   "programaCard": {
     "ctaPagarInscripcion": "Pagar inscripción",
     "ctaInscribeteYPaga": "Inscríbete y paga",
-    "masAccesible": "Más accesible",
+    "masAccesible": "Diplomado corto",
     "popular": "Popular",
     "inscripcionIncluida": "Inscripción incluida",
     "duracionEtiqueta": "Duración: {{duracion}}"
@@ -183,14 +183,14 @@
     "altOscuro": "map in dark"
   },
   "certificacionInternacional": {
-    "encabezado": "Todos nuestros diplomados cuentan con: ",
-    "titulo": "Certificación Internacional",
-    "reconocimiento": "Las certificaciones Montessori cuentan con un gran reconocimiento en todo el mundo"
+    "encabezado": "Al completar los requisitos de tu formación de Guía, obtienes la ",
+    "titulo": "Certificación Internacional de AMMAC",
+    "reconocimiento": "Puedes certificarte en Nido y Comunidad Infantil, Casa de Niños o Taller I y II. Educación Cósmica y Neuroeducación son diplomados de especialización."
   },
   "marco": {
     "eyebrow": "Marco de objetivos de aprendizaje",
     "titulo": "Alineado a la formación Montessori internacional",
-    "intro": "Nuestro diplomado organiza toda la formación en <destacado>siete dominios de competencia</destacado>, espejo de los dominios internacionales de la formación Montessori (MACTE / AMI), desarrollados con referencia a los fundamentos AMI. Cada dominio se trabaja en los seis niveles cognitivos de la Taxonomía de Bloom, de modo que la formación no solo transmite contenidos: desarrolla comprensión, criterio y capacidad de crear.",
+    "intro": "La formación de Guías se organiza en <destacado>siete dominios de competencia</destacado>. El plan toma como referencia los fundamentos de la Association Montessori Internationale (AMI). En cada dominio pasas de comprender los principios a aplicarlos, evaluar tu práctica y diseñar actividades.",
     "dominios": {
       "fundamentos": {
         "nombre": "Fundamentos filosóficos e históricos",
@@ -285,7 +285,7 @@
       },
       "certificacionesInternacionales": {
         "titulo": "Certificaciones profesionales internacionales para Guías Montessori",
-        "contenido": "La AMMAC inició su oferta de formación profesional de Guías Montessori, destacándose por ser la única reconocida oficialmente por la Universidad Nacional Autónoma de México, la Universidad Autónoma Metropolitana y la Universidad del Valle de México, cumpliendo además con las competencias y acuerdos internacionales bajo los cuales la AMMAC emite sus certificaciones internacionales. "
+        "contenido": "La AMMAC inició la formación profesional de Guías Montessori en México."
       },
       "certificacionesEnLinea": {
         "titulo": "Certificaciones profesionales para Guías Montessori en línea",
@@ -304,16 +304,16 @@
         "contenido": "A raíz de la contingencia epidemiológica mundial, la AMMAC participa en una red de escuelas de diferentes partes del mundo para de manera conjunta realizar una investigación en torno a los procesos de aprendizaje en momentos de la crisis sanitaria, los recursos de adaptabilidad de las escuelas, el desarrollo de estrategias pedagógicas para el trabajo con niños a distancia y el registro y análisis de indicadores de afectación en el desarrollo educativo de los niños por las transformaciones a los modelos educativos y sus secuelas."
       },
       "estandaresAmi": {
-        "titulo": "Alineación a estándares internacionales y fundamentos AMI",
-        "contenido": "El programa de formación se alinea por completo a los estándares internacionales oficiales y se hace compatible con los fundamentos AMI: aborda sus bases esenciales e incorpora contenidos complementarios nuevos que enriquecen la formación — observación, psicología educativa, neuroeducación, educación inclusiva, psicomotricidad, musicoterapia e inteligencia creativa — contextualizados a la realidad educativa de México."
+        "titulo": "Fundamentos Montessori y práctica docente",
+        "contenido": "La AMMAC revisó su plan de formación con los fundamentos de la Association Montessori Internationale (AMI) como referencia pedagógica. El programa integra observación, psicología educativa, neuroeducación y educación inclusiva."
       },
       "sesentaAnios": {
         "titulo": "60 años de la Asociación Montessori de México",
         "contenido": "En 2025 la AMMAC cumple 60 años promoviendo la pedagogía y la filosofía Montessori en México: seis décadas de formación de guías, apertura de escuelas, investigación y comunidad educativa comprometida con una educación humanista e innovadora."
       },
       "rvoe": {
-        "titulo": "RVOE en trámite y validez oficial en México",
-        "contenido": "En 2026 estamos finalizando los trámites ante la autoridad educativa (RVOE) para ofrecer, además del reconocimiento internacional de nuestras certificaciones, validez oficial en México que respalde la formación de nuestras y nuestros egresados."
+        "titulo": "Trámite de validez oficial en México",
+        "contenido": "En 2026, AMMAC informó que el trámite de Reconocimiento de Validez Oficial de Estudios (RVOE) estaba en curso. Un trámite no equivale a un reconocimiento otorgado. Si lo necesitas, consulta el estado de tu programa antes de inscribirte."
       }
     }
   }

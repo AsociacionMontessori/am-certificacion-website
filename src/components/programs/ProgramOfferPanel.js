@@ -3,7 +3,13 @@ import { Link } from "gatsby"
 import { ArrowRightIcon, ClockIcon } from "@heroicons/react/24/outline"
 import { useTranslation } from "react-i18next"
 import { useLocalization } from "../../i18n"
-import { getInscripcionPagarUrl } from "../../data/programasOferta"
+import {
+  getInscripcionPagarUrl,
+  getTotalPagoCheckout,
+  INSCRIPCION_PRECIO,
+  programaTienePromoInscripcionIncluida,
+} from "../../data/programasOferta"
+import AdmissionLink from "./AdmissionLink"
 
 const { trackEvent } = require("../../utils/analytics")
 
@@ -14,7 +20,7 @@ const ProgramOfferPanel = ({ program, programId }) => {
   const duration = t(`diplomados:programas.${programId}.duration`, {
     defaultValue: program.duration,
   })
-  const priceNoteKey = program.promoInscripcionIncluida
+  const priceNoteKey = programaTienePromoInscripcionIncluida(program.checkoutLabel)
     ? "common.priceNotePromoIncluded"
     : program.tipo === "guia"
     ? "common.priceNoteMonthly"
@@ -48,8 +54,12 @@ const ProgramOfferPanel = ({ program, programId }) => {
         </div>
       </dl>
       <p className="mt-4 text-sm leading-relaxed text-gray/80">
-        {t(priceNoteKey)}
+        {t(priceNoteKey, {
+          fee: `$${INSCRIPCION_PRECIO.priceMx} MXN`,
+          total: getTotalPagoCheckout(program.checkoutLabel).toLocaleString("es-MX"),
+        })}
       </p>
+      <AdmissionLink programId={programId} position="program_offer" />
       <Link
         to={checkoutPath}
         onClick={() =>
@@ -61,7 +71,7 @@ const ProgramOfferPanel = ({ program, programId }) => {
             cta_position: "program_offer",
           })
         }
-        className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-red px-5 py-3 font-bold text-white transition-colors hover:bg-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2"
+        className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-red px-5 py-3 font-bold text-white transition-colors hover:bg-blueAccessible focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2"
       >
         {t("common.checkout")}
         <ArrowRightIcon className="h-5 w-5" aria-hidden="true" />

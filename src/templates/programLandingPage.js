@@ -1,7 +1,7 @@
 import BuenFinOffers from "../components/promotions/BuenFinOffers"
 import * as React from "react"
 import { Link } from "gatsby"
-import { CheckIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline"
+import { CheckIcon } from "@heroicons/react/24/outline"
 import { useTranslation } from "react-i18next"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
@@ -10,11 +10,23 @@ import ProgramDirectory from "../components/programs/ProgramDirectory"
 import ProgramOfferPanel from "../components/programs/ProgramOfferPanel"
 import { getT, useLocalization } from "../i18n"
 import { LANGUAGES } from "../i18n/config"
-import { getProgramaById } from "../data/programasOferta"
-import { buildWhatsAppUrl } from "../data/contactoWhatsApp"
+import {
+  getProgramaById,
+  getTotalPagoCheckout,
+  INSCRIPCION_PRECIO,
+  programaTienePromoInscripcionIncluida,
+} from "../data/programasOferta"
+import AdmissionLink from "../components/programs/AdmissionLink"
 import { buildCourseSchema } from "../utils/programSchemas"
 
 const { trackEvent } = require("../utils/analytics")
+const { CONSENT_CHANGE_EVENT } = require("../utils/analyticsConsent")
+
+const MATERIALS = {
+  casa: "torre-rosa",
+  taller: "linea-de-la-vida",
+  cosmica: "reloj-de-eras",
+}
 
 const ProgramLandingPage = ({ pageContext }) => {
   const programId = pageContext.programId
@@ -30,54 +42,58 @@ const ProgramLandingPage = ({ pageContext }) => {
   const duration = t(`diplomados:programas.${programId}.duration`, {
     defaultValue: program.duration,
   })
-  const whatsappUrl = buildWhatsAppUrl(
-    t("common.whatsappMessage", {
-      program: t(`${programId}.shortTitle`),
-    })
-  )
+  const material = MATERIALS[programId]
+  const isGuide = program.tipo === "guia"
+  const included = programaTienePromoInscripcionIncluida(program.checkoutLabel)
+  const billing = included ? "included" : isGuide ? "monthly" : "course"
 
   React.useEffect(() => {
-    const trackingKey = `${language}:${programId}:${window.location.pathname}`
-    if (trackedViewRef.current === trackingKey) return
-    trackedViewRef.current = trackingKey
-    trackEvent("view_program", {
-      language,
-      program_id: programId,
-      landing_path: window.location.pathname,
-      cta_position: "program_page",
-    })
+    const path = window.location.pathname
+    const trackingKey = `${language}:${programId}:${path}`
+    const recordView = () => {
+      if (trackedViewRef.current === trackingKey || window.location.pathname !== path) return
+      const sent = trackEvent("view_program", {
+        language,
+        program_id: programId,
+        landing_path: path,
+        cta_position: "program_page",
+      })
+      if (sent) trackedViewRef.current = trackingKey
+    }
+    recordView()
+    window.addEventListener(CONSENT_CHANGE_EVENT, recordView)
+    return () => window.removeEventListener(CONSENT_CHANGE_EVENT, recordView)
   }, [language, programId])
 
   const focus = t(`${programId}.focus`, { returnObjects: true })
-  const foundation = t("common.foundation", { returnObjects: true })
 
   return (
     <Layout>
       <article data-program-id={programId}>
         <header
-          className="relative isolate overflow-hidden bg-gray text-white"
+          className="ammac-admission-cover relative isolate overflow-hidden bg-gray text-white"
           style={{
-            backgroundImage: "url('/backgrounds/diplomados.webp')",
+            "--ammac-photo": "url('/backgrounds/diplomados.webp')",
             backgroundPosition: "center 38%",
             backgroundSize: "cover",
           }}
         >
           <div
-            className="absolute inset-0 -z-10 bg-gray/85"
+            className="absolute inset-0 -z-10 md:bg-gray/85"
             aria-hidden="true"
           />
           <div className="mx-auto grid max-w-6xl gap-9 px-5 pb-14 pt-4 sm:px-6 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-12">
             <div className="min-w-0 pt-2">
               <Link
-                to={localizedPath("/diplomados/")}
+                to={localizedPath("/diplomados/#comparar")}
                 className="text-sm font-semibold text-white underline decoration-yellow decoration-2 underline-offset-4"
               >
                 {t("common.back")}
               </Link>
               <p className="mt-8 text-sm font-bold uppercase text-yellow">
-                {t(`${programId}.eyebrow`)}
+                {t(`${programId}.stage`)}
               </p>
-              <h1 className="mt-3 max-w-3xl font-sans text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+              <h1 className="mt-3 max-w-3xl break-words font-sans text-[clamp(1.875rem,9vw,2.25rem)] font-bold leading-tight sm:text-5xl lg:text-6xl">
                 {t(`${programId}.title`)}
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/90 sm:text-xl">
@@ -123,18 +139,23 @@ const ProgramLandingPage = ({ pageContext }) => {
           <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:gap-x-16">
             <div>
               <h2 className="text-2xl font-bold text-gray sm:text-3xl">
-                {t("common.foundationTitle")}
+                {t(`${programId}.lessonTitle`)}
               </h2>
-              <ul className="mt-5 list-none space-y-3 p-0 text-gray/85">
-                {foundation.map(item => (
-                  <li
-                    key={item}
-                    className="border-l-4 border-blue pl-4 leading-relaxed"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-4 text-base leading-relaxed text-gray/90 sm:text-lg">
+                {t(`${programId}.lessonText`)}
+              </p>
+              {material && (
+                <a
+                  href={`https://materiales.certificacionmontessori.com/guias/${material}/`}
+                  hrefLang="es"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-[44px] items-center font-semibold text-blue underline underline-offset-4"
+                >
+                  {t(`${programId}.sample`)}
+                  <span aria-hidden="true" className="ml-2">↗</span>
+                </a>
+              )}
             </div>
             <div>
               <h2 className="text-2xl font-bold text-gray sm:text-3xl">
@@ -143,6 +164,12 @@ const ProgramLandingPage = ({ pageContext }) => {
               <p className="mt-5 text-base leading-relaxed text-gray/85">
                 {t("common.requirements")}
               </p>
+              <Link
+                to={localizedPath(isGuide ? "/diplomados/#plan" : "/diplomados/#comparar")}
+                className="mt-3 inline-flex min-h-[44px] items-center font-semibold text-blue underline underline-offset-4"
+              >
+                {t(isGuide ? "common.coreLink" : "common.back")}
+              </Link>
             </div>
           </div>
         </section>
@@ -160,36 +187,20 @@ const ProgramLandingPage = ({ pageContext }) => {
                     : "common.diplomaCredential"
                 )}
               </p>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() =>
-                  trackEvent("click_whatsapp", {
-                    language,
-                    program_id: programId,
-                    landing_path:
-                      typeof window === "undefined"
-                        ? ""
-                        : window.location.pathname,
-                    cta_position: "program_questions",
-                    lead_channel: "whatsapp",
-                  })
-                }
-                className="mt-6 inline-flex min-h-[48px] items-center gap-2 rounded-md bg-green px-5 py-3 font-bold text-gray transition-colors hover:bg-yellow focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <ChatBubbleLeftRightIcon
-                  className="h-5 w-5"
-                  aria-hidden="true"
-                />
-                {t("common.whatsapp")}
-              </a>
             </div>
             <div>
               <h2 className="text-2xl font-bold sm:text-3xl">
                 {t("common.faqTitle")}
               </h2>
               <div className="mt-5 divide-y divide-white/20 border-y border-white/20">
+                <details className="py-4">
+                  <summary className="cursor-pointer font-semibold">
+                    {t(`${programId}.question`)}
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-white/90">
+                    {t(`${programId}.answer`)}
+                  </p>
+                </details>
                 <details className="py-4">
                   <summary className="cursor-pointer font-semibold">
                     {t("common.faqOnlineQuestion")}
@@ -211,10 +222,20 @@ const ProgramLandingPage = ({ pageContext }) => {
                     {t("common.faqCostQuestion")}
                   </summary>
                   <p className="mt-3 leading-relaxed text-white/80">
-                    {t("common.faqCostAnswer")}
+                    {t(`common.initialPayment.${billing}`, {
+                      duration,
+                      usd: program.priceUsd,
+                      price: program.priceMx,
+                      fee: INSCRIPCION_PRECIO.priceMx,
+                      total: getTotalPagoCheckout(program.checkoutLabel).toLocaleString("es-MX"),
+                    })}{" "}
+                    <Link className="font-semibold text-white underline underline-offset-4" to={localizedPath("/diplomados/#certificacion_internacional")}>
+                      {t("compare.breakdown")}
+                    </Link>
                   </p>
                 </details>
               </div>
+              <AdmissionLink programId={programId} position="program_questions" />
             </div>
           </div>
         </section>
@@ -230,10 +251,18 @@ export const Head = ({ location, pageContext }) => {
   const t = getT(location.pathname, "programs")
   const language = LANGUAGES[pageContext.language]?.htmlLang || "es-MX"
   const pageUrl = `https://certificacionmontessori.com${location.pathname}`
+  const program = getProgramaById(pageContext.programId)
+  const duration = getT(location.pathname, "diplomados")(`programas.${program.id}.duration`)
+  const description = t(`${program.id}.seoDescription`, { duration })
   const schema = buildCourseSchema({
     pageUrl,
     name: t(`${pageContext.programId}.title`),
-    description: t(`${pageContext.programId}.seoDescription`),
+    description,
+    duration: program.duration,
+    credential: program.tipo === "guia"
+      ? getT(location.pathname, "common")("schema.credencial.nombre")
+      : undefined,
+    teaches: t(`${program.id}.focus`, { returnObjects: true }),
     language,
     programId: pageContext.programId,
   })
@@ -244,11 +273,12 @@ export const Head = ({ location, pageContext }) => {
         rel="preload"
         as="image"
         href="/backgrounds/diplomados.webp"
+        media="(min-width: 768px)"
         fetchPriority="high"
       />
       <Seo
         title={t(`${pageContext.programId}.seoTitle`)}
-        description={t(`${pageContext.programId}.seoDescription`)}
+        description={description}
         pathname={location.pathname}
         schema={[schema]}
       />

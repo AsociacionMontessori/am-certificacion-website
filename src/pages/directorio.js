@@ -1,5 +1,6 @@
 import '../styles/global.css'
 import Layout from "../components/layout"
+import { Link } from "gatsby"
 import Seo from "../components/seo"
 import React, { useEffect, useMemo, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
@@ -31,7 +32,7 @@ const flagOf = (country) => FLAGS[country] || ''
 
 const Directorio = () => {
   const { t } = useTranslation('directorio')
-  const { language } = useLocalization()
+  const { language, localizedPath } = useLocalization()
   const { detectedCountryCode, detectedCity, detectedRegion } = useVisitorGeo({ fallbackCountryLookup: true })
   const [scope, setScope] = useState('auto')
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
@@ -149,6 +150,12 @@ const Directorio = () => {
                 ns="directorio"
                 components={{ distintivo: <span className="font-semibold text-green-200" /> }}
               />
+            </p>
+            <p className="mt-3 text-sm text-white/95 sm:text-base">
+              {t("header.trainingPrompt")}{" "}
+              <Link to={localizedPath("/diplomados/#comparar")} className="font-bold text-white underline underline-offset-4">
+                {t("header.trainingLink")}
+              </Link>
             </p>
           </div>
 

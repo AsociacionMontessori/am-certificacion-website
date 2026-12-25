@@ -1,5 +1,11 @@
 /* WhatsApp widget: container, popup, label and icon styles. */
 
+@media (max-width: 767px) {
+    #wa[data-inline-action="true"]:not(:focus-within) {
+        display: none;
+    }
+}
+
 body.analytics-consent-open {
     padding-bottom: var(--consent-height, 0px);
 }

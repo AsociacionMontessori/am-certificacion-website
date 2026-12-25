@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Montessori Guide Certification — Online Diploma Courses",
-    "description": "Train as a Montessori Guide with our online Montessori diploma courses: international certification issued by AMMAC, expert faculty, and a flexible pace."
+    "title": "Online Montessori Teacher Training: Courses and Tuition",
+    "description": "Compare AMMAC’s Montessori Guide programs for ages 0–3, 3–6 and 6–12, plus two short courses. Check online study options, fees and requirements."
   },
   "schema": {
     "nombre": "Montessori Guide Diploma Courses",
@@ -9,20 +9,20 @@
     "categoria": "Montessori Guide",
     "proveedor": "Asociación Montessori de México A.C."
   },
-  "ctaProgramasPrecios": "See programs and pricing",
+  "ctaProgramasPrecios": "Compare programs and fees",
   "hero": {
-    "kicker": "International certification • 100% online • At your own pace",
-    "title": "Diploma Courses: <linea>Montessori Guide</linea>",
-    "p1": "Programs designed to give you deep, practical knowledge of Montessori education and the Montessori method. Graduate as a Montessori Guide with an international Montessori certification issued by AMMAC.",
-    "p2": "We are the Montessori Association of Mexico (Asociación Montessori de México A.C.), founded in 1965 — a Mexican institution with international reach: we train Montessori Guides online for students all over the world.",
+    "kicker": "Montessori training • 100% online • Self-paced",
+    "title": "Online Montessori <linea>training</linea>",
+    "p1": "Want to become a Montessori Guide? Choose Nido and Infant Community, Children’s House or Elementary I and II based on the ages you’d like to work with.",
+    "p2": "If you want to focus on a single topic, explore the short courses in Cosmic Education and Neuroeducation.",
     "decorAlt": "decoration",
     "card": {
-      "p1": "By the time you complete your program, you will be ready to work as a Montessori Guide at any school in the world and make a real difference in your students' lives. Study from anywhere with our online platform.",
+      "p1": "The Montessori Association of Mexico (AMMAC) issues Guide certificates once you meet the requirements for your level. Check your school’s and country’s requirements for teaching positions.",
       "acceso": "Your access includes: <fuerte>Google Workspace</fuerte> (1 TB of Drive storage, an institutional email address, and Google services), plus study supported by <fuerte>Google AI</fuerte> (NotebookLM, Gemini).",
       "badges": [
-        "Developed with reference to MACTE / AMI",
-        "CONOCER competency standard (SEP)",
-        "RVOE application in process",
+        "Three Guide levels",
+        "Two short courses",
+        "Instructor support",
         "Google for Education",
         "Gemini AI"
       ],
@@ -102,8 +102,8 @@
   },
   "programasSeccion": {
     "kicker": "Programs and pricing",
-    "titulo": "Choose your program and take the next step",
-    "descripcion": "International certification, fully online, with guidance from certified Montessori Guides."
+    "titulo": "Enrollment, tuition and certificate fees",
+    "descripcion": "Compare monthly Guide training tuition with full fees for short courses."
   },
   "inscripcionSeccion": {
     "kicker": "Enrollment",
@@ -159,10 +159,10 @@
     }
   },
   "precios": {
-    "tituloSeccion": "Montessori Certification",
-    "kicker": "International certification",
-    "titulo": "Montessori Guide",
-    "descripcion": "International programs certified by AMMAC. Program prices (tuition or diploma course) are separate from the enrollment fee, which you only pay once.",
+    "tituloSeccion": "Montessori program costs",
+    "kicker": "Montessori Association of Mexico",
+    "titulo": "How much does it cost to study at AMMAC?",
+    "descripcion": "Guide training fees are monthly. Short course fees cover the entire program. You pay the enrollment fee only once. If it’s included, we say so next to the price.",
     "colegiaturaMensual": "Monthly tuition",
     "inscripcionIncluida": "Enrollment fee included (promotion)",
     "inscripcionAparte": "Enrollment fee separate ({{monto}})",
@@ -274,14 +274,13 @@
     },
     "certInternacional": {
       "titulo": "🌍 International Certification • Montessori Guide",
-      "intro": "Our diploma courses include international Montessori certification issued by AMMAC:",
+      "intro": "You can earn AMMAC Guide certification at any of these levels:",
       "items": [
-        "Neuroeducation",
         "Nido and Infant Community",
-        "Children's House",
-        "Elementary"
+        "Children’s House",
+        "Elementary I and II"
       ],
-      "alineados": "They are aligned with the EC0301 competency standard of Mexico's CONOCER system, part of the country's official professional competency certification framework (SEP), and our RVOE application is in process with Mexico's Ministry of Public Education (SEP)."
+      "alineados": "Cosmic Education and Neuroeducation are short specialist courses. They do not replace Guide certification."
     },
     "beneficios": {
       "enLinea": {

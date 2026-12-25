@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Formação de Guias Montessori — Certificação Online",
-    "description": "Torne-se Guia Montessori com nosso curso de formação online: certificação internacional emitida pela AMMAC, equipe docente e estudo no seu ritmo."
+    "title": "Cursos Montessori online: formação de Guias e preços",
+    "description": "Compare a formação de Guias Montessori para crianças de 0 a 12 anos e dois cursos de curta duração da AMMAC. Consulte preços, duração e requisitos."
   },
   "schema": {
     "nombre": "Cursos de Formação de Guias Montessori",
@@ -9,20 +9,20 @@
     "categoria": "Guia Montessori",
     "proveedor": "Asociación Montessori de México A.C."
   },
-  "ctaProgramasPrecios": "Ver programas e preços",
+  "ctaProgramasPrecios": "Comparar cursos e preços",
   "hero": {
-    "kicker": "Certificação internacional • 100% online • No seu ritmo",
-    "title": "Cursos de Formação: <linea>Guia Montessori</linea>",
-    "p1": "Programas pensados para um conhecimento prático e profundo da educação e do método Montessori. Conclua sua formação como Guia Montessori com certificação Montessori internacional emitida pela AMMAC.",
-    "p2": "Somos a Associação Montessori do México (Asociación Montessori de México A.C.), fundada em 1965 — uma instituição mexicana com projeção internacional: formamos Guias Montessori online para alunos do mundo todo.",
+    "kicker": "Formação Montessori • 100% online • No seu ritmo",
+    "title": "Cursos Montessori <linea>online</linea>",
+    "p1": "Quer se tornar Guia Montessori? Escolha Nido e Comunidade Infantil, Casa das Crianças ou Fundamental I e II de acordo com a idade das crianças que deseja acompanhar.",
+    "p2": "Se preferir se aprofundar em um tema, conheça os cursos de curta duração de Educação Cósmica e Neuroeducação.",
     "decorAlt": "decoração",
     "card": {
-      "p1": "Ao concluir seus programas, você poderá trabalhar como Guia Montessori em qualquer escola do mundo e fazer uma diferença real na vida dos seus alunos. Estude de onde quiser com a nossa plataforma online.",
+      "p1": "A Associação Montessori do México (AMMAC) emite o certificado de Guia quando você cumpre os requisitos do nível escolhido. Para lecionar, confira também as exigências da escola e do seu país.",
       "acceso": "Seu acesso inclui: <fuerte>Google Workspace</fuerte> (Drive com 1 TB, e-mail institucional e serviços do Google), além de estudo com apoio da <fuerte>IA do Google</fuerte> (NotebookLM, Gemini).",
       "badges": [
-        "Desenvolvido com referência a MACTE / AMI",
-        "Padrão de competência CONOCER (SEP)",
-        "Pedido de RVOE em andamento",
+        "Três níveis de Guia",
+        "Dois cursos de curta duração",
+        "Acompanhamento docente",
         "Google for Education",
         "Gemini IA"
       ],
@@ -102,8 +102,8 @@
   },
   "programasSeccion": {
     "kicker": "Programas e preços",
-    "titulo": "Escolha seu programa e dê o próximo passo",
-    "descripcion": "Certificação internacional, modalidade online e mentoria de Guias Montessori certificadas."
+    "titulo": "Inscrição, mensalidades e certificado",
+    "descripcion": "Compare as mensalidades da formação de Guias com os preços dos cursos de curta duração."
   },
   "inscripcionSeccion": {
     "kicker": "Inscrição",
@@ -159,10 +159,10 @@
     }
   },
   "precios": {
-    "tituloSeccion": "Certificação Montessori",
-    "kicker": "Certificação internacional",
-    "titulo": "Guia Montessori",
-    "descripcion": "Programas internacionais com certificação emitida pela AMMAC. Os preços dos programas (mensalidade ou curso de formação) são independentes da taxa de inscrição, que é paga uma única vez.",
+    "tituloSeccion": "Valores dos cursos Montessori",
+    "kicker": "Associação Montessori do México",
+    "titulo": "Quanto custa estudar na AMMAC?",
+    "descripcion": "Nos três níveis de Guia, o valor é mensal. Nos cursos de curta duração, é pelo programa completo. A inscrição é paga uma única vez. Quando já está incluída, indicamos ao lado do preço.",
     "colegiaturaMensual": "Mensalidade",
     "inscripcionIncluida": "Taxa de inscrição incluída (promoção)",
     "inscripcionAparte": "Taxa de inscrição à parte ({{monto}})",
@@ -274,14 +274,13 @@
     },
     "certInternacional": {
       "titulo": "🌍 Certificação Internacional • Guia Montessori",
-      "intro": "Nossos cursos de formação incluem certificação Montessori internacional emitida pela AMMAC:",
+      "intro": "Você pode obter a certificação de Guia da AMMAC nos seguintes níveis:",
       "items": [
-        "Neuroeducação",
         "Nido e Comunidade Infantil",
         "Casa das Crianças",
-        "Fundamental"
+        "Fundamental I e II"
       ],
-      "alineados": "Estão alinhados ao padrão de competência EC0301 da rede CONOCER, o sistema oficial mexicano de certificação de competências profissionais, e nosso pedido de RVOE está em andamento junto à SEP (Secretaria de Educação Pública do México)."
+      "alineados": "Educação Cósmica e Neuroeducação são cursos de curta duração. Não substituem a certificação de Guia."
     },
     "beneficios": {
       "enLinea": {

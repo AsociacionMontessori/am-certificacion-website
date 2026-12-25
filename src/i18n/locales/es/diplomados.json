@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Diplomados Guía Montessori",
-    "description": "Conoce los diplomados en línea para formarte como Guía Montessori con certificación internacional, equipo docente y estructura del programa."
+    "title": "Cursos y diplomados Montessori en línea: precios y niveles",
+    "description": "Compara los cinco programas de AMMAC. Elige formación de Guía Montessori de 0 a 12 años o un diplomado corto. Consulta precios, duración y requisitos."
   },
   "schema": {
     "nombre": "Diplomados Guía Montessori",
@@ -9,20 +9,20 @@
     "categoria": "Guía Montessori",
     "proveedor": "Asociación Montessori de México A.C."
   },
-  "ctaProgramasPrecios": "Ver programas y precios",
+  "ctaProgramasPrecios": "Comparar programas y precios",
   "hero": {
-    "kicker": "Certificación internacional • 100% en línea • A tu ritmo",
-    "title": "Diplomados: <linea>Guía Montessori</linea>",
-    "p1": "Programas diseñados para un conocimiento práctico y profundo en educación y método Montessori. Termina como Guía Montessori con una certificación Montessori internacional emitida por la AMMAC.",
-    "p2": "Somos la Asociación Montessori de México, una institución mexicana con proyección internacional: formamos Guías Montessori en línea para estudiantes de todo el mundo.",
+    "kicker": "Formación Montessori • 100% en línea • A tu ritmo",
+    "title": "Diplomados Montessori <linea>en línea</linea>",
+    "p1": "¿Quieres formarte como Guía Montessori? Elige Nido y Comunidad Infantil, Casa de Niños o Taller I y II según la edad que te gustaría acompañar.",
+    "p2": "También puedes estudiar un tema en particular con los diplomados cortos de Educación Cósmica y Neuroeducación.",
     "decorAlt": "decoración",
     "card": {
-      "p1": "Al finalizar tus programas estarás listo para trabajar como Guía Montessori en cualquier escuela del mundo y marcar una diferencia real en la vida de tus alumnos. Estudia desde cualquier lugar con nuestra plataforma en línea.",
+      "p1": "La Asociación Montessori de México (AMMAC) emite la certificación de Guía al completar los requisitos de cada nivel. Para ejercer como docente, revisa también las condiciones de tu escuela y tu país.",
       "acceso": "Tu acceso incluye: <fuerte>Google Workspace</fuerte> (Drive 1 TB, correo institucional y servicios de Google), además de estudio con apoyo de <fuerte>IA de Google</fuerte> (Notebook LM, Gemini).",
       "badges": [
-        "Compatible con MACTE / AMI",
-        "Estándar CONOCER (SEP)",
-        "RVOE en trámite",
+        "Tres niveles de Guía",
+        "Dos diplomados cortos",
+        "Acompañamiento docente",
         "Google for Education",
         "Gemini IA"
       ],
@@ -102,8 +102,8 @@
   },
   "programasSeccion": {
     "kicker": "Programas y precios",
-    "titulo": "Elige tu programa y da el siguiente paso",
-    "descripcion": "Certificación internacional, modalidad en línea y acompañamiento de guías certificadas."
+    "titulo": "Inscripción, colegiaturas y certificado",
+    "descripcion": "Distingue los pagos mensuales de la formación de Guías y el precio completo de los diplomados cortos."
   },
   "inscripcionSeccion": {
     "kicker": "Inscripción",
@@ -159,10 +159,10 @@
     }
   },
   "precios": {
-    "tituloSeccion": "Certificación Montessori",
-    "kicker": "Certificación internacional",
-    "titulo": "Guía Montessori",
-    "descripcion": "Programas con reconocimiento internacional. Los precios de programa (colegiatura o diplomado) son independientes de la inscripción, que solo se paga una vez.",
+    "tituloSeccion": "Costos de los diplomados Montessori",
+    "kicker": "Asociación Montessori de México",
+    "titulo": "¿Cuánto cuesta estudiar en AMMAC?",
+    "descripcion": "En los tres niveles de Guía, la colegiatura es mensual. En los diplomados cortos, el precio corresponde al programa completo. La inscripción es única y se indica cuándo ya está incluida.",
     "colegiaturaMensual": "Colegiatura mensual",
     "inscripcionIncluida": "Inscripción incluida (promoción)",
     "inscripcionAparte": "Inscripción aparte ({{monto}})",
@@ -274,14 +274,13 @@
     },
     "certInternacional": {
       "titulo": "🌍 Certificación Internacional • Guía Montessori",
-      "intro": "Nuestros diplomados incluyen certificación con reconocimiento internacional:",
+      "intro": "Puedes obtener la certificación de Guía de AMMAC en cualquiera de estos niveles:",
       "items": [
-        "Neuroeducación",
         "Nido y Comunidad Infantil",
         "Casa de Niños",
-        "Taller"
+        "Taller I y II"
       ],
-      "alineados": "Están alineados al Estándar EC0301 de la red CONOCER y contamos con RVOE en trámite."
+      "alineados": "Educación Cósmica y Neuroeducación son diplomados de especialización. No sustituyen la certificación de Guía."
     },
     "beneficios": {
       "enLinea": {

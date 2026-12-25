@@ -114,12 +114,12 @@ h6 {
 }
 
 .program-album-link:hover .program-album-card,
-.program-album-link:focus-visible .program-album-card {
+.program-album-link:focus-within .program-album-card {
   transform: translateY(-0.25rem) rotate(0deg);
 }
 
 .program-album-link:hover .program-album-cover,
-.program-album-link:focus-visible .program-album-cover {
+.program-album-link:focus-within .program-album-cover {
   filter: saturate(1.08) contrast(1.04);
 }
 
@@ -204,4 +204,13 @@ footer a { overflow-wrap: anywhere; }
   .checkout-surface {
     --checkout-background: url("/backgrounds/home.webp");
   }
+}
+
+/* The full-size classroom photo is decorative. Small screens use a light CSS background. */
+.ammac-admission-cover {
+  background-image: linear-gradient(145deg, #104f5e, #363f4d);
+}
+
+@media (min-width: 768px) {
+  .ammac-admission-cover { background-image: var(--ammac-photo); }
 }

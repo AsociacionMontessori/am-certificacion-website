@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Publicaciones",
-    "description": "Consulta publicaciones, libros y recursos públicos relacionados con la filosofía y el método Montessori."
+    "title": "Libros y artículos sobre el método Montessori",
+    "description": "Encuentra lecturas de AMMAC sobre pedagogía Montessori, infancia y Grandes Lecciones. Explora los libros de Roxana Muñoz y los diplomados relacionados."
   },
   "hero": {
     "eyebrow": "Biblioteca Montessori",
@@ -9,7 +9,9 @@
     "description": "Artículos y libros para acercar la filosofía Montessori, sus fundamentos y sus grandes lecciones a familias, docentes y comunidades educativas.",
     "ctaArticulos": "Ver artículos",
     "ctaLibros": "Ver libros",
-    "ctaAmazon": "Página de autor en Amazon"
+    "ctaAmazon": "Página de autor en Amazon",
+    "learn": "Del libro a la práctica",
+    "study": "Si te interesan las Grandes Lecciones o la relación entre el cerebro y el aprendizaje, conoce los diplomados en línea de AMMAC."
   },
   "tabs": {
     "label": "Tipo de publicación",

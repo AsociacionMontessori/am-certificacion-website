@@ -1,38 +1,38 @@
 {
   "titulo": "Perguntas Frequentes",
-  "intro": "Reunimos aqui perguntas reais sobre cursos de formação, certificação, contato e conteúdo institucional, para que qualquer pessoa, mecanismo de busca ou agente de IA encontre respostas diretas em uma única página.",
+  "intro": "Antes de se inscrever, veja como escolher o nível, quais são os requisitos e quem emite o certificado.",
   "items": {
     "queOfrece": {
-      "pregunta": "O que o certificacionmontessori.com oferece?",
-      "respuesta": "O site público da AMMAC — Associação Montessori do México (Asociación Montessori de México A.C.), fundada em 1965 — reúne informações institucionais sobre cursos de formação, certificações, publicações, perfis do corpo docente, contato e recursos abertos relacionados à formação Montessori."
+      "pregunta": "Qual curso devo fazer para me tornar Guia Montessori?",
+      "respuesta": "Escolha pela faixa etária: Nido e Comunidade Infantil (0 a 3 anos), Casa das Crianças (3 a 6) ou Fundamental I e II (6 a 12). Educação Cósmica e Neuroeducação são cursos de curta duração para aprofundar um tema."
     },
     "modalidad": {
       "pregunta": "Os cursos de formação são online ou presenciais?",
-      "respuesta": "Os cursos de formação apresentados no site são concebidos como programas online. O conteúdo público explica que você pode estudar de qualquer lugar do mundo, com mentoria dos professores das disciplinas e acesso à plataforma digital."
+      "respuesta": "Os cinco cursos são online. Na formação de Guias, uma nova aula fica disponível aos sábados às 8h, no horário da Cidade do México. Não é preciso se conectar nesse horário. Você estuda no seu ritmo, dentro do prazo de cada disciplina."
     },
     "certificacion": {
       "pregunta": "Qual certificação eu recebo ao concluir?",
-      "respuesta": "A oferta pública do site comunica que os programas incluem certificação Montessori internacional emitida pela AMMAC e são voltados a formar você como Guia Montessori. Os detalhes específicos estão concentrados na página de Cursos de Formação."
+      "respuesta": "A Associação Montessori do México (AMMAC) emite a certificação internacional de Guia quando você cumpre os requisitos do nível escolhido. Os cursos de curta duração não a substituem. Cada escola pode ter exigências adicionais para contratar docentes."
     },
     "equipoDocente": {
       "pregunta": "Quem faz parte do corpo docente?",
-      "respuesta": "Na seção de professores do curso de formação são apresentados perfis públicos como Roxana Muñoz, Iván López Carmona e Carlos Romero, com informações sobre sua trajetória, sua formação e seu papel dentro do programa."
+      "respuesta": "Roxana Muñoz coordena a formação profissional de Guias Montessori. Iván López Carmona e Carlos Romero também fazem parte da equipe docente da AMMAC."
     },
     "temas": {
       "pregunta": "Quais temas são estudados nos cursos de formação?",
-      "respuesta": "O site menciona disciplinas como Filosofia Montessori, Métodos de Observação, Neuroeducação, Psicologia Educacional, Musicoterapia, Psicomotricidade, Educação Inclusiva e Inteligência Criativa, além do trabalho com os materiais e as apresentações Montessori, tudo organizado em uma estrutura de blocos de trabalho."
+      "respuesta": "Na formação de Guias você estuda filosofia Montessori, observação, psicologia educacional, neuroeducação, psicomotricidade, inclusão, musicoterapia e criatividade. Você também aprende a apresentar os materiais do seu nível."
     },
     "estructuraPedagogica": {
-      "pregunta": "Como a formação está estruturada pedagogicamente?",
-      "respuesta": "Toda a formação se organiza em sete domínios de competência (D1 a D7), desenvolvidos com referência aos domínios internacionais da formação Montessori (MACTE / AMI) e aos fundamentos da AMI: Fundamentos Filosóficos e Históricos; Desenvolvimento Humano e os Planos do Desenvolvimento; O Ambiente Preparado e os Materiais; Observação Científica; Papel e Transformação do Adulto (a Guia); Pedagogia das Áreas do Currículo; e Comunidade, Família e Liderança. Cada domínio é trabalhado nos seis níveis cognitivos da Taxonomia de Bloom (lembrar, compreender, aplicar, analisar, avaliar e criar)."
+      "pregunta": "Como é organizada a formação de Guias?",
+      "respuesta": "Você estuda sete áreas: fundamentos Montessori, desenvolvimento humano, ambiente preparado e materiais, observação, papel do Guia, áreas do currículo e relação com as famílias e a comunidade. Em cada área, você aprende os princípios, coloca-os em prática e avalia seu trabalho."
     },
     "estandaresAmi": {
-      "pregunta": "O curso de formação está alinhado a padrões internacionais e à AMI?",
-      "respuesta": "Sim. O programa está alinhado aos padrões internacionais da formação Montessori e foi desenvolvido com referência aos fundamentos da AMI (Association Montessori Internationale). Além disso, cada atividade tem um objetivo de aprendizagem codificado como \"Domínio·Nível\" (por exemplo, D1·Analisar): o domínio indica a área de competência e o nível, tomado da Taxonomia de Bloom, indica a profundidade cognitiva que se espera desenvolver, de modo que cada tarefa tem um propósito formativo explícito e avaliável."
+      "pregunta": "Quem emite o certificado: a AMMAC ou a AMI?",
+      "respuesta": "A AMMAC emite o certificado. A formação usa como referência os fundamentos da Association Montessori Internationale (AMI). Isso não significa que a AMI emita o certificado."
     },
     "documentos": {
       "pregunta": "Quais documentos são solicitados para o certificado?",
-      "respuesta": "A página de Cursos de Formação informa que, para o seu certificado internacional, são solicitados comprovante de residência, documento de identificação oficial, certidão de nascimento e o último certificado de estudos."
+      "respuesta": "Para o certificado internacional, são solicitados comprovante de residência, documento oficial de identidade, certidão de nascimento e o último certificado de escolaridade. Não há exigência de grau de escolaridade específico para cursar."
     },
     "informes": {
       "pregunta": "Como posso pedir mais informações ou entrar em contato?",

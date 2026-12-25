@@ -6,7 +6,9 @@
   "header": {
     "eyebrow": "Montessori Directory",
     "title": "Montessori School Directory",
-    "description": "Find Montessori schools in Mexico and the rest of the world. Schools marked with the <distintivo>★ AMMAC Certified</distintivo> badge are endorsed by the Montessori Association of Mexico (Asociación Montessori de México A.C.)."
+    "description": "Find Montessori schools in Mexico and the rest of the world. Schools marked with the <distintivo>★ AMMAC Certified</distintivo> badge are endorsed by the Montessori Association of Mexico (Asociación Montessori de México A.C.).",
+    "trainingPrompt": "Want to become a Montessori Guide?",
+    "trainingLink": "Compare training by age group"
   },
   "filtros": {
     "buscarPlaceholder": "Search by name, city, or state…",

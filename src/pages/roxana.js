@@ -6,11 +6,13 @@ import Seo from "../components/seo"
 import img1 from '../images/rox.jpg'
 import RoxanaBooksSection from "../components/RoxanaBooksSection"
 import { StaticImage } from "gatsby-plugin-image"
-import { getT } from "../i18n"
+import { Link } from "gatsby"
+import { getT, useLocalization } from "../i18n"
 
 
 const Roxana = () => {
     const { t } = useTranslation("roxana")
+    const { localizedPath } = useLocalization()
 
     const introParagraphs = [
         { id: "roxana-formacion", i18nKey: "intro.formacion" },
@@ -24,7 +26,7 @@ const Roxana = () => {
             <div className="py-10 lg:py-40 bg-gradient-to-r from-blue via-purple to-green pt-5 w-full  overflow-x-hidden">
                 <section className="bg-gradient-to-r from-blue via-purple to-green">
                     <div className="container px-6 lg:pb-12 pb-6 mx-auto">
-                        <h1 className="tpx-6 mt-2 text-2xl font-bold md:text-4xl dark:text-white text-center">
+                        <h1 className="tpx-6 mt-2 text-2xl font-bold md:text-4xl text-white text-center">
                             {t("header.title")}
                         </h1>
                         <div className="pt-10 max-w-8xl flex items-center h-auto flex-wrap mx-auto my-16 lg:my-5">
@@ -80,18 +82,27 @@ const Roxana = () => {
                         </div>
                     </div>
                 </section>
+                <p className="mx-auto mb-8 max-w-5xl px-6 text-center">
+                    <Link to={localizedPath("/diplomados/#comparar")} className="inline-flex min-h-[48px] items-center rounded-lg bg-white px-5 py-3 font-bold text-blue">
+                        {t("perfil.programs")}
+                    </Link>
+                </p>
                 <RoxanaBooksSection />
             </div>
         </Layout>
     )
 }
 
-const buildRoxanaSchema = t => [
+const buildRoxanaSchema = (t, pathname) => [
     {
         "@context": "https://schema.org",
         "@type": "Person",
         "@id": "https://certificacionmontessori.com/roxana/#person",
         name: t("schema.nombre"),
+        mainEntityOfPage: {
+            "@type": "ProfilePage",
+            "@id": `https://certificacionmontessori.com${pathname}#webpage`,
+        },
         jobTitle: t("schema.puesto"),
         description: t("schema.descripcion"),
         worksFor: { "@id": "https://certificacionmontessori.com/#organization" },
@@ -110,7 +121,7 @@ export const Head = ({ location }) => {
             title={t("seo.title")}
             pathname={location.pathname}
             description={t("seo.description")}
-            schema={buildRoxanaSchema(t)}
+            schema={buildRoxanaSchema(t, location.pathname)}
         />
     )
 }

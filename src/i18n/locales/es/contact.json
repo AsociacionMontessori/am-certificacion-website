@@ -1,11 +1,12 @@
 {
   "seo": {
-    "title": "Contacto",
-    "description": "Contacta a la Asociación Montessori de México A.C. por correo, teléfono, WhatsApp o visita presencial en Ciudad de México."
+    "title": "Informes e inscripción a diplomados Montessori",
+    "description": "Contacta a la Asociación Montessori de México por WhatsApp, teléfono o correo. Pregunta por el temario, los requisitos, las fechas y el costo de tu formación."
   },
   "hero": {
-    "title": "Envíanos un mensaje",
-    "description": "Nuestro equipo estará encantado de atenderte. La comunicación siempre es la clave."
+    "title": "Informes e inscripciones",
+    "description": "Cuéntanos qué edades te interesa acompañar y en qué país vives. Te orientamos sobre el programa, su costo y las próximas inscripciones.",
+    "compare": "Comparar diplomados, duración y precios"
   },
   "methods": {
     "email": {
@@ -14,15 +15,15 @@
     },
     "ubicacion": {
       "title": "Encuéntranos en",
-      "description": "Calle Av. Dos 48, San Pedro de los Pinos, Benito Juárez, 03800 Ciudad de México, CDMX"
+      "description": "Avenida Dos 48, San Pedro de los Pinos, Benito Juárez, 03800 Ciudad de México, México"
     },
     "telefono": {
       "title": "Llámanos",
-      "description": "Llamadas en horario de 8am a 5pm.\nNúmero de teléfono: 55 5515 2701"
+      "description": "De 8:00 a 17:00 h (Ciudad de México).\n+52 55 5515 2701"
     },
     "whatsapp": {
       "title": "WhatsApp",
-      "description": "Atención de 9am a 6pm.\nSolo por chat: 55 4888 5013"
+      "description": "Solo chat, de 9:00 a 18:00 h (Ciudad de México).\n+52 55 4888 5013"
     }
   },
   "social": {
@@ -33,8 +34,8 @@
   },
   "schema": {
     "contactPage": {
-      "name": "Contacto",
-      "description": "Datos de contacto institucional de la Asociación Montessori de México A.C."
+      "name": "Informes e inscripciones a diplomados Montessori",
+      "description": "Contacto de la Asociación Montessori de México para resolver dudas sobre formación e inscripción."
     },
     "whatsapp": {
       "description": "Atención por WhatsApp de 9:00 a 18:00 horas, solo por chat."

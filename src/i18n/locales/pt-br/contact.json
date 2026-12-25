@@ -1,11 +1,12 @@
 {
   "seo": {
-    "title": "Contato | Certificação Montessori Online – AMMAC",
-    "description": "Fale com a AMMAC, Associação Montessori do México, por e-mail, telefone ou WhatsApp e conheça nossos cursos de formação de Guias Montessori online."
+    "title": "Contato e inscrições nos cursos Montessori",
+    "description": "Fale com a Associação Montessori do México pelo WhatsApp, telefone ou e-mail. Tire dúvidas sobre o conteúdo, as datas de inscrição e os valores dos cursos."
   },
   "hero": {
-    "title": "Envie-nos uma mensagem",
-    "description": "Nossa equipe terá o maior prazer em atender você. A comunicação é sempre a chave."
+    "title": "Informações e inscrições",
+    "description": "Conte a faixa etária com que deseja trabalhar e o país onde mora. Ajudamos você a escolher o curso e a entender os valores e as próximas inscrições.",
+    "compare": "Comparar cursos, duração e valores"
   },
   "methods": {
     "email": {
@@ -18,11 +19,11 @@
     },
     "telefono": {
       "title": "Ligue para nós",
-      "description": "Atendemos ligações das 8h às 17h (horário da Cidade do México).\nTelefone: 55 5515 2701"
+      "description": "Das 8h às 17h, horário da Cidade do México.\n+52 55 5515 2701"
     },
     "whatsapp": {
       "title": "WhatsApp",
-      "description": "Atendimento das 9h às 18h (horário da Cidade do México).\nSomente por chat: 55 4888 5013"
+      "description": "Só por mensagem, das 9h às 18h, horário da Cidade do México.\n+52 55 4888 5013"
     }
   },
   "social": {

@@ -1,20 +1,20 @@
 {
   "seo": {
     "title": "Online Montessori Guide Certification",
-    "description": "Earn your Montessori Guide certification 100% online. International diploma courses issued by AMMAC — limited spots. Reserve yours from $4,900 MXN."
+    "description": "Get Montessori Guide training online with AMMAC in Mexico. Compare programs for ages 0–3, 3–6 and 6–12, tuition fees and enrollment requirements."
   },
   "hero": {
     "imagenAlt": "Online Montessori training",
     "eyebrow": "International certification • Montessori Guide",
     "titulo": "Become a Montessori Guide <enLinea>100% online</enLinea>",
-    "descripcion": "Study at your own pace from anywhere, with expert guidance and international certification from the Montessori Association of Mexico (AMMAC).",
-    "quienesSomos": "We are the Montessori Association of Mexico — AMMAC (Asociación Montessori de México A.C.) — a Mexican institution with international reach: we train Montessori Guides online for students all over the world.",
+    "descripcion": "Choose infant and toddler, preschool or elementary training. Study at your own pace with instructors from the Montessori Association of Mexico (AMMAC).",
+    "quienesSomos": "Founded in Mexico in 1965, AMMAC welcomes students from around the world. You can ask your instructors for guidance as you study.",
     "badges": [
-      "AMMAC Montessori certification",
-      "Developed with reference to MACTE / AMI",
+      "International AMMAC certificate",
+      "Materials for each level",
       "100% online",
-      "Google for Education",
-      "CONOCER competency standard (SEP)"
+      "Instructor support",
+      "Google for Education"
     ],
     "ctaInscribete": "Enroll now",
     "verProgramas": "View programs and prices"
@@ -22,13 +22,13 @@
   "whatsapp": {
     "mensajeDudas": "Hi, I'm looking at your online Montessori diploma courses and have a few questions before enrolling. Could you help me?",
     "ariaLabel": "Ask your questions on WhatsApp before enrolling",
-    "titulo": "Questions? Chat with us",
-    "subtitulo": "On WhatsApp, before you pay"
+    "titulo": "Ask for details on WhatsApp",
+    "subtitulo": "We can help you choose a level"
   },
   "oferta": {
     "badge": "Enrollment special",
-    "titulo": "Next online diploma course",
-    "subtitulo": "Transform the way you accompany children.",
+    "titulo": "Online program enrollment",
+    "subtitulo": "See the enrollment calendar and one-time fee.",
     "inscripcionPortal": "Enrollment + portal access",
     "beneficioUnica": "One-time enrollment fee with lifetime access to the institution",
     "beneficioNota": "{{beneficio}}. Monthly tuition depends on the program you choose."
@@ -36,12 +36,12 @@
   "pagos": {
     "titulo": "Transparent pricing",
     "hoy": {
-      "titulo": "What you pay today",
-      "texto": "A one-time enrollment fee of <fuerte>${{precio}} {{coin}}</fuerte>. If you choose the full start option, you also cover your program's first payment in this same step."
+      "titulo": "To reserve your place",
+      "texto": "One-time enrollment fee: <fuerte>${{precio}} {{coin}}</fuerte>. Standard enrollment is charged in Mexican pesos. Neuroeducation includes enrollment and accepts card payments in MXN or USD."
     },
     "despues": {
-      "titulo": "What you pay later",
-      "texto": "Guide certification programs from <fuerte>${{guia}} {{coin}} per month</fuerte>, or short diploma courses from <fuerte>${{diplomado}} {{coin}}</fuerte>. The enrollment fee is never charged again."
+      "titulo": "Program fees",
+      "texto": "Guide training starts at <fuerte>${{guia}} {{coin}} per month</fuerte>. Short courses start at <fuerte>${{diplomado}} {{coin}}</fuerte> for the full course."
     }
   },
   "beneficios": [
@@ -64,8 +64,8 @@
   ],
   "catalogo": {
     "eyebrow": "Training catalog",
-    "titulo": "Available programs",
-    "descripcion": "Browse the covers and compare how each program starts.",
+    "titulo": "Montessori Guide training and short courses",
+    "descripcion": "Review the curriculum, length and fees for each program before you enroll.",
     "anteriores": "See previous programs",
     "siguientes": "See next programs",
     "comparar": "Compare"
@@ -76,7 +76,7 @@
   "programaCard": {
     "ctaPagarInscripcion": "Pay enrollment fee",
     "ctaInscribeteYPaga": "Enroll and pay",
-    "masAccesible": "Most affordable",
+    "masAccesible": "Short course",
     "popular": "Popular",
     "inscripcionIncluida": "Enrollment fee included",
     "duracionEtiqueta": "Duration: {{duracion}}"
@@ -183,14 +183,14 @@
     "altOscuro": "map in dark mode"
   },
   "certificacionInternacional": {
-    "encabezado": "All our diploma courses include: ",
-    "titulo": "International Certification",
-    "reconocimiento": "Montessori certifications are highly regarded all over the world"
+    "encabezado": "Once you meet the requirements for your Guide level, you earn ",
+    "titulo": "AMMAC International Certification",
+    "reconocimiento": "You can qualify as a Guide in Nido and Infant Community, Children’s House or Elementary I and II. Cosmic Education and Neuroeducation are short specialist courses."
   },
   "marco": {
     "eyebrow": "Learning objectives framework",
     "titulo": "Aligned with international Montessori training",
-    "intro": "Our diploma course organizes the entire training into <destacado>seven competency domains</destacado>, mirroring the international Montessori training domains (MACTE / AMI), developed with reference to AMI foundations. Each domain is developed across the six cognitive levels of Bloom's Taxonomy, so the training doesn't just deliver content: it builds understanding, judgment, and the capacity to create.",
+    "intro": "Guide training covers <destacado>seven areas of competence</destacado>. The curriculum draws on the principles of the Association Montessori Internationale (AMI). In each area, you learn the principles, apply them, review your practice and design activities.",
     "dominios": {
       "fundamentos": {
         "nombre": "Philosophical and Historical Foundations",
@@ -285,7 +285,7 @@
       },
       "certificacionesInternacionales": {
         "titulo": "International professional certifications for Montessori Guides",
-        "contenido": "AMMAC began offering professional training for Montessori Guides, standing out as the only one officially recognized by the National Autonomous University of Mexico (UNAM), the Metropolitan Autonomous University (UAM), and the Universidad del Valle de México, while also meeting the international competencies and agreements under which AMMAC grants its international certifications."
+        "contenido": "AMMAC began offering professional Montessori Guide training in Mexico."
       },
       "certificacionesEnLinea": {
         "titulo": "Online professional certifications for Montessori Guides",
@@ -304,16 +304,16 @@
         "contenido": "In response to the global health emergency, AMMAC joined a network of schools from different parts of the world to jointly conduct research on learning processes during the health crisis, schools' capacity to adapt, the development of pedagogical strategies for working with children remotely, and the recording and analysis of indicators of how the transformations of educational models — and their aftermath — affected children's educational development."
       },
       "estandaresAmi": {
-        "titulo": "Alignment with international standards and AMI foundations",
-        "contenido": "The training program is fully aligned with official international standards and developed with reference to AMI foundations: it covers their essential bases and incorporates new complementary content that enriches the training — observation, educational psychology, neuroeducation, inclusive education, psychomotor development, music therapy, and creative intelligence — contextualized to Mexico's educational reality."
+        "titulo": "Montessori principles and teaching practice",
+        "contenido": "AMMAC reviewed its training curriculum using the principles of the Association Montessori Internationale (AMI) as a teaching reference. The program includes observation, educational psychology, neuroeducation and inclusive education."
       },
       "sesentaAnios": {
         "titulo": "60 years of the Asociación Montessori de México",
         "contenido": "In 2025, AMMAC celebrates 60 years of promoting Montessori pedagogy and philosophy in Mexico: six decades of training Guides, opening schools, conducting research, and building an educational community committed to a humanistic, innovative education."
       },
       "rvoe": {
-        "titulo": "RVOE application in process with Mexico's SEP",
-        "contenido": "In 2026 we are pursuing the RVOE application with Mexico's Ministry of Public Education (SEP) so that, in addition to their international scope, our certifications carry official recognition in Mexico backing our graduates' training."
+        "titulo": "Application for official recognition in Mexico",
+        "contenido": "In 2026, AMMAC reported that its application for official recognition of studies in Mexico (RVOE) was pending. An application does not mean recognition has been granted. If you need this recognition, check the status of your program before enrolling."
       }
     }
   }

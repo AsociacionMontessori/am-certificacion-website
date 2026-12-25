@@ -53,14 +53,14 @@ const DiplomadoCountdown = ({ variant = "dark" }) => {
         <ul className="mt-2 grid gap-1 sm:grid-cols-2" data-testid="enrollment-calendar-2027">
           {DIPLOMADOS_EN_LINEA.filter(item => item.kind === "enrollment").map(item => {
             const key = item.date.toISOString().slice(0, 10)
-            return <li key={key}>{t(`countdown.fechas.${key}`, { defaultValue: item.label })}</li>
+            return <li key={key}><time dateTime={key}>{t(`countdown.fechas.${key}`, { defaultValue: item.label })}</time></li>
           })}
         </ul>
       </details>
   )
 
   if (state.status === "loading") {
-    return <p className={`text-sm ${textMuted}`}>{t("countdown.calculando")}</p>
+    return enrollmentCalendar
   }
 
   if (state.status === "noMore") {

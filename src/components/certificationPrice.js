@@ -4,7 +4,7 @@ import { Link } from "gatsby"
 import Card from "./cards/card"
 import CardInscription from "./cards/inscriptionCard"
 import CardCertification from "./cards/cardCertification"
-import ReferenceCurrency, { useReferenceCurrency } from "./ReferenceCurrency"
+import ReferenceCurrency from "./ReferenceCurrency"
 import ProgramCheckoutLink from "./checkout/ProgramCheckoutLink"
 import { useTranslation, Trans } from "react-i18next"
 import { useLocalization } from "../i18n"
@@ -14,10 +14,10 @@ import {
 } from "../data/programasOferta"
 import { getProgramLandingRoute } from "../data/programLandingRoutes"
 
-const CertificationPrice = () => {
+const CertificationPrice = ({ currency }) => {
   const { t } = useTranslation(["diplomados", "programs"])
   const { localizedPath } = useLocalization()
-  const { coin, choose, useMxn } = useReferenceCurrency()
+  const { coin, choose, useMxn } = currency
   const priceFor = item => useMxn ? item.priceMx : item.priceUsd
   const enrollment = PROGRAMAS_OFERTA.find(p => p.id === "inscripcion")
   const guias = PROGRAMAS_OFERTA.filter(p => p.tipo === "guia")
@@ -118,7 +118,6 @@ const CertificationPrice = () => {
           </span>
         </h2>
         <section
-          id="prices"
           className="relative z-10 mb-10 px-4 sm:mx-auto max-w-7xl sm:px-6 lg:px-12 xl:px-6 2xl:px-0 mt-6 lg:mt-8"
         >
           <div className="mb-6">

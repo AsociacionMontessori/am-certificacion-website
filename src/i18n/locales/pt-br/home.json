@@ -1,20 +1,20 @@
 {
   "seo": {
     "title": "Certificação Montessori Online | Formação de Guias",
-    "description": "Curso de formação de Guias Montessori 100% online. Certificação internacional emitida pela AMMAC. Vagas limitadas — inscreva-se a partir de $4,900 MXN."
+    "description": "Estude online com a AMMAC, Associação Montessori do México. Compare a formação de Guias para as faixas de 0 a 3, 3 a 6 e 6 a 12 anos, valores e requisitos."
   },
   "hero": {
     "imagenAlt": "Formação Montessori online",
     "eyebrow": "Certificação internacional • Guia Montessori",
     "titulo": "Torne-se Guia Montessori <enLinea>100% online</enLinea>",
-    "descripcion": "Estude no seu ritmo, de qualquer país, com orientação de especialistas e certificação internacional da Associação Montessori do México (AMMAC).",
-    "quienesSomos": "Somos a Associação Montessori do México (Asociación Montessori de México A.C.) — AMMAC, instituição mexicana fundada em 1965 e com projeção internacional: formamos Guias Montessori online para estudantes do mundo todo.",
+    "descripcion": "Escolha a etapa que deseja acompanhar: primeira infância, pré-escola ou ensino fundamental. Estude no seu ritmo com docentes da Associação Montessori do México (AMMAC).",
+    "quienesSomos": "Fundada no México em 1965, a AMMAC recebe estudantes de qualquer país. Você pode pedir orientação aos professores durante o curso.",
     "badges": [
-      "Certificação Montessori AMMAC",
-      "Desenvolvido com referência a MACTE / AMI",
+      "Certificação internacional da AMMAC",
+      "Materiais por nível",
       "100% online",
-      "Google for Education",
-      "Padrão de competência CONOCER (SEP)"
+      "Acompanhamento docente",
+      "Google for Education"
     ],
     "ctaInscribete": "Inscreva-se agora",
     "verProgramas": "Ver cursos e preços"
@@ -22,13 +22,13 @@
   "whatsapp": {
     "mensajeDudas": "Olá! Estou conhecendo os cursos de formação Montessori online e tenho algumas dúvidas antes de me inscrever. Vocês podem me orientar?",
     "ariaLabel": "Tire suas dúvidas pelo WhatsApp antes de se inscrever",
-    "titulo": "Dúvidas? Fale conosco",
-    "subtitulo": "Pelo WhatsApp, antes de pagar"
+    "titulo": "Pedir informações pelo WhatsApp",
+    "subtitulo": "Ajudamos você a escolher o nível"
   },
   "oferta": {
     "badge": "Oferta de abertura",
-    "titulo": "Próximo curso de formação online",
-    "subtitulo": "Transforme a maneira como você acompanha as crianças.",
+    "titulo": "Inscrições para os cursos online",
+    "subtitulo": "Confira o calendário e o valor da primeira inscrição.",
     "inscripcionPortal": "Inscrição + acesso ao portal",
     "beneficioUnica": "Taxa de inscrição única com acesso vitalício à instituição",
     "beneficioNota": "{{beneficio}}. Mensalidades conforme o programa escolhido."
@@ -36,24 +36,36 @@
   "pagos": {
     "titulo": "Pagamentos sem surpresas",
     "hoy": {
-      "titulo": "O que você paga hoje",
-      "texto": "Taxa de inscrição única de <fuerte>${{precio}} {{coin}}</fuerte>. Se você escolher o início completo, também cobre o primeiro pagamento do programa nesta mesma etapa."
+      "titulo": "Para reservar sua vaga",
+      "texto": "Taxa única de inscrição de <fuerte>${{precio}} {{coin}}</fuerte>. A inscrição regular é cobrada em pesos mexicanos. Neuroeducação inclui a inscrição e aceita cartão em MXN ou USD."
     },
     "despues": {
-      "titulo": "O que você paga depois",
-      "texto": "Certificações de Guia a partir de <fuerte>${{guia}} {{coin}} por mês</fuerte> ou cursos de formação curtos a partir de <fuerte>${{diplomado}} {{coin}}</fuerte>. A taxa de inscrição não se repete."
+      "titulo": "Valor do curso",
+      "texto": "Formação de Guias a partir de <fuerte>${{guia}} {{coin}} por mês</fuerte>. Cursos de curta duração a partir de <fuerte>${{diplomado}} {{coin}}</fuerte> pelo curso completo."
     }
   },
   "beneficios": [
-    { "titulo": "100% online", "texto": "Estude de onde quiser" },
-    { "titulo": "Aplicação imediata", "texto": "Abordagem prática Montessori" },
-    { "titulo": "Mentoria de especialistas", "texto": "Guias certificadas" },
-    { "titulo": "Inscrição única", "texto": "Você não paga de novo ao mudar de programa" }
+    {
+      "titulo": "100% online",
+      "texto": "Estude de onde quiser"
+    },
+    {
+      "titulo": "Aplicação imediata",
+      "texto": "Abordagem prática Montessori"
+    },
+    {
+      "titulo": "Mentoria de especialistas",
+      "texto": "Guias certificadas"
+    },
+    {
+      "titulo": "Inscrição única",
+      "texto": "Você não paga de novo ao mudar de programa"
+    }
   ],
   "catalogo": {
     "eyebrow": "Catálogo de formação",
-    "titulo": "Programas disponíveis",
-    "descripcion": "Percorra as capas e compare o início de cada programa.",
+    "titulo": "Formação de Guias e cursos Montessori",
+    "descripcion": "Veja o que você vai aprender, quanto tempo dura cada curso e como pagar antes de se inscrever.",
     "anteriores": "Ver programas anteriores",
     "siguientes": "Ver próximos programas",
     "comparar": "Comparar"
@@ -64,7 +76,7 @@
   "programaCard": {
     "ctaPagarInscripcion": "Pagar taxa de inscrição",
     "ctaInscribeteYPaga": "Inscreva-se e pague",
-    "masAccesible": "Mais acessível",
+    "masAccesible": "Curso breve",
     "popular": "Popular",
     "inscripcionIncluida": "Taxa de inscrição incluída",
     "duracionEtiqueta": "Duração: {{duracion}}"
@@ -171,14 +183,15 @@
     "altOscuro": "mapa no modo escuro"
   },
   "certificacionInternacional": {
-    "encabezado": "Todos os nossos cursos de formação contam com: ",
-    "titulo": "Certificação Internacional",
-    "reconocimiento": "As certificações Montessori são altamente valorizadas em todo o mundo"
+    "encabezado": "Ao cumprir os requisitos do seu nível de Guia, você recebe a ",
+    "titulo": "Certificação Internacional da AMMAC",
+    "reconocimiento": "Você pode se formar em Nido e Comunidade Infantil, Casa das Crianças ou Fundamental I e II. Educação Cósmica e Neuroeducação são cursos de curta duração.",
+    "reconhecimento": "Você pode se formar em Nido e Comunidade Infantil, Casa das Crianças ou Ensino Fundamental I e II (Taller I e II). Educação Cósmica e Neuroeducação são cursos de curta duração."
   },
   "marco": {
     "eyebrow": "Estrutura de objetivos de aprendizagem",
     "titulo": "Alinhado à formação Montessori internacional",
-    "intro": "Nosso curso de formação organiza todo o percurso em <destacado>sete domínios de competência</destacado>, que espelham os domínios internacionais da formação Montessori, desenvolvidos com referência a MACTE / AMI e aos fundamentos AMI. Cada domínio é trabalhado nos seis níveis cognitivos da Taxonomia de Bloom, de modo que a formação não apenas transmite conteúdos: desenvolve compreensão, critério e capacidade de criar.",
+    "intro": "A formação de Guias abrange <destacado>sete áreas de competência</destacado>. O currículo tem como referência os fundamentos da Association Montessori Internationale (AMI). Em cada área, você aprende os princípios, aplica o que estudou, avalia sua prática e cria atividades.",
     "dominios": {
       "fundamentos": {
         "nombre": "Fundamentos Filosóficos e Históricos",
@@ -273,7 +286,7 @@
       },
       "certificacionesInternacionales": {
         "titulo": "Certificações profissionais internacionais para Guias Montessori",
-        "contenido": "A AMMAC iniciou sua oferta de formação profissional de Guias Montessori, destacando-se por ser a única reconhecida oficialmente pela Universidade Nacional Autônoma do México (UNAM), pela Universidade Autônoma Metropolitana (UAM) e pela Universidad del Valle de México, cumprindo também as competências e os acordos internacionais sob os quais a AMMAC emite suas certificações internacionais."
+        "contenido": "A AMMAC passou a oferecer formação profissional de Guias Montessori no México."
       },
       "certificacionesEnLinea": {
         "titulo": "Certificações profissionais online para Guias Montessori",
@@ -292,16 +305,16 @@
         "contenido": "Em razão da emergência sanitária mundial, a AMMAC participa de uma rede de escolas de diferentes partes do mundo para, de maneira conjunta, realizar uma pesquisa sobre os processos de aprendizagem em meio à crise sanitária, os recursos de adaptabilidade das escolas, o desenvolvimento de estratégias pedagógicas para o trabalho com crianças a distância e o registro e a análise de indicadores de impacto no desenvolvimento educacional das crianças diante das transformações dos modelos educacionais e de suas sequelas."
       },
       "estandaresAmi": {
-        "titulo": "Alinhamento a padrões internacionais e aos fundamentos AMI",
-        "contenido": "O programa de formação alinha-se integralmente aos padrões internacionais oficiais e é desenvolvido com referência aos fundamentos AMI: aborda suas bases essenciais e incorpora novos conteúdos complementares que enriquecem a formação — observação, psicologia educacional, neuroeducação, educação inclusiva, psicomotricidade, musicoterapia e inteligência criativa — contextualizados à realidade educacional do México."
+        "titulo": "Fundamentos Montessori e prática docente",
+        "contenido": "A AMMAC revisou o plano de formação com base nos princípios da Association Montessori Internationale (AMI) como referência pedagógica. O programa inclui observação, psicologia educacional, neuroeducação e educação inclusiva."
       },
       "sesentaAnios": {
         "titulo": "60 anos da Associação Montessori do México",
         "contenido": "Em 2025, a AMMAC completa 60 anos promovendo a pedagogia e a filosofia Montessori no México: seis décadas de formação de Guias, abertura de escolas, pesquisa e uma comunidade educativa comprometida com uma educação humanista e inovadora."
       },
       "rvoe": {
-        "titulo": "Pedido de RVOE em andamento junto à SEP",
-        "contenido": "Em 2026, estamos finalizando o pedido de RVOE (reconhecimento oficial de validade de estudos no México) junto à SEP (Secretaria de Educação Pública do México) para oferecer, além do alcance internacional das nossas certificações, validade oficial no México que respalde a formação de nossas egressas e egressos."
+        "titulo": "Pedido de reconhecimento oficial no México",
+        "contenido": "Em 2026, a AMMAC informou que o pedido de reconhecimento oficial de validade de estudos no México (RVOE) estava em andamento. O pedido não equivale à concessão. Se você precisa desse reconhecimento, consulte a situação do curso antes da inscrição."
       }
     }
   }

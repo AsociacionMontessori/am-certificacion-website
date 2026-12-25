@@ -1,10 +1,10 @@
 {
   "common": {
-    "back": "All diploma courses",
+    "back": "Compare all programs",
     "online": "100% online",
     "duration": "Duration",
-    "currentPrice": "Current cost",
-    "focusTitle": "What you will study",
+    "currentPrice": "Reference price",
+    "focusTitle": "What you’ll learn",
     "audienceTitle": "Who it is for",
     "foundationTitle": "Training foundation",
     "foundation": [
@@ -12,98 +12,143 @@
       "Educational psychology, neuroeducation, and psychomotor development",
       "Inclusive education, creativity, and faculty guidance"
     ],
-    "requirementsTitle": "Requirements and enrollment",
-    "requirements": "There is no educational-level requirement to take the program. Some schools set their own requirements for classroom positions; check each institution's conditions.",
+    "requirementsTitle": "Do I need a degree?",
+    "requirements": "You don’t need a specific academic degree to enroll. If you plan to teach, check the hiring requirements of your school and local education authorities.",
     "details": "View program",
     "perMonth": "per month",
     "detailsFor": "View program: {{program}}",
     "checkout": "Enroll online",
     "checkoutFor": "Enroll online: {{program}}",
-    "whatsapp": "Ask questions on WhatsApp",
+    "whatsapp": "Ask for details on WhatsApp",
     "otherPrograms": "Explore all training programs",
-    "priceNoteMonthly": "Monthly tuition. Institutional enrollment is charged once; checkout confirms the current conditions.",
-    "priceNoteProgram": "Program cost. Institutional enrollment is charged only with the first program; checkout confirms the current conditions.",
-    "priceNotePromoIncluded": "Current promotion: the program and institutional enrollment are included; checkout confirms the amount before payment.",
+    "priceNoteMonthly": "Monthly tuition. For your first program, a one-time enrollment fee of {{fee}} is charged separately.",
+    "priceNoteProgram": "If this is your first course, pay {{fee}} to enroll and the course fee later. Total for new students: ${{total}} MXN.",
+    "priceNotePromoIncluded": "The current price covers the full course and the AMMAC enrollment fee.",
     "credentialTitle": "Certificate and completion",
-    "guideCredential": "The public offer for this training includes an international certificate issued by AMMAC. Review the current conditions before enrolling.",
-    "diplomaCredential": "AMMAC confirms the completion document and its current conditions during the enrollment process.",
+    "guideCredential": "The Montessori Association of Mexico (AMMAC) issues an international Montessori Guide certificate once you meet the requirements for this level. The printed diploma and shipping cost extra.",
+    "diplomaCredential": "This short course focuses on one topic. It does not replace a Montessori Guide certification program. If you need a specific document for work, ask AMMAC about completion requirements before you enroll.",
     "faqTitle": "Frequently asked questions",
-    "faqOnlineQuestion": "Is the training online?",
-    "faqOnlineAnswer": "Yes. The program is online, with self-paced content and faculty guidance.",
+    "faqOnlineQuestion": "Can I study while working?",
+    "faqOnlineAnswer": "Yes. You work online at your own pace within each subject’s deadlines. You can ask your instructor for guidance as you go.",
     "faqDurationQuestion": "How long is this program?",
-    "faqDurationAnswer": "The current published duration is {{duration}}.",
-    "faqCostQuestion": "Where can I check the current cost?",
-    "faqCostAnswer": "The panel on this page reads from the public catalog, and checkout confirms the amount before payment.",
-    "whatsappMessage": "Hello, I am interested in {{program}}. Could you guide me through the training and enrollment process?"
+    "faqDurationAnswer": "The program lasts {{duration}}. You can plan your work around the deadlines for each subject.",
+    "faqCostQuestion": "How much do I pay to start as a new student?",
+    "whatsappMessage": "Hi, I’m interested in {{program}}. Could you send me the syllabus, the next enrollment date and the fees I would pay to start?",
+    "coreLink": "See the core subjects for Montessori Guides",
+    "initialPayment": {
+      "monthly": "Reserve your place online with a one-time enrollment fee of ${{fee}} MXN. Monthly tuition of ${{price}} MXN is paid separately. If you have already enrolled with AMMAC, contact us before paying again.",
+      "course": "Pay the one-time enrollment fee of ${{fee}} MXN to reserve your place, then ${{price}} MXN for the full course ({{duration}}). Total for new students: ${{total}} MXN. Returning students do not pay enrollment again.",
+      "included": "The full course including enrollment costs ${{price}} MXN or ${{usd}} USD. Select the currency before paying by card."
+    }
   },
   "nido": {
     "shortTitle": "Nido and Infant Community",
-    "seoTitle": "Montessori Guide Training for Nido",
-    "seoDescription": "Train online as a Montessori Guide for Nido and Infant Community with faculty support and an international AMMAC certificate.",
+    "seoTitle": "Montessori Infant and Toddler Training Online: Ages 0–3",
+    "seoDescription": "Learn to guide infants and toddlers in Nido and Infant Community. Compare tuition, admission requirements and online training options at AMMAC.",
     "eyebrow": "International certificate · Montessori Guide",
     "title": "Montessori Guide for Nido and Infant Community",
-    "intro": "Professional training to understand and support the earliest Montessori environments through observation, preparation, and respect for development.",
-    "audience": "People who work or want to work in early-childhood environments and seek structured, flexible Montessori training with faculty guidance.",
+    "intro": "When should you help a child trying to put on a shoe? Learn to notice what the child can already do and prepare a space that makes the next attempt possible.",
+    "audience": "For adults who care for infants or toddlers and people preparing to guide a Montessori Nido or Infant Community.",
     "focus": [
-      "Observation and understanding of developmental needs",
-      "Environment preparation and the adult's role",
-      "Materials and presentations for this level"
-    ]
+      "Observe movement, communication and the first signs of independence.",
+      "Adapt the environment to the child’s stage of development.",
+      "Present an activity without taking over the child’s work."
+    ],
+    "stage": "Infant and toddler · Ages 0–3",
+    "lessonTitle": "Getting dressed",
+    "lessonText": "A child is trying to find a sleeve. Pause to see where the difficulty lies. Unfolding the shirt and giving the child time to try may be all the help they need.",
+    "question": "How is this different from Children’s House?",
+    "answer": "Nido and Infant Community cover the first three years of life, from daily care to early independence. Children’s House focuses on ages 3–6."
   },
   "casa": {
     "shortTitle": "Children's House",
-    "seoTitle": "Montessori Children's House Guide Training",
-    "seoDescription": "Study online to become a Montessori Children's House Guide with faculty support and an international AMMAC certificate.",
+    "seoTitle": "Montessori Preschool Guide Training Online: Ages 3–6",
+    "seoDescription": "Train as a Montessori Children’s House Guide for ages 3–6. Explore the online program, try a sample material and check tuition and enrollment.",
     "eyebrow": "International certificate · Montessori Guide",
     "title": "Montessori Guide for Children's House",
-    "intro": "Training to support a Children's House environment through observation, Montessori materials, and thoughtful educational practice.",
-    "audience": "Educators and people interested in professional training to support a Montessori Children's House environment.",
+    "intro": "Learn how to prepare a preschool environment, introduce Montessori materials and recognize when a child needs a hint or just a little more time.",
+    "audience": "For preschool teachers and adults who want to work with children ages 3–6 in a Montessori environment.",
     "focus": [
-      "Observation, independence, and the prepared environment",
-      "The Guide's role and respectful support",
-      "Materials and presentations for this level"
-    ]
+      "Notice how each child chooses and repeats activities.",
+      "Set up practical life and sensorial activities.",
+      "Present materials that help children notice and correct their own mistakes."
+    ],
+    "stage": "Preschool · Ages 3–6",
+    "lessonTitle": "Where does this cube go?",
+    "lessonText": "A large cube sits on top of a smaller one in the Pink Tower. Instead of pointing out the mistake, look at the tower from above. Its outline may help the child decide which cube to move.",
+    "question": "Is Children’s House the preschool program?",
+    "answer": "Yes. It covers ages 3–6. To work with children ages 6–12, look at the Elementary I and II program.",
+    "sample": "Explore the Pink Tower in 3D (in Spanish)"
   },
   "taller": {
     "shortTitle": "Elementary I and II",
-    "seoTitle": "Montessori Elementary I and II Guide Training",
-    "seoDescription": "Train online as a Montessori Elementary I and II Guide with faculty support and an international AMMAC certificate.",
+    "seoTitle": "Online Montessori Elementary Training I & II: Ages 6–12",
+    "seoDescription": "Prepare to guide ages 6–12 with AMMAC. See how Montessori elementary training connects subjects through inquiry, and check tuition and duration.",
     "eyebrow": "International certificate · Montessori Guide",
     "title": "Montessori Guide for Elementary I and II",
-    "intro": "Professional training focused on the Montessori elementary environment, cultural exploration, and an integrated view of learning.",
-    "audience": "Educators and people preparing to support Elementary I and II within a Montessori community.",
+    "intro": "A question about the earliest forms of life can lead to a project that brings together history, science and math. Learn to guide that process in a Montessori elementary classroom.",
+    "audience": "For elementary teachers and adults who want to support research projects with children ages 6–12.",
     "focus": [
-      "Observation and the needs of the second plane of development",
-      "Prepared environment, autonomy, and research",
-      "Materials, presentations, and cultural connections"
-    ]
+      "Recognize the questions that drive learning in the second plane of development.",
+      "Connect subjects through Cosmic Education.",
+      "Choose materials and support individual and group research."
+    ],
+    "stage": "Elementary · Ages 6–12",
+    "lessonTitle": "When did humans appear?",
+    "lessonText": "Unroll the Timeline of Life and find the earliest organisms. Then locate our species. The distance between the two marks opens up questions about scale, time and evolution.",
+    "question": "Do I take Elementary I and II separately?",
+    "answer": "AMMAC combines both levels in one elementary program. If your main interest is in the Great Lessons, compare it with the shorter Cosmic Education course.",
+    "sample": "Explore the Timeline of Life (in Spanish)"
   },
   "cosmica": {
     "shortTitle": "Cosmic Education",
-    "seoTitle": "Montessori Cosmic Education Diploma Course",
-    "seoDescription": "Study Cosmic Education and the Montessori Great Lessons online with AMMAC, faculty guidance, and an organized training path.",
+    "seoTitle": "Montessori Cosmic Education and Great Lessons Online",
+    "seoDescription": "Learn how to tell the Montessori Great Lessons and follow up with elementary research. Explore AMMAC’s online Cosmic Education course, fees and enrollment.",
     "eyebrow": "Montessori diploma course · Great Lessons",
     "title": "Diploma Course in Cosmic Education",
-    "intro": "A journey through Cosmic Education and the Great Lessons to understand their connections and bring them into organized educational practice.",
-    "audience": "Guides, teachers, and people seeking deeper knowledge of Cosmic Education and the Montessori Great Lessons.",
+    "intro": "Learn to tell the Great Lessons and turn children’s questions into investigations about the universe, life and human societies.",
+    "audience": "For Montessori Guides and teachers interested in storytelling and interdisciplinary work at the elementary level.",
     "focus": [
-      "Purpose and structure of Cosmic Education",
-      "Great Lessons and connections across subject areas",
-      "Storytelling, preparation, and continuity of work"
-    ]
+      "Trace connections between the Great Lessons.",
+      "Plan a story and select visual aids to represent time.",
+      "Turn questions from the group into further research."
+    ],
+    "stage": "Short course · Great Lessons",
+    "lessonTitle": "Earth’s history in twelve hours",
+    "lessonText": "If Earth formed at twelve, when would humans appear on the clock? The Clock of Eras takes children from a story to an investigation of proportion and geological time.",
+    "question": "Does this replace Elementary I and II training?",
+    "answer": "No. Cosmic Education focuses on the Great Lessons. Elementary I and II is the broader Guide training program for ages 6–12.",
+    "sample": "Try the Clock of Eras (in Spanish)"
   },
   "neuro": {
     "shortTitle": "Neuroeducation",
-    "seoTitle": "Online Diploma Course in Neuroeducation",
-    "seoDescription": "Explore learning and development in AMMAC's self-paced online Neuroeducation diploma course with faculty guidance.",
+    "seoTitle": "Online Neuroeducation Course for Educators: 3 Months",
+    "seoDescription": "Study neuroeducation online with AMMAC. Explore how emotions and movement affect learning, how long the course takes and what it costs.",
     "eyebrow": "Diploma course · Learning and development",
     "title": "Diploma Course in Neuroeducation",
-    "intro": "A short program connecting development, learning, emotion, and movement with more thoughtful educational decisions.",
-    "audience": "Teachers, Montessori Guides, families, and education professionals seeking an applied introduction to neuroeducation.",
+    "intro": "Is a child finding the task difficult or just briefly distracted? Learn to observe the context before deciding what to change in class.",
+    "audience": "For teachers, Montessori Guides, families and education professionals who want to examine claims about the brain in light of classroom observations.",
     "focus": [
-      "Brain development and learning processes",
-      "Emotion, movement, and educational experience",
-      "Responsible application and prevention of neuromyths"
-    ]
+      "Connect child development with learning processes.",
+      "Observe the role of emotion and movement in an activity.",
+      "Distinguish research evidence from neuromyths when choosing an approach."
+    ],
+    "stage": "Short course · The brain and learning",
+    "lessonTitle": "Observe before labeling",
+    "lessonText": "A child leaves their seat each time a task begins. At which step does it happen? What do they do when they return? Recording the sequence helps separate observation from assumption before you try a change.",
+    "question": "Is this a clinical course or a course for educators?",
+    "answer": "The focus is education. This program explores learning situations and does not qualify participants to make clinical diagnoses or replace Montessori Guide training."
+  },
+  "compare": {
+    "heading": "Which Montessori course is right for you?",
+    "intro": "For Guide training, choose the age group you want to work with. For a closer look at one topic, compare our two short courses.",
+    "monthly": "per month",
+    "course": "for the full course",
+    "included": "includes enrollment",
+    "enrollment": "The one-time enrollment fee is {{fee}}. US dollar prices are estimates except for Neuroeducation, which accepts card payments in MXN or USD.",
+    "breakdown": "See fees and printed diploma costs",
+    "help": "Not sure which level to choose?",
+    "message": "Hello, I’m comparing AMMAC Montessori programs. Could you help me choose a level and explain the enrollment costs?",
+    "firstProgram": "New students: ${{total}} MXN"
   }
 }

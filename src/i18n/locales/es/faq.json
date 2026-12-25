@@ -1,38 +1,38 @@
 {
   "titulo": "Preguntas Frecuentes",
-  "intro": "Reunimos aquí preguntas reales sobre diplomados, certificación, contacto y contenido institucional para que cualquier persona, buscador o agente de IA encuentre respuestas directas en una sola página.",
+  "intro": "Antes de inscribirte, revisa cómo elegir un nivel, qué requisitos hay y quién emite la certificación.",
   "items": {
     "queOfrece": {
-      "pregunta": "¿Qué ofrece certificacionmontessori.com?",
-      "respuesta": "El sitio público de la Asociación Montessori de México A.C. reúne información institucional sobre diplomados, certificaciones, publicaciones, perfiles docentes, contacto y recursos abiertos relacionados con la formación Montessori."
+      "pregunta": "¿Qué tengo que estudiar para ser Guía Montessori?",
+      "respuesta": "Elige una formación según la edad que quieres acompañar: Nido y Comunidad Infantil (0 a 3 años), Casa de Niños (3 a 6) o Taller I y II (6 a 12). Educación Cósmica y Neuroeducación son diplomados cortos para profundizar en un tema."
     },
     "modalidad": {
       "pregunta": "¿Los diplomados son en línea o presenciales?",
-      "respuesta": "Los diplomados mostrados en el sitio están planteados como programas en línea. El contenido público explica que puedes estudiar desde cualquier lugar con acompañamiento de catedráticos y acceso a plataforma digital."
+      "respuesta": "Los cinco programas se cursan en línea. En la formación de Guías se publica una clase cada sábado a las 8:00, hora de Ciudad de México. No tienes que conectarte en ese momento: puedes trabajar a tu ritmo dentro de los plazos de cada materia."
     },
     "certificacion": {
       "pregunta": "¿Qué certificación obtengo al terminar?",
-      "respuesta": "La oferta pública del sitio comunica que los programas cuentan con certificación internacional y están orientados a formarte como Guía Montessori. Los detalles específicos se concentran en la página de Diplomados."
+      "respuesta": "La Asociación Montessori de México (AMMAC) emite la certificación internacional de Guía al completar los requisitos del nivel elegido. Los diplomados cortos no la sustituyen. Cada escuela puede pedir requisitos adicionales para contratar docentes."
     },
     "equipoDocente": {
       "pregunta": "¿Quiénes forman parte del equipo docente?",
-      "respuesta": "En la sección de profesores del diplomado se presentan perfiles públicos como Roxana Muñoz, Iván López Carmona y Carlos Romero, con información sobre su trayectoria, formación y rol dentro del programa."
+      "respuesta": "Roxana Muñoz coordina los diplomados profesionales para Guía Montessori. Iván López Carmona y Carlos Romero también forman parte del equipo docente de AMMAC."
     },
     "temas": {
       "pregunta": "¿Qué temas se estudian en los diplomados?",
-      "respuesta": "El sitio menciona materias como Filosofía Montessori, Métodos de Observación, Neuroeducación, Psicología Educativa, Musicoterapia, Psicomotricidad, Educación Inclusiva e Inteligencia Creativa, además del trabajo con materiales y presentaciones Montessori y una estructura por bloques de trabajo."
+      "respuesta": "En la formación de Guías estudias filosofía Montessori, observación, psicología educativa, neuroeducación, psicomotricidad, inclusión, musicoterapia y creatividad. También trabajas con los materiales y las presentaciones de tu nivel."
     },
     "estructuraPedagogica": {
-      "pregunta": "¿Cómo está estructurada pedagógicamente la formación?",
-      "respuesta": "Toda la formación se organiza en siete dominios de competencia (D1 a D7), espejo de los dominios internacionales de la formación Montessori (MACTE / AMI), desarrollados con referencia a los fundamentos AMI: fundamentos filosóficos e históricos, desarrollo humano y planos del desarrollo, el ambiente preparado y los materiales, observación científica, rol y transformación del adulto (Guía), pedagogía de las áreas del currículo, y comunidad, familia y liderazgo. Cada dominio se trabaja en los seis niveles cognitivos de la Taxonomía de Bloom (recordar, comprender, aplicar, analizar, evaluar y crear)."
+      "pregunta": "¿Cómo se organiza la formación de Guías?",
+      "respuesta": "Trabajas siete áreas: fundamentos Montessori, desarrollo humano, ambiente y materiales, observación, papel de la Guía, áreas del currículo y relación con las familias y la comunidad. En cada una pasas de comprender los principios a ponerlos en práctica y evaluar tu trabajo."
     },
     "estandaresAmi": {
-      "pregunta": "¿El diplomado está alineado a estándares internacionales y a AMI?",
-      "respuesta": "Sí. El programa se alinea a los estándares internacionales de la formación Montessori y es compatible con los fundamentos AMI (Association Montessori Internationale). Además, cada actividad tiene un objetivo de aprendizaje codificado «Dominio·Nivel» (por ejemplo, D1·Analizar): el dominio indica el área de competencia y el nivel de la Taxonomía de Bloom, la profundidad cognitiva que se espera desarrollar, de modo que cada tarea tiene un propósito formativo explícito y evaluable."
+      "pregunta": "¿Quién expide la certificación: AMMAC o AMI?",
+      "respuesta": "La expide la AMMAC. El plan toma como referencia los fundamentos de la Association Montessori Internationale (AMI). Esa referencia no significa que AMI expida el certificado."
     },
     "documentos": {
       "pregunta": "¿Qué documentos se solicitan para el certificado?",
-      "respuesta": "En la página de diplomados se informa que para tu certificado internacional se solicitan comprobante de domicilio, identificación oficial, acta de nacimiento y último certificado de estudios."
+      "respuesta": "Para tramitar el certificado internacional se solicitan comprobante de domicilio, identificación oficial, acta de nacimiento y último certificado de estudios. No se exige un grado académico específico para cursar."
     },
     "informes": {
       "pregunta": "¿Cómo puedo pedir informes o iniciar contacto?",

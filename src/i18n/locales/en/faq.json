@@ -1,38 +1,38 @@
 {
   "titulo": "Frequently Asked Questions",
-  "intro": "We have gathered real questions about our diploma courses, certification, contact information, and institutional content, so that any person, search engine, or AI agent can find direct answers on a single page.",
+  "intro": "Before you enroll, find out how to choose a level, what you need to apply and who issues your certificate.",
   "items": {
     "queOfrece": {
-      "pregunta": "What does certificacionmontessori.com offer?",
-      "respuesta": "The public website of AMMAC — the Montessori Association of Mexico (Asociación Montessori de México A.C.), founded in 1965 — brings together institutional information about diploma courses, certifications, publications, faculty profiles, contact details, and open resources related to Montessori training."
+      "pregunta": "Which program should I take to become a Montessori Guide?",
+      "respuesta": "Choose an age group: Nido and Infant Community (0–3), Children’s House (3–6) or Elementary I and II (6–12). Cosmic Education and Neuroeducation are short courses focusing on a single topic."
     },
     "modalidad": {
       "pregunta": "Are the diploma courses online or in person?",
-      "respuesta": "The diploma courses featured on the site are designed as online programs. The public content explains that you can study from anywhere in the world, with mentorship from course instructors and access to a digital learning platform."
+      "respuesta": "All five programs are online. A new Guide training class is posted each Saturday at 8 am Mexico City time. You don’t need to be online then. Work at your own pace within the deadlines for each subject."
     },
     "certificacion": {
       "pregunta": "What certification do I receive upon completion?",
-      "respuesta": "The site's public offering states that the programs include international Montessori certification issued by AMMAC and are designed to train you as a Montessori Guide. Specific details can be found on the Diploma Courses page."
+      "respuesta": "The Montessori Association of Mexico (AMMAC) issues an international Guide certificate once you meet your level’s requirements. Short courses don’t replace Guide training. Schools may have additional hiring requirements."
     },
     "equipoDocente": {
       "pregunta": "Who is on the teaching team?",
-      "respuesta": "The faculty section of the diploma course presents public profiles such as Roxana Muñoz, Iván López Carmona, and Carlos Romero, with information about their background, training, and role within the program."
+      "respuesta": "Roxana Muñoz coordinates professional Montessori Guide training at AMMAC. Iván López Carmona and Carlos Romero are also members of the teaching team."
     },
     "temas": {
       "pregunta": "What subjects are studied in the diploma courses?",
-      "respuesta": "The site lists subjects such as Montessori Philosophy, Observation Methods, Neuroeducation, Educational Psychology, Music Therapy, Psychomotor Development, Inclusive Education, and Creative Intelligence, along with hands-on work with Montessori materials and presentations, all organized into a structure of work blocks."
+      "respuesta": "Guide training covers Montessori philosophy, observation, educational psychology, neuroeducation, psychomotor development, inclusion, music therapy and creativity. You also learn to present materials for your level."
     },
     "estructuraPedagogica": {
-      "pregunta": "How is the training structured pedagogically?",
-      "respuesta": "The entire training program is organized into seven competency domains (D1 through D7), developed with reference to the international domains of Montessori training (MACTE / AMI) and to AMI foundations: Philosophical and Historical Foundations; Human Development and the Planes of Development; The Prepared Environment and the Materials; Scientific Observation; Role and Transformation of the Adult (the Guide); Pedagogy of the Curriculum Areas; and Community, Family, and Leadership. Each domain is developed across the six cognitive levels of Bloom's Taxonomy (Remember, Understand, Apply, Analyze, Evaluate, and Create)."
+      "pregunta": "How is Guide training structured?",
+      "respuesta": "You work through seven areas: Montessori foundations, human development, the prepared environment and materials, observation, the Guide’s role, the curriculum, and family and community relationships. You learn the principles, put them into practice and evaluate your work."
     },
     "estandaresAmi": {
-      "pregunta": "Is the diploma course aligned with international standards and AMI?",
-      "respuesta": "Yes. The program is aligned with the international standards of Montessori training and developed with reference to the foundations of AMI (Association Montessori Internationale). In addition, every activity has a learning objective coded as \"Domain·Level\" (for example, D1·Analyze): the domain indicates the area of competency, and the level, drawn from Bloom's Taxonomy, indicates the cognitive depth to be developed, so that every task has an explicit, assessable learning purpose."
+      "pregunta": "Who issues the certificate: AMMAC or AMI?",
+      "respuesta": "AMMAC issues the certificate. The curriculum draws on the principles of the Association Montessori Internationale (AMI). That does not mean that AMI issues the certificate."
     },
     "documentos": {
       "pregunta": "What documents are required for the certificate?",
-      "respuesta": "The Diploma Courses page states that, for your international certificate, you will be asked to provide proof of address, official identification, a birth certificate, and your most recent academic certificate."
+      "respuesta": "For the international certificate, submit proof of address, official ID, your birth certificate and your most recent school certificate. A specific degree is not required to enroll."
     },
     "informes": {
       "pregunta": "How can I request more information or get in touch?",

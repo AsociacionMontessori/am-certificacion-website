@@ -4,7 +4,9 @@ import { StaticImage } from "gatsby-plugin-image"
 import Layout from "../components/layout"
 import CertificationPrice from "../components/certificationPrice"
 import ProfessorsSection from "../components/professorsSection"
-import ProgramDirectory from "../components/programs/ProgramDirectory"
+import ProgramComparison from "../components/programs/ProgramComparison"
+import { useReferenceCurrency } from "../components/ReferenceCurrency"
+import { buildProgramListSchema } from "../utils/programSchemas"
 import MarcoPedagogico from "../components/marcoPedagogico"
 import Scholarship from "../components/scholarship"
 import Seo from "../components/seo"
@@ -16,6 +18,7 @@ const FORM_INSCRIPCION = "https://forms.gle/pQKbTjGKCMYtnjuY6"
 
 export default function Landing() {
   const { t } = useTranslation("diplomados")
+  const currency = useReferenceCurrency()
   const [proximoInicio, setProximoInicio] = useState(null)
 
   useEffect(() => {
@@ -41,10 +44,10 @@ export default function Landing() {
               {/* <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-b from-white/0 via-gray/20 to-gray"></div> */}
               {/* <img src={imagen} className="fixed inset-0 h-full w-full object-cover" alt="woman in dark" width="4160" height="6240" /> */}
               <div
-                className="fixed inset-0 w-full min-w-0 max-w-full h-full object-cover"
+                className="ammac-admission-cover fixed inset-0 w-full min-w-0 max-w-full h-full object-cover"
                 style={{
                   backgroundSize: "cover",
-                  backgroundImage: "url('/backgrounds/diplomados.webp')",
+                  "--ammac-photo": "url('/backgrounds/diplomados.webp')",
                 }}
               >
                 <span
@@ -63,7 +66,7 @@ export default function Landing() {
                         data-rellax-speed="-3"
                         data-rellax-xs-speed="0"
                         data-rellax-mobile-speed="0"
-                        className="rellax text-4xl sm:text-5xl font-bold text-white sm:text-7xl md:text-8xl xl:leading-tight font-semibold"
+                        className="rellax text-4xl font-bold leading-tight text-white sm:text-6xl lg:text-7xl"
                       >
                         <Trans
                           i18nKey="hero.title"
@@ -71,15 +74,15 @@ export default function Landing() {
                           components={{ linea: <span className="block" /> }}
                         />
                       </h1>
-                      <p className="mt-6 sm:mt-10 text-md sm:text-lg md:text-xl text-gray-300 max-w-2xl">
+                      <p className="mx-auto mt-5 max-w-2xl text-base text-white sm:text-lg md:text-xl">
                         {t("hero.p1")}
                       </p>
-                      <p className="mt-3 text-sm sm:text-base text-gray-300/90 max-w-2xl">
+                      <p className="mx-auto mt-3 max-w-2xl text-sm text-white/90 sm:text-base">
                         {t("hero.p2")}
                       </p>
                       <a
-                        href="#certificacion_internacional"
-                        className="inline-flex items-center gap-2 mt-6 sm:mt-8 px-6 py-3 rounded-full bg-white text-[#005668] font-semibold hover:bg-green hover:text-white transition-all duration-300 shadow-lg"
+                        href="#comparar"
+                        className="inline-flex items-center gap-2 mt-6 sm:mt-8 px-6 py-3 rounded-full bg-white text-[#005668] font-semibold hover:bg-green hover:text-gray transition-all duration-300 shadow-lg"
                       >
                         {t("ctaProgramasPrecios")}
                         <svg
@@ -164,6 +167,7 @@ export default function Landing() {
               </div>
             </section>
           </div>
+          <ProgramComparison currency={currency} />
           <div className="relative bg-gradient-to-r from-[#005a72] via-[#116677] to-[#15604e] pb-32 flex content-center items-center justify-center">
             <div
               className="top-auto bottom-0 left-0 right-0 w-full absolute pointer-events-none overflow-hidden"
@@ -186,7 +190,7 @@ export default function Landing() {
             </div>
           </div>
 
-          <section className="relative bg-gradient-to-r from-[#005a72] via-[#116677] to-[#15604e] pb-20 -mt-24 z-20 overflow-hidden">
+          <section id="plan" className="relative bg-gradient-to-r from-[#005a72] via-[#116677] to-[#15604e] pb-20 -mt-24 z-20 overflow-hidden">
             <div className="container mx-auto w-full max-w-full px-4">
               <div className="flex flex-wrap items-center min-w-0">
 
@@ -532,7 +536,6 @@ export default function Landing() {
           </section>
 
           <BuenFinOffers />
-          <ProgramDirectory />
 
           <section
 
@@ -549,7 +552,7 @@ export default function Landing() {
                 {t("programasSeccion.descripcion")}
               </p>
             </div>
-            <CertificationPrice />
+            <CertificationPrice currency={currency} />
           </section>
 
           <ProfessorsSection />
@@ -706,23 +709,6 @@ export default function Landing() {
   )
 }
 
-const buildDiplomadosSchema = t => [
-  {
-    "@context": "https://schema.org",
-    "@type": "EducationalOccupationalProgram",
-    name: t("schema.nombre"),
-    description: t("schema.descripcion"),
-    educationalProgramMode: "online",
-    occupationalCategory: t("schema.categoria"),
-    provider: {
-      "@type": "EducationalOrganization",
-      name: t("schema.proveedor"),
-      url: "https://certificacionmontessori.com/",
-    },
-    url: "https://certificacionmontessori.com/diplomados/",
-  },
-]
-
 export const Head = ({ location }) => {
   const t = getT(location.pathname, "diplomados")
   return (
@@ -730,7 +716,10 @@ export const Head = ({ location }) => {
       title={t("seo.title")}
       pathname={location.pathname}
       description={t("seo.description")}
-      schema={buildDiplomadosSchema(t)}
+      schema={[buildProgramListSchema({
+        pathname: location.pathname,
+        t: getT(location.pathname, "programs"),
+      })]}
     />
   )
 }

@@ -1,12 +1,14 @@
 {
   "seo": {
-    "title": "Directorio de Escuelas Montessori",
-    "description": "Directorio público de escuelas Montessori en México y el mundo. Identifica las escuelas con certificación de la Asociación Montessori de México A.C. (AMMAC)."
+    "title": "Escuelas Montessori en México y el mundo por ciudad",
+    "description": "Busca escuelas Montessori por país y ciudad. Filtra por escuelas con certificación AMMAC y consulta sus datos para contactar directamente con cada plantel."
   },
   "header": {
     "eyebrow": "Directorio Montessori",
     "title": "Directorio de Escuelas Montessori",
-    "description": "Encuentra escuelas Montessori en México y el resto del mundo. Las marcadas con el distintivo <distintivo>★ Certificación AMMAC</distintivo> cuentan con el aval de la Asociación Montessori de México A.C."
+    "description": "Encuentra escuelas Montessori en México y el resto del mundo. Las marcadas con el distintivo <distintivo>★ Certificación AMMAC</distintivo> cuentan con el aval de la Asociación Montessori de México A.C.",
+    "trainingPrompt": "¿Quieres trabajar como Guía?",
+    "trainingLink": "Conoce la formación Montessori por edades"
   },
   "filtros": {
     "buscarPlaceholder": "Buscar por nombre, ciudad o estado…",

@@ -1,10 +1,10 @@
 {
   "common": {
-    "back": "Todos os cursos de formação",
+    "back": "Comparar todos os cursos",
     "online": "100% on-line",
     "duration": "Duração",
-    "currentPrice": "Custo atual",
-    "focusTitle": "O que você vai estudar",
+    "currentPrice": "Preço de referência",
+    "focusTitle": "O que você vai aprender",
     "audienceTitle": "Para quem é",
     "foundationTitle": "Base da formação",
     "foundation": [
@@ -12,98 +12,143 @@
       "Psicologia educacional, neuroeducação e psicomotricidade",
       "Educação inclusiva, criatividade e acompanhamento docente"
     ],
-    "requirementsTitle": "Requisitos e inscrição",
-    "requirements": "Não há requisito de escolaridade para cursar o programa. Algumas escolas definem requisitos próprios para atuar em sala; consulte as condições de cada instituição.",
+    "requirementsTitle": "Preciso ter graduação?",
+    "requirements": "Não é preciso ter um grau de escolaridade específico para se inscrever. Para atuar em sala de aula, confira também as exigências da escola e da sua região.",
     "details": "Ver programa",
     "perMonth": "por mês",
     "detailsFor": "Ver programa: {{program}}",
     "checkout": "Inscrever-me on-line",
     "checkoutFor": "Inscrever-me on-line: {{program}}",
-    "whatsapp": "Tirar dúvidas pelo WhatsApp",
+    "whatsapp": "Pedir informações pelo WhatsApp",
     "otherPrograms": "Explore todas as formações",
-    "priceNoteMonthly": "Mensalidade. A inscrição institucional é cobrada uma única vez; o checkout confirma as condições vigentes.",
-    "priceNoteProgram": "Custo do programa. A inscrição institucional é cobrada apenas no primeiro programa; o checkout confirma as condições vigentes.",
-    "priceNotePromoIncluded": "Promoção vigente: o programa e a inscrição institucional estão incluídos; o checkout confirma o valor antes do pagamento.",
+    "priceNoteMonthly": "Mensalidade. No primeiro curso, a taxa única de inscrição de {{fee}} é paga à parte.",
+    "priceNoteProgram": "Se for seu primeiro curso, pague {{fee}} de inscrição e depois o valor do curso. Total para novos alunos: ${{total}} MXN.",
+    "priceNotePromoIncluded": "Na promoção atual, o valor inclui o curso completo e a taxa de inscrição.",
     "credentialTitle": "Certificado e conclusão",
-    "guideCredential": "A oferta pública desta formação inclui certificado internacional emitido pela AMMAC. Consulte as condições vigentes antes de se inscrever.",
-    "diplomaCredential": "A AMMAC confirma o documento de conclusão e suas condições vigentes durante o processo de inscrição.",
+    "guideCredential": "A Associação Montessori do México (AMMAC) emite o certificado internacional de Guia Montessori após o cumprimento dos requisitos do nível. O diploma impresso e o frete são cobrados à parte.",
+    "diplomaCredential": "É um curso de aprofundamento em um tema, não uma formação de Guia por faixa etária. Se precisar de um documento específico para o trabalho, confirme com a AMMAC o que será emitido e quais são os requisitos antes de pagar.",
     "faqTitle": "Perguntas frequentes",
-    "faqOnlineQuestion": "A formação é on-line?",
-    "faqOnlineAnswer": "Sim. O programa é on-line, com conteúdo no seu ritmo e acompanhamento docente.",
+    "faqOnlineQuestion": "Posso estudar enquanto trabalho?",
+    "faqOnlineAnswer": "Sim. Você estuda online, no seu ritmo, dentro do prazo de cada disciplina. Pode tirar dúvidas com o professor ao longo do curso.",
     "faqDurationQuestion": "Quanto tempo dura este programa?",
-    "faqDurationAnswer": "A duração pública atual é de {{duration}}.",
-    "faqCostQuestion": "Onde consulto o custo vigente?",
-    "faqCostAnswer": "O painel desta página usa o catálogo público, e o checkout confirma o valor antes do pagamento.",
-    "whatsappMessage": "Olá, tenho interesse em {{program}}. Podem me orientar sobre a formação e a inscrição?"
+    "faqDurationAnswer": "O curso dura {{duration}}. Você organiza as atividades de acordo com o prazo de cada disciplina.",
+    "faqCostQuestion": "Quanto pago para começar se for minha primeira inscrição?",
+    "whatsappMessage": "Olá! Tenho interesse em {{program}}. Podem me enviar o conteúdo do curso, a próxima data de inscrição e os valores para começar?",
+    "coreLink": "Consultar o núcleo comum da formação de Guias",
+    "initialPayment": {
+      "monthly": "Para reservar a vaga online, pague a taxa única de inscrição de ${{fee}} MXN. A mensalidade de ${{price}} MXN é paga à parte. Se já tiver feito a inscrição na AMMAC, consulte a equipe antes de pagar de novo.",
+      "course": "Para reservar a vaga, pague a taxa única de inscrição de ${{fee}} MXN. Depois, pague ${{price}} MXN pelo curso completo ({{duration}}). Total para novos alunos: ${{total}} MXN. Quem já se inscreveu não paga a taxa novamente.",
+      "included": "O curso completo, com inscrição incluída, custa ${{price}} MXN ou ${{usd}} USD. Escolha a moeda antes de pagar com cartão."
+    }
   },
   "nido": {
     "shortTitle": "Nido e Comunidade Infantil",
-    "seoTitle": "Formação de Guia Montessori para Nido",
-    "seoDescription": "Forme-se on-line como Guia Montessori de Nido e Comunidade Infantil com acompanhamento docente e certificado internacional AMMAC.",
+    "seoTitle": "Guia Montessori de 0 a 3 anos: Nido e Comunidade Infantil",
+    "seoDescription": "Formação online da AMMAC para acompanhar bebês e crianças de 0 a 3 anos. Conheça o curso de {{duration}}, a mensalidade e os requisitos.",
     "eyebrow": "Certificado internacional · Guia Montessori",
     "title": "Guia Montessori de Nido e Comunidade Infantil",
-    "intro": "Formação profissional para compreender e acompanhar os primeiros ambientes Montessori por meio da observação, preparação e respeito ao desenvolvimento.",
-    "audience": "Pessoas que trabalham ou desejam trabalhar em ambientes da primeira infância e buscam uma formação Montessori estruturada, flexível e acompanhada.",
+    "intro": "Quando ajudar uma criança que tenta calçar o sapato? Aprenda a observar os movimentos dela e a preparar um espaço para que possa tentar por conta própria.",
+    "audience": "Para quem acompanha bebês e crianças pequenas ou quer se formar como Guia de Nido e Comunidade Infantil.",
     "focus": [
-      "Observação e compreensão das necessidades de desenvolvimento",
-      "Preparação do ambiente e função do adulto",
-      "Materiais e apresentações correspondentes ao nível"
-    ]
+      "Observar movimentos, comunicação e os primeiros gestos de autonomia.",
+      "Preparar um ambiente acessível de acordo com a fase de desenvolvimento.",
+      "Apresentar uma atividade sem fazer pela criança o que ela já consegue fazer."
+    ],
+    "stage": "Primeira infância · 0 a 3 anos",
+    "lessonTitle": "A hora de se vestir",
+    "lessonText": "Uma criança tenta passar o braço pela manga. Antes de ajudar, observe onde está a dificuldade. Talvez baste desdobrar a roupa e dar tempo para que ela encontre a abertura.",
+    "question": "Qual é a diferença em relação à Casa das Crianças?",
+    "answer": "Nido e Comunidade Infantil abrange os três primeiros anos de vida, dos cuidados cotidianos às primeiras conquistas de autonomia. A Casa das Crianças trabalha a fase dos 3 aos 6 anos."
   },
   "casa": {
     "shortTitle": "Casa das Crianças",
-    "seoTitle": "Formação de Guia Montessori Casa das Crianças",
-    "seoDescription": "Estude on-line para ser Guia Montessori de Casa das Crianças com acompanhamento docente e certificado internacional AMMAC.",
+    "seoTitle": "Guia Montessori na educação infantil: Casa das Crianças",
+    "seoDescription": "Conheça a formação online de Guia Montessori para crianças de 3 a 6 anos. Veja o curso de {{duration}}, os materiais, a mensalidade e como se inscrever.",
     "eyebrow": "Certificado internacional · Guia Montessori",
     "title": "Guia Montessori de Casa das Crianças",
-    "intro": "Formação para acompanhar o ambiente de Casa das Crianças por meio da observação, dos materiais Montessori e de uma prática educacional consciente.",
-    "audience": "Educadores e pessoas interessadas em formação profissional para acompanhar um ambiente Montessori de Casa das Crianças.",
+    "intro": "Aprenda a preparar o ambiente da educação infantil, apresentar os materiais e perceber quando uma criança precisa de uma pista ou apenas de um pouco mais de tempo.",
+    "audience": "Para docentes da educação infantil e pessoas que querem acompanhar crianças de 3 a 6 anos em um ambiente Montessori.",
     "focus": [
-      "Observação, independência e ambiente preparado",
-      "Papel do Guia e acompanhamento respeitoso",
-      "Materiais e apresentações correspondentes ao nível"
-    ]
+      "Observar como cada criança escolhe e repete uma atividade.",
+      "Preparar propostas de vida prática e educação sensorial.",
+      "Apresentar materiais que permitam à criança perceber e corrigir um erro."
+    ],
+    "stage": "Educação infantil · 3 a 6 anos",
+    "lessonTitle": "Onde fica este cubo?",
+    "lessonText": "Ao montar a Torre Rosa, um cubo maior fica sobre outro menor. Em vez de apontar o erro, observe a torre de cima. A diferença de tamanho pode ajudar a criança a descobrir qual peça mover.",
+    "question": "A Casa das Crianças é voltada para a pré-escola?",
+    "answer": "Sim. O curso abrange a faixa dos 3 aos 6 anos. Para trabalhar com crianças de 6 a 12 anos, consulte a formação de Fundamental I e II.",
+    "sample": "Explorar a Torre Rosa em 3D (em espanhol)"
   },
   "taller": {
     "shortTitle": "Fundamental I e II",
-    "seoTitle": "Formação de Guia Montessori Fundamental I e II",
-    "seoDescription": "Forme-se on-line como Guia Montessori de Fundamental I e II com acompanhamento docente e certificado internacional AMMAC.",
+    "seoTitle": "Formação Montessori no ensino fundamental: 6 a 12 anos",
+    "seoDescription": "Conheça a formação online de Guia Montessori para o ensino fundamental. Veja como apoiar pesquisas com crianças de 6 a 12 anos, a duração e a mensalidade.",
     "eyebrow": "Certificado internacional · Guia Montessori",
     "title": "Guia Montessori de Fundamental I e II",
-    "intro": "Formação profissional voltada ao ambiente Montessori do ensino fundamental, à exploração cultural e a uma visão integrada da aprendizagem.",
-    "audience": "Educadores e pessoas que desejam se preparar para acompanhar o Fundamental I e II em uma comunidade Montessori.",
+    "intro": "Uma pergunta sobre os primeiros seres vivos pode dar início a uma pesquisa que une história, ciências e matemática. Aprenda a acompanhar esse trabalho no ensino fundamental.",
+    "audience": "Para docentes e pessoas que desejam orientar projetos de pesquisa com crianças de 6 a 12 anos.",
     "focus": [
-      "Observação e necessidades do segundo plano de desenvolvimento",
-      "Ambiente preparado, autonomia e pesquisa",
-      "Materiais, apresentações e conexões culturais do nível"
-    ]
+      "Reconhecer interesses e perguntas do segundo plano do desenvolvimento.",
+      "Relacionar áreas de estudo por meio da Educação Cósmica.",
+      "Escolher materiais e acompanhar pesquisas individuais e em grupo."
+    ],
+    "stage": "Ensino fundamental · 6 a 12 anos",
+    "lessonTitle": "Quando os seres humanos surgiram?",
+    "lessonText": "Desenrole a Linha da Vida e localize os primeiros organismos. Depois encontre a nossa espécie. A distância entre as duas marcas abre uma conversa sobre escala, tempo e evolução.",
+    "question": "O Fundamental I e II é oferecido em cursos separados?",
+    "answer": "A AMMAC reúne os dois níveis nesta formação. Se o seu interesse está nas Grandes Lições, compare com o curso de curta duração de Educação Cósmica.",
+    "sample": "Explorar a Linha da Vida (em espanhol)"
   },
   "cosmica": {
     "shortTitle": "Educação Cósmica",
-    "seoTitle": "Curso de Formação em Educação Cósmica Montessori",
-    "seoDescription": "Estude Educação Cósmica e Grandes Lições Montessori on-line com a AMMAC, acompanhamento docente e uma trajetória formativa organizada.",
+    "seoTitle": "Curso de Educação Cósmica Montessori e Grandes Lições",
+    "seoDescription": "Aprenda a narrar as Grandes Lições Montessori e a orientar pesquisas no ensino fundamental. Confira o curso online da AMMAC, a duração e os valores.",
     "eyebrow": "Formação Montessori · Grandes Lições",
     "title": "Curso de Formação em Educação Cósmica",
-    "intro": "Um percurso pela Educação Cósmica e pelas Grandes Lições para compreender suas conexões e levá-las a uma prática educacional organizada.",
-    "audience": "Guias, docentes e pessoas interessadas em aprofundar Educação Cósmica e as Grandes Lições Montessori.",
+    "intro": "Aprenda a contar as Grandes Lições e a transformar as perguntas das crianças em pesquisas sobre o universo, a vida e as sociedades humanas.",
+    "audience": "Para Guias e docentes interessados em narrativas e no trabalho interdisciplinar no ensino fundamental.",
     "focus": [
-      "Sentido e estrutura da Educação Cósmica",
-      "Grandes Lições e conexões entre áreas",
-      "Narração, preparação e continuidade do trabalho"
-    ]
+      "Identificar o fio que une as Grandes Lições.",
+      "Preparar uma narrativa e escolher recursos para representar escalas de tempo.",
+      "Propor pesquisas a partir das perguntas da turma."
+    ],
+    "stage": "Curso breve · Grandes Lições",
+    "lessonTitle": "A história da Terra em doze horas",
+    "lessonText": "Se a Terra tivesse se formado às doze horas, a que horas apareceríamos? O Relógio das Eras liga a narrativa a uma comparação de proporções e tempo geológico.",
+    "question": "O curso substitui a formação de Fundamental I e II?",
+    "answer": "Não. Educação Cósmica se concentra nas Grandes Lições. A formação de Guia para o ensino fundamental abrange o conjunto do trabalho com crianças de 6 a 12 anos.",
+    "sample": "Experimentar o Relógio das Eras (em espanhol)"
   },
   "neuro": {
     "shortTitle": "Neuroeducação",
-    "seoTitle": "Curso on-line de Formação em Neuroeducação",
-    "seoDescription": "Aprofunde aprendizagem e desenvolvimento no curso de Neuroeducação da AMMAC, 100% on-line e no seu ritmo.",
+    "seoTitle": "Curso online de Neuroeducação para educadores: 3 meses",
+    "seoDescription": "Estude neuroeducação online com a AMMAC. Entenda o papel da emoção e do movimento na aprendizagem. Conheça os temas, os valores e como se inscrever.",
     "eyebrow": "Formação · Aprendizagem e desenvolvimento",
     "title": "Curso de Formação em Neuroeducação",
-    "intro": "Uma formação breve para relacionar desenvolvimento, aprendizagem, emoção e movimento com decisões educacionais mais conscientes.",
-    "audience": "Docentes, Guias Montessori, famílias e profissionais da educação que buscam uma introdução aplicada à neuroeducação.",
+    "intro": "Como distinguir uma dificuldade da tarefa de uma distração passageira? Aprenda a observar o contexto antes de decidir o que mudar em sala de aula.",
+    "audience": "Para docentes, Guias Montessori, famílias e profissionais da educação que desejam avaliar afirmações sobre o cérebro à luz do que observam em sala.",
     "focus": [
-      "Desenvolvimento cerebral e processos de aprendizagem",
-      "Emoção, movimento e experiência educacional",
-      "Aplicação responsável e prevenção de neuromitos"
-    ]
+      "Relacionar o desenvolvimento aos processos de aprendizagem.",
+      "Observar o papel do movimento e da emoção em uma atividade.",
+      "Distinguir evidências de neuromitos na escolha de estratégias educativas."
+    ],
+    "stage": "Curso breve · Cérebro e aprendizagem",
+    "lessonTitle": "Observar antes de rotular",
+    "lessonText": "Uma criança se levanta sempre que começa uma tarefa. Em que etapa isso acontece? O que faz ao voltar? Registrar a sequência ajuda a distinguir o que você viu do que supôs e a pensar em um ajuste.",
+    "question": "É um curso clínico ou uma formação para educadores?",
+    "answer": "O foco é educacional. O curso aborda situações de aprendizagem, não habilita para diagnósticos clínicos nem substitui a formação de Guia Montessori."
+  },
+  "compare": {
+    "heading": "Qual curso Montessori escolher?",
+    "intro": "Para se tornar Guia, escolha a faixa etária com que deseja trabalhar. Para se aprofundar em um tema, compare os dois cursos de curta duração.",
+    "monthly": "por mês",
+    "course": "pelo curso completo",
+    "included": "inscrição incluída",
+    "enrollment": "A taxa de inscrição de {{fee}} é paga uma só vez. Os valores em dólares são estimativas, exceto em Neuroeducação, que aceita pagamento com cartão em MXN ou USD.",
+    "breakdown": "Ver valores e diploma impresso",
+    "help": "Precisa de ajuda para escolher o nível?",
+    "message": "Olá! Estou comparando os cursos Montessori da AMMAC. Podem me ajudar a escolher o nível e explicar os custos de inscrição?",
+    "firstProgram": "Novos alunos: ${{total}} MXN"
   }
 }

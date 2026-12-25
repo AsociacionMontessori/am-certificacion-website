@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { StaticImage } from "gatsby-plugin-image";
+import { Link } from "gatsby";
+import { useLocalization } from "../i18n";
 import { useTranslation, Trans } from "react-i18next";
 
 /* Nombres propios: no se extraen a i18n. Badges y párrafos (con <fuerte> para
@@ -98,6 +100,7 @@ function ProfessorPhoto({ id, name }) {
 
 /* Tarjeta individual con desplegable */
 function ProfessorCard({ professor, expanded, onToggle }) {
+  const { localizedPath } = useLocalization();
   const { t } = useTranslation("diplomados");
   return (
     <article className="group h-full rounded-2xl bg-white/95 backdrop-blur-sm shadow-xl border border-white/70 overflow-hidden flex flex-col">
@@ -112,7 +115,11 @@ function ProfessorCard({ professor, expanded, onToggle }) {
           {professor.badge}
         </p>
         <h3 className="text-xl sm:text-2xl font-semibold text-blue mt-3">
-          {professor.name}
+          {professor.id === "roxana-munoz" ? (
+            <Link className="underline underline-offset-4" to={localizedPath("/roxana/")}>
+              {professor.name}
+            </Link>
+          ) : professor.name}
         </h3>
 
         {/* Primer párrafo siempre visible */}

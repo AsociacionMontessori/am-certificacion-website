@@ -91,7 +91,6 @@ function Seo({
             description
             author
             siteUrl
-            defaultOgImage
             language
             organizationName
             legalName
@@ -137,8 +136,12 @@ function Seo({
       : robots
 
   const pageUrl = canonicalUrl || `${siteUrl}${normalizedPathname}`
-  const imageUrl =
-    image || `${siteUrl}${metadata?.defaultOgImage || "/og-default.svg"}`
+  // Reuse public photography for previews; an organization logo is not a social card.
+  const cover = originalPath.startsWith("/diplomados/") ? "diplomados"
+    : originalPath === "/contact/" ? "contacto"
+    : originalPath === "/publicaciones/" ? "publicaciones"
+    : "home"
+  const imageUrl = image || `${siteUrl}/backgrounds/${cover}.webp`
   const titleHasBrand =
     defaultTitle &&
     title.toLocaleLowerCase().includes(defaultTitle.toLocaleLowerCase())
@@ -174,17 +177,11 @@ function Seo({
     foundingDate: metadata?.foundingDate,
     email: metadata?.email,
     telephone: metadata?.telephone,
-    logo: imageUrl,
+    logo: `${siteUrl}/icons/icon-512x512.png`,
     sameAs: metadata?.sameAs || [],
     areaServed,
     knowsLanguage: ["es", "en", "pt-BR"],
     knowsAbout: tc("schema.knowsAbout", { returnObjects: true }),
-    hasCredential: {
-      "@type": "EducationalOccupationalCredential",
-      name: tc("schema.credencial.nombre"),
-      credentialCategory: "certification",
-      description: tc("schema.credencial.descripcion"),
-    },
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -304,15 +301,19 @@ function Seo({
           />
         ))}
       <meta property="og:image" content={imageUrl} />
+      {!image && <meta property="og:image:type" content="image/webp" />}
+      {!image && <meta property="og:image:width" content="1672" />}
+      {!image && <meta property="og:image:height" content="941" />}
       <meta
         property="og:image:alt"
-        content={metadata?.organizationName || defaultTitle}
+        content={title}
       />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:creator" content={metadata?.author || ``} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={imageUrl} />
+      <meta name="twitter:image:alt" content={title} />
       {schemas.map((item, index) => (
         <script key={`schema-${index}`} type="application/ld+json">
           {JSON.stringify(item)}

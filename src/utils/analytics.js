@@ -56,6 +56,8 @@ const ALLOWED_CTA_POSITIONS = new Set([
   "enrollment_reservation_form",
   "article_card",
   "book_card",
+  "home_intro",
+  "program_compare",
   "program_offer",
   "program_page",
   "program_questions",

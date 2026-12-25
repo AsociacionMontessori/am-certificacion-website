@@ -11,6 +11,8 @@ import {
   TRUST_BADGES,
 } from "../../data/marketingPrograms"
 import { buildWhatsAppUrl } from "../../data/contactoWhatsApp"
+import { PROGRAM_LANDING_ROUTES, getProgramLandingRoute } from "../../data/programLandingRoutes"
+import TrackedActionLink from "../TrackedActionLink"
 import { useLocalization } from "../../i18n"
 import ReferenceCurrency, { useReferenceCurrency } from "../ReferenceCurrency"
 
@@ -50,14 +52,10 @@ const PROGRAM_VISUALS = {
 const getProgramVisual = (programa) =>
   PROGRAM_VISUALS[programa.id] || PROGRAM_VISUALS.inscripcion
 
-const getProgramCtaText = (programa, t) =>
-  programa.id === "inscripcion"
-    ? t("programaCard.ctaPagarInscripcion")
-    : t("programaCard.ctaInscribeteYPaga")
-
+// Show the educational options first, not the standalone enrollment purchase.
 const PROGRAMAS_ALBUM = [
-  ...PROGRAMAS_DESTACADOS.filter(({ id }) => id !== "neuro"),
-  ...PROGRAMAS_DESTACADOS.filter(({ id }) => id === "neuro"),
+  ...PROGRAM_LANDING_ROUTES.map(route => PROGRAMAS_DESTACADOS.find(p => p.id === route.id)),
+  ...PROGRAMAS_DESTACADOS.filter(({ id }) => id === "inscripcion"),
 ]
 
 const parsePriceAmount = (price) =>
@@ -113,98 +111,98 @@ const ProgramAlbumCard = ({ programa, coin, useMxn }) => {
   const { localizedPath } = useLocalization()
   const price = useMxn ? programa.priceMx : programa.priceUsd
   const anchor = useMxn ? programa.anchorPriceMx : programa.anchorPriceUsd
-  const isExternal = programa.cta.startsWith("http")
+  const route = getProgramLandingRoute(programa.id)
   const visual = getProgramVisual(programa)
-  const ctaText = getProgramCtaText(programa, t)
-
-  const inner = (
-    <div className="program-album-card grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-lg bg-white text-black shadow-2xl shadow-black/30 ring-1 ring-white/30 transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow">
-      <div className={`program-album-cover relative min-h-[176px] bg-gradient-to-br ${visual.coverClass} p-4 transition duration-200`}>
-        <div className="absolute inset-y-0 left-0 w-8 bg-black/20" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/10" aria-hidden="true" />
-        <div className="relative flex h-full flex-col justify-between">
-          <div className="flex items-start">
-            <span className="rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-bold uppercase text-gray">
-              {t(`programas.${programa.id}.tipo`, { defaultValue: programa.tipo })}
-            </span>
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-white/90">
-              {t(`programas.${programa.id}.eyebrow`, { defaultValue: visual.eyebrow })}
-            </p>
-            <h3 className="mt-1 max-w-[13rem] text-2xl font-bold leading-tight text-white drop-shadow-md">
-              {t(`programas.${programa.id}.titulo`, { defaultValue: programa.title })}
-            </h3>
-          </div>
-        </div>
-      </div>
-
-      <div className="flex min-h-[250px] flex-col p-4">
-        <div className="flex flex-col gap-2 text-xs font-semibold text-gray">
-          {programa.duration && (
-            <span className="inline-flex w-fit shrink-0 whitespace-nowrap rounded-md bg-blue/10 px-2.5 py-1 text-[#005668]">
-              {t(`programas.${programa.id}.duracion`, { defaultValue: programa.duration })}
-            </span>
-          )}
-          <span className="leading-relaxed">
-            {t(`programas.${programa.id}.subtitulo`, { defaultValue: programa.subtitle })}
-          </span>
-        </div>
-        <div className="mt-4 flex items-end gap-2">
-          {anchor && <span className="text-sm text-gray line-through">${anchor}</span>}
-          <span className="text-3xl font-bold text-[#005668]">${price}</span>
-          <span className="mb-1 text-xs font-semibold text-gray">{coin}</span>
-        </div>
-        <p className="mt-2 text-xs leading-relaxed text-gray">
-          {t(`programas.${programa.id}.notaPrecio`, {
-            defaultValue: programa.priceNote,
-            coin,
-            precio: price,
-            inscripcion: useMxn ? INSCRIPCION_MARKETING.priceMx : INSCRIPCION_MARKETING.priceUsd,
-          })}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {programa.featured && programa.id === "cosmica" && (
-            <span className="rounded-md bg-green/20 px-2 py-1 text-xs font-semibold text-emerald-900">
-              {t("programaCard.masAccesible")}
-            </span>
-          )}
-          {programa.promoInscripcionIncluida && (
-            <span className="rounded-md bg-green/20 px-2 py-1 text-xs font-semibold text-emerald-900">
-              {t("programaCard.inscripcionIncluida")}
-            </span>
-          )}
-          {programa.featured && programa.id !== "cosmica" && !programa.promoInscripcionIncluida && (
-            <span className="rounded-md bg-yellow/30 px-2 py-1 text-xs font-semibold text-black">
-              {t("programaCard.popular")}
-            </span>
-          )}
-        </div>
-        <div className="mt-auto pt-4">
-          <span className={`inline-flex min-h-[40px] w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-bold text-white ${visual.panelClass}`}>
-            {ctaText}
-            <span aria-hidden="true">→</span>
-          </span>
-        </div>
-      </div>
-    </div>
-  )
-
-  const className =
-    "program-album-link snap-start shrink-0 w-[min(82vw,310px)] sm:w-[296px]"
-
-  if (isExternal) {
-    return (
-      <a href={programa.cta} className={className} target="_blank" rel="noopener noreferrer">
-        {inner}
-      </a>
-    )
-  }
+  const title = t(`programas.${programa.id}.titulo`, { defaultValue: programa.title })
 
   return (
-    <Link to={localizedPath(programa.cta)} className={className}>
-      {inner}
-    </Link>
+    <article className="program-album-link snap-start shrink-0 w-[min(82vw,310px)] sm:w-[296px]">
+      <div className="program-album-card relative grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-lg bg-white text-black shadow-2xl shadow-black/30 ring-1 ring-white/30 transition duration-200">
+        <div className={`program-album-cover relative min-h-[176px] bg-gradient-to-br ${visual.coverClass} p-4 transition duration-200`}>
+          <div className="absolute inset-y-0 left-0 w-8 bg-black/20" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/10" aria-hidden="true" />
+          <div className="relative flex h-full flex-col justify-between">
+            <div className="flex items-start">
+              <span className="rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-bold uppercase text-gray">
+                {t(`programas.${programa.id}.tipo`, { defaultValue: programa.tipo })}
+              </span>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-white/90">
+                {t(`programas.${programa.id}.eyebrow`, { defaultValue: visual.eyebrow })}
+              </p>
+              <h3 className="mt-1 max-w-[13rem] text-2xl font-bold leading-tight text-white drop-shadow-md">
+                {title}
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex min-h-[250px] flex-col p-4">
+          <div className="flex flex-col gap-2 text-xs font-semibold text-gray">
+            {programa.duration && (
+              <span className="inline-flex w-fit shrink-0 whitespace-nowrap rounded-md bg-blue/10 px-2.5 py-1 text-[#005668]">
+                {t(`programas.${programa.id}.duracion`, { defaultValue: programa.duration })}
+              </span>
+            )}
+            <span className="leading-relaxed">
+              {t(`programas.${programa.id}.subtitulo`, { defaultValue: programa.subtitle })}
+            </span>
+          </div>
+          <div className="mt-4 flex items-end gap-2">
+            {anchor && <span className="text-sm text-gray line-through">${anchor}</span>}
+            <span className="text-3xl font-bold text-[#005668]">${price}</span>
+            <span className="mb-1 text-xs font-semibold text-gray">{coin}</span>
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-gray">
+            {t(`programas.${programa.id}.notaPrecio`, {
+              defaultValue: programa.priceNote,
+              coin,
+              precio: price,
+              inscripcion: useMxn ? INSCRIPCION_MARKETING.priceMx : INSCRIPCION_MARKETING.priceUsd,
+            })}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {programa.featured && programa.id === "cosmica" && (
+              <span className="rounded-md bg-green/20 px-2 py-1 text-xs font-semibold text-emerald-900">
+                {t("programaCard.masAccesible")}
+              </span>
+            )}
+            {programa.promoInscripcionIncluida && (
+              <span className="rounded-md bg-green/20 px-2 py-1 text-xs font-semibold text-emerald-900">
+                {t("programaCard.inscripcionIncluida")}
+              </span>
+            )}
+            {programa.featured && programa.id !== "cosmica" && !programa.promoInscripcionIncluida && (
+              <span className="rounded-md bg-yellow/30 px-2 py-1 text-xs font-semibold text-black">
+                {t("programaCard.popular")}
+              </span>
+            )}
+          </div>
+          <div className="mt-auto pt-4">
+            {route && (
+              <Link
+                to={localizedPath(`/diplomados/${route.slug}/`)}
+                aria-label={t("programs:common.detailsFor", { program: title })}
+                className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2 text-sm font-bold text-white after:absolute after:inset-0 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-blue ${visual.panelClass}`}
+              >
+                <span>{t("programs:common.details")}<span className="sr-only">: {title}</span></span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
+            <Link
+              to={localizedPath(programa.cta)}
+              className={route
+                ? "relative mt-1 flex min-h-[44px] items-center justify-center text-sm font-bold text-blue underline underline-offset-4"
+                : "flex min-h-[44px] items-center justify-center rounded-lg bg-[#006579] px-3 py-2 text-sm font-bold text-white after:absolute after:inset-0"}
+            >
+              {route ? t("programaCard.ctaInscribeteYPaga") : t("programaCard.ctaPagarInscripcion")}
+              {route && <span className="sr-only">: {title}</span>}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </article>
   )
 }
 
@@ -253,7 +251,7 @@ const ProgramAlbumDeck = ({ coin, useMxn }) => {
             →
           </button>
           <Link
-            to={`${localizedPath("/diplomados/")}#certificacion_internacional`}
+            to={localizedPath("/diplomados/#comparar")}
             className="min-h-[40px] rounded-lg bg-white px-3 py-2 text-sm font-bold text-[#005668] transition hover:bg-white/90"
           >
             {t("catalogo.comparar")}
@@ -281,7 +279,7 @@ const ProgramAlbumDeck = ({ coin, useMxn }) => {
 
 const HomeMarketingHero = () => {
   const { t } = useTranslation("home")
-  const { localizedPath } = useLocalization()
+  const { language, localizedPath } = useLocalization()
   const { coin, choose, useMxn } = useReferenceCurrency()
   const inscripcionPrice = useMxn
     ? INSCRIPCION_MARKETING.priceMx
@@ -349,8 +347,16 @@ const HomeMarketingHero = () => {
               </Link>
             </div>
             <div className="flex flex-col sm:items-start">
-              <a
+              <TrackedActionLink
                 href={whatsappDudasUrl}
+                eventName="click_whatsapp"
+                eventParams={{
+                  language,
+                  program_id: "general_training",
+                  landing_path: localizedPath("/"),
+                  cta_position: "home_intro",
+                  lead_channel: "whatsapp",
+                }}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="min-h-[48px] inline-flex items-center justify-center px-4 py-2 rounded-full font-semibold text-white border border-white/50 bg-black/20 hover:bg-black/40 transition-colors text-center gap-2"
@@ -364,7 +370,7 @@ const HomeMarketingHero = () => {
                     {t("whatsapp.subtitulo")}
                   </span>
                 </span>
-              </a>
+              </TrackedActionLink>
             </div>
             <p className="text-sm text-white/90 max-w-xl leading-relaxed">
               {t("hero.quienesSomos")}
@@ -423,7 +429,7 @@ const HomeMarketingHero = () => {
                 useMxn={useMxn}
               />
 
-              <div className="mt-4 grid grid-cols-2 gap-2">
+              <div className="mt-4 grid grid-cols-1 gap-2 min-[375px]:grid-cols-2">
                 {BENEFICIOS_HERO.slice(0, 4).map((b, index) => (
                   <div
                     key={b.title}
