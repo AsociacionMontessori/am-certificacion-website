@@ -8,20 +8,7 @@ import { formatearFechaLarga } from '../../utils/formatearFecha';
 import { getNivelActivo } from '../../utils/alumnos';
 import { getEstadoBadgeClasses } from '../../utils/estadoBadgeClasses';
 import { useNotifications } from '../../contexts/NotificationContext';
-
-const formatearCalificacionPublica = (valor) => {
-  const numero = Number(valor);
-  if (Number.isNaN(numero)) {
-    return 'N/A';
-  }
-  if (numero === 0) {
-    return 'Por cursar';
-  }
-  if (numero === 1) {
-    return 'Cursando';
-  }
-  return numero;
-};
+import { formatearValorCalificacion } from '../../utils/calificaciones';
 
 const PublicProfile = () => {
   const { id } = useParams();
@@ -154,7 +141,7 @@ const PublicProfile = () => {
           // Ordenar: período desc, materia asc
           califsData.sort((a, b) => {
             if (a.periodo !== b.periodo) {
-              return (b.periodo || '').localeCompare(a.periodo || '');
+              return String(b.periodo ?? '').localeCompare(String(a.periodo ?? ''), 'es', { numeric: true });
             }
             return (a.materia || '').localeCompare(b.materia || '');
           });
@@ -746,12 +733,12 @@ const PublicProfile = () => {
                       <div key={c.id} className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm text-gray-500 dark:text-gray-400 truncate">{c.periodo || 'Período'}</p>
-                            <h3 className="text-base font-semibold text-gray-900 dark:text-white truncate">{c.materia || 'Materia'}</h3>
+                            {c.periodo && <p className="text-sm text-gray-500 dark:text-gray-400">{c.periodo}</p>}
+                            <h3 className="text-base font-semibold text-gray-900 dark:text-white break-words">{c.materia || 'Materia'}</h3>
                           </div>
                           <div className="sm:ml-4 flex-shrink-0">
                             <span className="text-xl font-bold text-gray-900 dark:text-white">
-                              {formatearCalificacionPublica(c.calificacion)}
+                              {formatearValorCalificacion(c.calificacion)}
                             </span>
                           </div>
                         </div>
@@ -778,13 +765,13 @@ const PublicProfile = () => {
                           {califLista.map((c) => (
                             <li key={c.id} className="px-4 py-2 flex items-center justify-between gap-3">
                               <div className="flex-1 min-w-0">
-                                <p className="text-gray-900 dark:text-white font-medium truncate">{c.materia || 'Materia'}</p>
+                                <p className="text-gray-900 dark:text-white font-medium break-words">{c.materia || 'Materia'}</p>
                                 {c.periodo && (
                                   <p className="text-gray-500 dark:text-gray-400 text-xs truncate">{c.periodo}</p>
                                 )}
                               </div>
                               <span className="text-sm font-semibold text-gray-700 dark:text-gray-200">
-                                {formatearCalificacionPublica(c.calificacion)}
+                                {formatearValorCalificacion(c.calificacion)}
                               </span>
                             </li>
                           ))}

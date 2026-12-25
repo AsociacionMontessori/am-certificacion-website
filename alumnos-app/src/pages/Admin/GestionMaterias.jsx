@@ -9,6 +9,7 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 import LoadingButton from '../../components/LoadingButton';
 import { formatearFechaLarga, formatearFechaInput, ETIQUETA_SIN_FECHA } from '../../utils/formatearFecha';
 import {
+  leerCalificacion,
   formatearValorCalificacion,
   obtenerColorCalificacion,
   buscarCalificacionDeMateria,
@@ -234,9 +235,9 @@ const GestionMaterias = () => {
       return;
     }
 
-    const numero = Number(texto);
-    if (Number.isNaN(numero)) {
-      return;
+    const numero = leerCalificacion(texto);
+    if (numero === null) {
+      throw new RangeError('Calificación fuera de escala');
     }
 
     if (existente) {
@@ -265,6 +266,10 @@ const GestionMaterias = () => {
 
   /** Edición rápida de la nota desde la tarjeta de la materia. */
   const handleGuardarCalificacionInline = async (materia) => {
+    if (String(calificacionBorrador).trim() && leerCalificacion(calificacionBorrador) === null) {
+      showError('Escribe una calificación entre 0 y 10.');
+      return;
+    }
     setGuardandoCalificacion(true);
     try {
       await guardarCalificacionDeMateria({
@@ -287,6 +292,10 @@ const GestionMaterias = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (String(formData.calificacion).trim() && leerCalificacion(formData.calificacion) === null) {
+      showError('Escribe una calificación entre 0 y 10.');
+      return;
+    }
     try {
       const nivelSeleccionado = nivelesOpciones.find((nivel) => nivel.id === formData.nivelId) ||
         nivelesHistorial.find((nivel) => nivel.id === formData.nivelId) ||
@@ -512,7 +521,7 @@ const GestionMaterias = () => {
         return;
       }
 
-      const traeCalificacion = columnas[0] === '' || !Number.isNaN(Number(columnas[0]));
+      const traeCalificacion = columnas.length >= 6 || columnas[0] === '' || !Number.isNaN(Number(columnas[0].replace(',', '.')));
       const [calificacionTexto, nombre, inicioTexto, finTexto, aula, estadoTexto] = traeCalificacion
         ? columnas
         : ['', ...columnas];
@@ -524,8 +533,8 @@ const GestionMaterias = () => {
 
       let calificacion = null;
       if (calificacionTexto !== '' && calificacionTexto !== undefined) {
-        const numero = Number(calificacionTexto);
-        if (Number.isNaN(numero) || numero < 0 || numero > 10) {
+        const numero = leerCalificacion(calificacionTexto);
+        if (numero === null) {
           setBulkError(`Error en línea ${index + 1}: Calificación inválida: "${calificacionTexto}" (debe ser un número entre 0 y 10)`);
           return;
         }
@@ -586,6 +595,7 @@ const GestionMaterias = () => {
   }, [bulkNivelId]);
 
   const handleBulkSubmit = async () => {
+    if (bulkError || bulkProcessing) return;
     if (bulkPreview.length === 0) {
       setBulkError('No hay materias válidas para agregar');
       return;
@@ -1453,7 +1463,7 @@ const GestionMaterias = () => {
                   onClick={handleBulkSubmit}
                   isLoading={bulkProcessing}
                   variant="success"
-                  disabled={bulkPreview.length === 0}
+                  disabled={bulkPreview.length === 0 || Boolean(bulkError) || bulkProcessing}
                 >
                   Agregar {bulkPreview.length > 0 ? `${bulkPreview.length} ` : ''}Materias
                 </LoadingButton>

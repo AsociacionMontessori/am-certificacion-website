@@ -1,3 +1,4 @@
+import { notasDelNivel, resumirCalificaciones } from '../utils/calificaciones';
 import { doc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../config/firebase';
 import { collection, query, where, getDocs } from 'firebase/firestore';
@@ -48,7 +49,7 @@ export const generarCodigoVerificacion = (alumnoId, folio) => {
 /**
  * Calcula el promedio final del alumno
  */
-export const calcularPromedioFinal = async (alumnoId) => {
+export const calcularPromedioFinal = async (alumnoId, nivel, historial) => {
   try {
     const calificacionesQuery = query(
       collection(db, 'calificaciones'),
@@ -56,19 +57,8 @@ export const calcularPromedioFinal = async (alumnoId) => {
     );
     const querySnapshot = await getDocs(calificacionesQuery);
 
-    if (querySnapshot.empty) {
-      return null;
-    }
-
-    const calificaciones = querySnapshot.docs.map(doc => doc.data().calificacion).filter(c => c != null);
-
-    if (calificaciones.length === 0) {
-      return null;
-    }
-
-    const suma = calificaciones.reduce((acc, cal) => acc + parseFloat(cal), 0);
-    const promedio = suma / calificaciones.length;
-    return parseFloat(promedio.toFixed(2));
+    const registros = querySnapshot.docs.map(doc => doc.data());
+    return resumirCalificaciones(notasDelNivel(registros, nivel, historial)).promedio;
   } catch (error) {
     console.error('Error al calcular promedio:', error);
     return null;
@@ -217,8 +207,10 @@ export const obtenerCertificado = async (alumnoId, nivelId) => {
       }
     }
 
-    // Calcular promedio
-    const promedio = await calcularPromedioFinal(alumnoId);
+    const nombreDocumento = graduacionCompleta ? nivelGraduacion : nivelActual;
+    const candidatos = historialNiveles.filter(n => n?.nombre === nombreDocumento);
+    const nivelDocumento = nivelEspecifico || (candidatos.length === 1 ? candidatos[0] : { nombre: nombreDocumento });
+    const promedio = await calcularPromedioFinal(alumnoId, nivelDocumento, historialNiveles);
 
     // Determinar si el alumno tiene múltiples niveles
     // Caso 1: Tiene más de un nivel en el historial

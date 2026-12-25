@@ -1,3 +1,4 @@
+import ThemeButton from './ThemeButton';
 import InstallApp from './InstallApp';
 import { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -12,9 +13,7 @@ import {
   HomeIcon,
   IdentificationIcon,
   MegaphoneIcon,
-  MoonIcon,
   QrCodeIcon,
-  SunIcon,
   UserGroupIcon,
   UserPlusIcon,
   WrenchScrewdriverIcon,
@@ -44,27 +43,6 @@ const getRoleLabel = (role) => {
     grupos: 'Grupos',
   };
   return labels[role] || 'Usuario administrativo';
-};
-
-const ThemeButton = ({ compact = false }) => {
-  const { theme, toggleTheme } = useTheme();
-  const Icon = theme === 'dark' ? SunIcon : MoonIcon;
-  const label = theme === 'dark' ? 'Usar tema claro' : 'Usar tema oscuro';
-
-  return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      className={`apple-press inline-flex min-h-11 items-center justify-center rounded-2xl border border-slate-200/80 bg-white/80 text-slate-700 shadow-sm backdrop-blur-xl hover:bg-white dark:border-white/10 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:bg-slate-800 ${
-        compact ? 'h-11 w-11' : 'gap-2 px-4 text-sm font-semibold'
-      }`}
-      aria-label={label}
-      title={label}
-    >
-      <Icon className="h-5 w-5" aria-hidden="true" />
-      {!compact && <span>Cambiar tema</span>}
-    </button>
-  );
 };
 
 const NavigationLink = ({ item, active, onNavigate }) => (
@@ -193,25 +171,26 @@ const AdminLayout = ({ children, previewUserData = null, previewCanEdit = null }
           <img src="/images/lasc.png" alt="" className="h-10 w-10 object-contain" />
           <span className="text-base font-bold tracking-[-0.02em] text-slate-900 dark:text-white">Portal Administrativo</span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeButton compact />
           <span className="flex h-11 w-11 items-center justify-center rounded-full border border-blue/10 bg-blue/10 text-sm font-bold text-slate-700 dark:border-blue/20 dark:text-slate-100">{initials}</span>
         </div>
       </header>
 
-      <div className="admin-desktop-tools hidden lg:flex">
-        <ThemeButton />
-        <div className="flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/80 px-2 pr-4 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-800/80">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue/10 text-xs font-bold text-blue">{initials}</span>
-          <div className="min-w-0">
-            <p className="max-w-36 truncate text-xs font-bold text-slate-800 dark:text-white">{resolvedUser?.nombre || 'Administración'}</p>
-            <p className="text-[0.68rem] text-slate-500 dark:text-slate-400">{getRoleLabel(resolvedUser?.rol)}</p>
+      <main className="admin-main pb-[calc(7rem+env(safe-area-inset-bottom))] pt-24 lg:pb-16 lg:pt-6">
+        <div className="portal-tools">
+          <InstallApp />
+          <div className="hidden flex-wrap items-center gap-3 lg:flex">
+            <ThemeButton />
+            <div className="flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/80 px-2 pr-4 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-800/80">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue/10 text-xs font-bold text-blue">{initials}</span>
+              <div className="min-w-0">
+                <p className="max-w-36 truncate text-xs font-bold text-slate-800 dark:text-white">{resolvedUser?.nombre || 'Administración'}</p>
+                <p className="text-[0.68rem] text-slate-500 dark:text-slate-400">{getRoleLabel(resolvedUser?.rol)}</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-
-      <main className="admin-main pb-[calc(7rem+env(safe-area-inset-bottom))] pt-24 lg:pb-16 lg:pt-12">
-        <div className="mb-4 flex justify-end"><InstallApp /></div>
         <div className="admin-content animate-fade-in">{children}</div>
       </main>
 
