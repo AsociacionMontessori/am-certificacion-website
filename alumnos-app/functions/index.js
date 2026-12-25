@@ -7,7 +7,7 @@
  * 2. npm install -g firebase-tools
  * 3. firebase login
  * 4. firebase init functions
- * 5. npm install --prefix functions nodemailer
+ * 5. npm ci --prefix functions
  * 6. firebase deploy --only functions
  */
 
