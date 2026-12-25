@@ -69,57 +69,35 @@ service cloud.firestore {
     // PERMITE que un usuario autenticado lea su propio documento de directivo
     match /directivos/{directivoId} {
       // Lectura: su propio documento o por administradores
-      allow read: if (request.auth != null && request.auth.uid == directivoId) || isAdmin();
-      // Creación: el propio directivo (cuando se registra) o un administrador
-      allow create: if request.auth != null && (request.auth.uid == directivoId || isAdmin());
-      // Actualización y eliminación solo por administradores
-      allow update, delete: if isAdmin();
+      allow get: if (request.auth != null && request.auth.uid == directivoId) || isAdmin();
+      allow list, create, update, delete: if isAdmin();
     }
 
     // Colección: catedraticos
     // Permite que un usuario autenticado lea su propio documento de catedrático
     match /catedraticos/{catedraticoId} {
       // Lectura: su propio documento o por administradores
-      allow read: if (request.auth != null && request.auth.uid == catedraticoId) || isAdmin();
-      // Creación: el propio catedrático (cuando se registra) o un administrador
-      allow create: if request.auth != null && (request.auth.uid == catedraticoId || isAdmin());
-      // Actualización y eliminación solo por administradores
-      allow update, delete: if isAdmin();
+      allow get: if (request.auth != null && request.auth.uid == catedraticoId) || isAdmin();
+      allow list, create, update, delete: if isAdmin();
     }
     
     // Colección: grupos
     // PERMITE que un usuario autenticado lea su propio documento de grupos
     match /grupos/{grupoId} {
       // Lectura: su propio documento o por administradores (para gestión)
-      allow read: if (request.auth != null && request.auth.uid == grupoId) || isAdmin();
-      // Creación: el propio usuario de grupos (cuando se registra) o un administrador
-      allow create: if request.auth != null && (request.auth.uid == grupoId || isAdmin());
-      // Actualización y eliminación solo por administradores (para asignar alumnos, etc.)
-      allow update, delete: if isAdmin();
+      allow get: if (request.auth != null && request.auth.uid == grupoId) || isAdmin();
+      allow list, create, update, delete: if isAdmin();
     }
     
     // Colección: alumnos
     match /alumnos/{alumnoId} {
-      // El alumno puede leer/editar su propio documento
-      // Admin puede leer y escribir, directivo puede leer todos, grupos solo los asignados
-      // También permitir acceso público si tiene certificado válido (folio + código)
-      allow read: if isOwnAlumno(alumnoId) 
-                   || canReadAdmin() 
-                   || canReadAlumno(alumnoId)
-                   || (request.auth == null && 
-                       resource.data.folioCertificado != null && 
-                       resource.data.codigoVerificacion != null &&
-                       resource.data.estado != 'Inactivo');
-      
-      allow write: if isOwnAlumno(alumnoId) || isAdmin();
-      
-      // F-01 cerrado el 2026-05-25.
-      // La verificación pública de certificados se movió a la Cloud Function
-      // `verificarCertificadoPublico` (Admin SDK, rate-limited, timingSafeEqual).
-      // Aquí solo admins/directivos/catedráticos pueden listar el padrón.
-      // El `read` rule arriba sigue permitiendo `get` anónimo por id si el
-      // alumno tiene folioCertificado + codigoVerificacion (ej. PublicProfile).
-      allow list: if canReadAdmin();
+      // Las ligas de documentos admiten consulta individual, no listados.
+      allow get: if isOwnAlumno(alumnoId) || canReadAlumno(alumnoId)
+                  || (request.auth == null && hasValidCertificate(alumnoId));
+      allow list: if canReadAdmin() || (isGrupos() && canReadAlumno(alumnoId));
+      // Los cambios en expedientes se hacen por administración o por el
+      // servicio de expedientes, no desde el navegador del alumno.
+      allow create, update, delete: if isAdmin();
     }
     
     // Colección: materias
@@ -162,7 +140,13 @@ service cloud.firestore {
     // Colección: inscripciones
     match /inscripciones/{inscripcionId} {
       // Cualquiera autenticado puede crear una inscripción
-      allow create: if request.auth != null;
+      // Una solicitud puede contener un correo de Classroom, nunca la clave.
+      allow create: if request.auth != null
+                    && !request.resource.data.keys().hasAny(['password', 'passwordClassroom', 'passwordTemporal'])
+                    && (isAdmin() || (request.resource.data.estadoInscripcion == 'Pendiente'
+                        && request.resource.data.keys().hasOnly(['nombre', 'email', 'telefono', 'nivel',
+                              'fechaIngreso', 'fechaEgresoEstimada', 'mailClassroom',
+                              'estadoInscripcion', 'fechaInscripcion'])));
       // Admin y directivo pueden leer todas las inscripciones
       // Solo admin puede actualizar
       allow read: if canReadAdmin() || 
@@ -192,7 +176,8 @@ service cloud.firestore {
                       request.resource.data.estado == 'Pendiente';
       // El alumno puede actualizar sus pagos pendientes (comprobante, ids Stripe)
       // No puede cambiar estado a Validado (solo webhook/admin)
-      allow update: if isOwnAlumno(resource.data.alumnoId) && 
+      allow update: if isOwnAlumno(resource.data.alumnoId) &&
+                      request.resource.data.alumnoId == resource.data.alumnoId &&
                       resource.data.estado == 'Pendiente' &&
                       request.resource.data.estado == 'Pendiente';
       // Solo admin puede validar/rechazar pagos y crear/actualizar pagos validados
