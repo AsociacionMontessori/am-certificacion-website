@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next"
 
 import Layout from "../components/layout"
 import Seo from "../components/seo"
-import Nav from "../components/nav"
 import PublicationsTabs from "../components/publications/PublicationsTabs"
 import { roxanaBooks } from "../data/roxanaBooks"
 import { getT } from "../i18n"
@@ -17,7 +16,6 @@ const PublicacionesPage = ({ data }) => {
   return (
     <Layout>
       <section className="publications-hero w-full overflow-x-hidden bg-cover bg-center">
-        <Nav textColor="text-white" />
         <div className="mx-auto max-w-6xl px-6 pb-10 pt-6 text-white lg:px-12 lg:pb-14">
           <p className="text-xs font-semibold uppercase tracking-wide text-yellow">
             {t("hero.eyebrow")}

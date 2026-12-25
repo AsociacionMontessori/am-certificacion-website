@@ -198,19 +198,19 @@
       "cardTitle": "Taller I y II",
       "cardSubtitle": "Certificación internacional",
       "duration": "20 meses",
-      "priceNote": "Inscripción $4,900 (1 vez) + colegiatura mensual"
+      "priceNote": "Inscripción ${{inscripcion}} {{coin}} (1 vez) + colegiatura mensual"
     },
     "casa": {
       "cardTitle": "Casa de Niños",
       "cardSubtitle": "Certificación internacional",
       "duration": "17 meses",
-      "priceNote": "Inscripción $4,900 (1 vez) + colegiatura mensual"
+      "priceNote": "Inscripción ${{inscripcion}} {{coin}} (1 vez) + colegiatura mensual"
     },
     "nido": {
       "cardTitle": "Nido y Comunidad Infantil",
       "cardSubtitle": "Certificación internacional",
       "duration": "16 meses",
-      "priceNote": "Inscripción $4,900 (1 vez) + colegiatura mensual"
+      "priceNote": "Inscripción ${{inscripcion}} {{coin}} (1 vez) + colegiatura mensual"
     }
   },
   "profesores": {
@@ -314,7 +314,7 @@
       "Asistir por lo menos al 80 % de clases",
       "Realizar por lo menos una práctica virtual (conferencia o proyecto)"
     ],
-    "cta": "Conocer Más",
+    "cta": "Solicitar una beca",
     "comite": "Todas las solicitudes son revisadas y evaluadas por el comité académico",
     "disponibilidad": "Sujetas a disponibilidad",
     "imagenAlt": "imagen becas"

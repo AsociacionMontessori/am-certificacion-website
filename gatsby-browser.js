@@ -1,6 +1,5 @@
 import "./src/styles/global.css"
 import wrapPage from "./src/i18n/wrap-page"
-import { maybeRedirectToBrowserLanguage } from "./src/i18n/browser-language"
 
 const { initializeAnalyticsConsent } = require("./src/utils/analyticsConsent")
 const {
@@ -20,7 +19,6 @@ export const onClientEntry = () => {
     process.env.GATSBY_EDITORIAL_UMAMI_SITE
   )
   initializeAnalyticsConsent()
-  maybeRedirectToBrowserLanguage()
 }
 
 export const onRouteUpdate = ({ location }) => {

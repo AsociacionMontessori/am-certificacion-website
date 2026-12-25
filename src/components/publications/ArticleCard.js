@@ -4,6 +4,34 @@ import { useLocalization } from "../../i18n"
 
 const { trackEvent } = require("../../utils/analytics")
 
+function ArticleImage({ post }) {
+  const img = React.useRef(null)
+  const [failed, setFailed] = React.useState(false)
+
+  React.useEffect(() => {
+    // The request may already have failed before Gatsby attached onError.
+    if (img.current?.complete && !img.current.naturalWidth) setFailed(true)
+  }, [])
+
+  return (
+    <img
+      ref={img}
+      src={failed ? "/backgrounds/publicaciones-mobile.webp" : post.imageCardUrl || post.imageUrl}
+      srcSet={failed ? undefined : post.imageSrcSet || undefined}
+      sizes="(min-width: 1280px) 368px, (min-width: 768px) calc((100vw - 68px) / 2), calc(100vw - 34px)"
+      alt={failed ? "" : post.imageAlt}
+      aria-hidden={failed || undefined}
+      width={post.imageWidth || 1200}
+      height={post.imageHeight || 630}
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className="h-full w-full object-cover"
+    />
+  )
+}
+
 const ArticleCard = ({ post }) => {
   const { t } = useTranslation("publicaciones")
   const { language } = useLocalization()
@@ -18,17 +46,7 @@ const ArticleCard = ({ post }) => {
     <article className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-lg border border-blue/15 bg-white shadow-md">
       {post.imageUrl ? (
         <div className="aspect-[16/9] overflow-hidden bg-blue/5">
-          <img
-            src={post.imageCardUrl || post.imageUrl}
-            srcSet={post.imageSrcSet || undefined}
-            sizes="(min-width: 1280px) 368px, (min-width: 768px) calc((100vw - 68px) / 2), calc(100vw - 34px)"
-            alt={post.imageAlt}
-            width={post.imageWidth || 1200}
-            height={post.imageHeight || 630}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
+          <ArticleImage key={post.imageCardUrl || post.imageUrl} post={post} />
         </div>
       ) : null}
       <div className="flex min-w-0 flex-col p-5">
@@ -36,7 +54,7 @@ const ArticleCard = ({ post }) => {
           {date} · {post.author}
         </p>
         {language !== "es" ? (
-          <p className="mt-2 text-xs font-semibold text-green">
+          <p className="mt-2 text-xs font-semibold text-emerald-900">
             {t("articles.spanishLabel")}
           </p>
         ) : null}

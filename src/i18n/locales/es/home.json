@@ -7,7 +7,7 @@
     "imagenAlt": "Formación Montessori en línea",
     "eyebrow": "Certificación internacional • Guía Montessori",
     "titulo": "Conviértete en Guía Montessori <enLinea>100% en línea</enLinea>",
-    "descripcion": "Diplomados con certificación Montessori internacional emitida por la AMMAC, a tu ritmo y con acompañamiento de especialistas, para estudiar en línea desde cualquier país. Inscríbete hoy y aparta tu lugar en el próximo ciclo.",
+    "descripcion": "Estudia a tu ritmo desde cualquier país, con asesoría de especialistas y certificación internacional de la Asociación Montessori de México (AMMAC).",
     "quienesSomos": "Somos la Asociación Montessori de México, una institución mexicana con proyección internacional: formamos Guías Montessori en línea para estudiantes de todo el mundo.",
     "badges": [
       "Certificación internacional",
@@ -17,7 +17,7 @@
       "Estándar CONOCER (SEP)"
     ],
     "ctaInscribete": "Inscríbete ahora",
-    "verProgramas": "Ver todos los programas y precios →"
+    "verProgramas": "Ver programas y precios"
   },
   "whatsapp": {
     "mensajeDudas": "Hola, estoy revisando los diplomados Montessori en línea y tengo algunas dudas antes de inscribirme. ¿Me pueden orientar?",
@@ -94,7 +94,7 @@
       "eyebrow": "Grandes Lecciones",
       "titulo": "Educación Cósmica",
       "subtitulo": "Diplomado · Grandes Lecciones Montessori",
-      "notaPrecio": "Programa $2,800 + inscripción $4,900 (solo la primera vez)",
+      "notaPrecio": "Programa ${{precio}} {{coin}} + inscripción ${{inscripcion}} {{coin}} (solo la primera vez)",
       "duracion": "5 meses"
     },
     "neuro": {
@@ -102,7 +102,7 @@
       "eyebrow": "Cerebro y aprendizaje",
       "titulo": "Neuroeducación",
       "subtitulo": "3 meses • A tu ritmo • 100% en línea",
-      "notaPrecio": "Promoción: $4,500 todo incluido (programa + inscripción)",
+      "notaPrecio": "Promoción: ${{precio}} {{coin}} todo incluido (programa + inscripción)",
       "duracion": "3 meses"
     },
     "taller": {
@@ -110,7 +110,7 @@
       "eyebrow": "6 a 12 años",
       "titulo": "Taller I y II",
       "subtitulo": "Certificación internacional",
-      "notaPrecio": "Inscripción $4,900 (1 vez) + colegiatura mensual",
+      "notaPrecio": "Inscripción ${{inscripcion}} {{coin}} (1 vez) + colegiatura mensual",
       "duracion": "20 meses"
     },
     "casa": {
@@ -118,7 +118,7 @@
       "eyebrow": "3 a 6 años",
       "titulo": "Casa de Niños",
       "subtitulo": "Certificación internacional",
-      "notaPrecio": "Inscripción $4,900 (1 vez) + colegiatura mensual",
+      "notaPrecio": "Inscripción ${{inscripcion}} {{coin}} (1 vez) + colegiatura mensual",
       "duracion": "17 meses"
     },
     "nido": {
@@ -126,7 +126,7 @@
       "eyebrow": "0 a 3 años",
       "titulo": "Nido y Comunidad Infantil",
       "subtitulo": "Certificación internacional",
-      "notaPrecio": "Inscripción $4,900 (1 vez) + colegiatura mensual",
+      "notaPrecio": "Inscripción ${{inscripcion}} {{coin}} (1 vez) + colegiatura mensual",
       "duracion": "16 meses"
     }
   },
@@ -183,7 +183,7 @@
     "altOscuro": "map in dark"
   },
   "certificacionInternacional": {
-    "encabezado": "Todas nuestros diplomados cuentan con: ",
+    "encabezado": "Todos nuestros diplomados cuentan con: ",
     "titulo": "Certificación Internacional",
     "reconocimiento": "Las certificaciones Montessori cuentan con un gran reconocimiento en todo el mundo"
   },

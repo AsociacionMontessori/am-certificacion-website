@@ -34,8 +34,16 @@ const DiplomadoCountdown = ({ variant = "dark" }) => {
       }
     }
     update()
-    const id = setInterval(update, 1000)
-    return () => clearInterval(id)
+    // The smallest displayed unit is an hour. Refresh on return to a hidden tab.
+    const refresh = () => {
+      if (!document.hidden) update()
+    }
+    const id = setInterval(refresh, 60000)
+    document.addEventListener("visibilitychange", refresh)
+    return () => {
+      clearInterval(id)
+      document.removeEventListener("visibilitychange", refresh)
+    }
   }, [])
 
   const enrollmentCalendar = (

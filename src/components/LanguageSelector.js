@@ -2,7 +2,7 @@ import React from "react"
 import { Link } from "gatsby"
 import { useTranslation } from "react-i18next"
 import { useLocalization } from "../i18n"
-import { LANGUAGES, LANGUAGE_CODES } from "../i18n/config"
+import { LANGUAGES, LANGUAGE_CODES, isLocalizedPath } from "../i18n/config"
 import { storeLanguageChoice } from "../i18n/browser-language"
 
 /*
@@ -89,44 +89,37 @@ const FLAGS = {
  * Lleva a la misma página en el otro idioma y guarda la elección explícita:
  * a partir de ahí no se vuelve a auto-redirigir por idioma del navegador.
  */
-export default function LanguageSelector({
-  textColor = "text-black",
-  className = "",
-}) {
+export default function LanguageSelector() {
   const { t } = useTranslation()
   const { language, originalPath, localizedPath } = useLocalization()
+  const [suffix, setSuffix] = React.useState("")
+
+  React.useEffect(() => {
+    // Only carry the public course selection, never order IDs or private links.
+    const programs = new URLSearchParams(window.location.search).getAll("programa")
+    const known = ["neuro", "cosmica", "taller", "casa", "nido"]
+    setSuffix(originalPath.startsWith("/inscripcion/") && programs.length === 1 && known.includes(programs[0])
+      ? "?programa=" + programs[0] : "")
+  }, [originalPath])
 
   return (
-    <nav
-      aria-label={t("languageSelector.ariaLabel")}
-      className={`flex items-center gap-2 ${className}`}
-    >
+    <nav aria-label={t("languageSelector.ariaLabel")} className="ammac-languages">
       {LANGUAGE_CODES.map(code => {
         const lang = LANGUAGES[code]
         const Flag = FLAGS[code]
-        const isCurrent = code === language
         return (
           <Link
             key={code}
-            to={localizedPath(originalPath, code)}
+            to={localizedPath(isLocalizedPath(originalPath) ? originalPath : "/", code) + suffix}
             lang={lang.htmlLang}
             hrefLang={lang.htmlLang}
             title={lang.name}
-            aria-label={`${lang.label} - ${lang.name}`}
-            aria-current={isCurrent ? "true" : undefined}
+            aria-label={lang.label + " - " + lang.name}
+            aria-current={code === language ? "true" : undefined}
             onClick={() => storeLanguageChoice(code)}
-            className={`inline-flex h-8 items-center gap-1 rounded-full border px-1.5 shadow-md transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 ${
-              isCurrent
-                ? "border-blue bg-white text-blue ring-2 ring-blue ring-offset-1 scale-105"
-                : "border-white/60 bg-white/80 text-slate-700 opacity-85 hover:bg-white hover:text-blue hover:opacity-100 hover:scale-105"
-            }`}
           >
-            <span className="h-3.5 w-3.5 flex-shrink-0 rounded-full overflow-hidden ring-1 ring-black/10">
-              <Flag />
-            </span>
-            <span className="text-[0.68rem] font-bold leading-none tracking-normal">
-              {lang.label}
-            </span>
+            <span className="ammac-flag"><Flag /></span>
+            {lang.label}
           </Link>
         )
       })}

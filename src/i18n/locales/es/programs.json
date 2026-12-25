@@ -15,6 +15,7 @@
     "requirementsTitle": "Requisitos e inscripción",
     "requirements": "No hay requisito de nivel educativo para cursar. Algunas escuelas establecen requisitos propios para estar frente a grupo; consulta las condiciones de cada institución.",
     "details": "Ver programa",
+    "perMonth": "al mes",
     "detailsFor": "Ver programa: {{program}}",
     "checkout": "Inscribirme en línea",
     "checkoutFor": "Inscribirme en línea: {{program}}",

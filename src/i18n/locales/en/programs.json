@@ -15,6 +15,7 @@
     "requirementsTitle": "Requirements and enrollment",
     "requirements": "There is no educational-level requirement to take the program. Some schools set their own requirements for classroom positions; check each institution's conditions.",
     "details": "View program",
+    "perMonth": "per month",
     "detailsFor": "View program: {{program}}",
     "checkout": "Enroll online",
     "checkoutFor": "Enroll online: {{program}}",

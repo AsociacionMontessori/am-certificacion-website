@@ -3,8 +3,11 @@ const he = require("he")
 const { sha256 } = require("@noble/hashes/sha256")
 const { bytesToHex, utf8ToBytes } = require("@noble/hashes/utils")
 
-const WORDPRESS_ORIGIN = "https://montessorimexico.org"
-const WORDPRESS_POSTS_ENDPOINT = `${WORDPRESS_ORIGIN}/wp-json/wp/v2/posts`
+const {
+  WORDPRESS_ORIGIN,
+  WORDPRESS_POSTS_ENDPOINT,
+  fetchWordPressRows,
+} = require("./wordpressRequest")
 
 const buildSourceContentId = slug =>
   `post_${bytesToHex(sha256(utf8ToBytes(slug))).slice(0, 16)}`
@@ -143,33 +146,9 @@ const normalizeWordPressPosts = rows =>
     .map(normalizeWordPressPost)
     .filter(Boolean)
 
-const fetchRecentWordPressPosts = async ({
-  fetchImpl = fetch,
-  limit = 12,
-  timeoutMs = 8000,
-} = {}) => {
-  const count = Math.max(1, Math.min(Number(limit) || 12, 12))
-  const url = new URL(WORDPRESS_POSTS_ENDPOINT)
-  url.searchParams.set("status", "publish")
-  url.searchParams.set("orderby", "date")
-  url.searchParams.set("order", "desc")
-  url.searchParams.set("per_page", String(count))
-  url.searchParams.set("_embed", "author,wp:featuredmedia")
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
-
-  try {
-    const response = await fetchImpl(url, {
-      headers: { accept: "application/json" },
-      signal: controller.signal,
-    })
-    if (!response.ok) {
-      throw new Error(`WordPress returned HTTP ${response.status}`)
-    }
-    return normalizeWordPressPosts(await response.json()).slice(0, count)
-  } finally {
-    clearTimeout(timer)
-  }
+const fetchRecentWordPressPosts = async options => {
+  const { rows, count } = await fetchWordPressRows(options)
+  return normalizeWordPressPosts(rows).slice(0, count)
 }
 
 module.exports = {

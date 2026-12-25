@@ -131,12 +131,12 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `kalpilli`,
-        short_name: `starter`,
+        name: "Certificación Montessori · AMMAC",
+        short_name: "AMMAC",
         start_url: `/`,
-        background_color: `#663399`,
+        background_color: "#ffffff",
         display: `minimal-ui`,
-        icon: `src/images/lasc.png`,
+        icon: `alumnos-app/public/icons/icon-512.png`,
       },
     },
     {

@@ -39,6 +39,9 @@ const getPublicStripeCheckoutUrl = value => {
 export async function createPublicCheckoutSession(payload) {
   const response = await fetch(getCheckoutApiUrl(), {
     method: "POST",
+    cache: "no-store",
+    referrerPolicy: "no-referrer",
+    redirect: "error",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   })
@@ -69,6 +72,9 @@ function getFileNameFromDisposition(disposition) {
 export async function downloadDigitalBookFile(payload) {
   const response = await fetch(getDigitalDownloadApiUrl(), {
     method: "POST",
+    cache: "no-store",
+    referrerPolicy: "no-referrer",
+    redirect: "error",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   })

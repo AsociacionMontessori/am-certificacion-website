@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react"
+import React from "react"
 import { Link } from "gatsby"
 
 import Card from "./cards/card"
 import CardInscription from "./cards/inscriptionCard"
 import CardCertification from "./cards/cardCertification"
-import axios from "axios"
+import ReferenceCurrency, { useReferenceCurrency } from "./ReferenceCurrency"
 import ProgramCheckoutLink from "./checkout/ProgramCheckoutLink"
 import { useTranslation, Trans } from "react-i18next"
 import { useLocalization } from "../i18n"
@@ -17,58 +17,9 @@ import { getProgramLandingRoute } from "../data/programLandingRoutes"
 const CertificationPrice = () => {
   const { t } = useTranslation(["diplomados", "programs"])
   const { localizedPath } = useLocalization()
-  const [state, setState] = useState({
-    ip: "",
-    countryName: "",
-    countryCode: "",
-    city: "",
-  })
-
-  const isMexico = state => {
-    const { countryCode, countryName } = state
-    if (
-      countryCode === "MX" ||
-      countryName === "Mexico" ||
-      countryName === "México"
-    )
-      return true
-    if (!countryCode && !countryName) return true
-    return false
-  }
-
-  const getLocalizedPrice = (state, priceData) => {
-    const useMxn = isMexico(state)
-    const coin = useMxn ? "MXN" : "USD"
-    const priceToShow = useMxn ? priceData.priceMx : priceData.priceUsd
-    return { coin, priceToShow }
-  }
-
-  const getGeoInfo = () => {
-    axios
-      .get("https://ipapi.co/json/")
-      .then(response => {
-        const data = response.data
-        setState(prevState => ({
-          ...prevState,
-          ip: data.ip,
-          countryName: data.country_name || "",
-          countryCode: (data.country_code || "").toUpperCase(),
-          city: data.city,
-        }))
-      })
-      .catch(() => {
-        setState(prevState => ({
-          ...prevState,
-          countryCode: "MX",
-          countryName: "Mexico",
-        }))
-      })
-  }
-
-  useEffect(() => {
-    getGeoInfo()
-  }, [])
-
+  const { coin, choose, useMxn } = useReferenceCurrency()
+  const priceFor = item => useMxn ? item.priceMx : item.priceUsd
+  const enrollment = PROGRAMAS_OFERTA.find(p => p.id === "inscripcion")
   const guias = PROGRAMAS_OFERTA.filter(p => p.tipo === "guia")
   const neuro = PROGRAMAS_OFERTA.find(p => p.id === "neuro")
   const cosmica = PROGRAMAS_OFERTA.find(p => p.id === "cosmica")
@@ -85,9 +36,7 @@ const CertificationPrice = () => {
     footer: t("precios.certificado.footer"),
   }
 
-  const montoInscripcion = t("programas.inscripcion.textoMonto", {
-    defaultValue: INSCRIPCION_MARKETING_COPY.textoMonto,
-  })
+  const montoInscripcion = "$" + priceFor(enrollment) + " " + coin
 
   const allCards = [
     ...guias.map(p => ({
@@ -101,7 +50,7 @@ const CertificationPrice = () => {
       priceUsd: p.priceUsd,
       text: t("precios.colegiaturaMensual"),
       duration: t(`programas.${p.id}.duration`, { defaultValue: p.duration }),
-      footnote: t(`programas.${p.id}.priceNote`, { defaultValue: p.priceNote }),
+      footnote: t(`programas.${p.id}.priceNote`, { defaultValue: p.priceNote, coin, inscripcion: priceFor(enrollment) }),
     })),
     {
       cardType: "certification",
@@ -149,9 +98,9 @@ const CertificationPrice = () => {
     subtitle: t("programas.inscripcion.subtitulo", {
       defaultValue: INSCRIPCION_MARKETING_COPY.subtitulo,
     }),
-    priceMx: PROGRAMAS_OFERTA.find(p => p.id === "inscripcion").priceMx,
-    priceUsd: PROGRAMAS_OFERTA.find(p => p.id === "inscripcion").priceUsd,
-    text: montoInscripcion,
+    priceMx: enrollment.priceMx,
+    priceUsd: enrollment.priceUsd,
+    text: t("programas.inscripcion.textoMonto", { defaultValue: INSCRIPCION_MARKETING_COPY.textoMonto }),
     badge: t("programas.inscripcion.beneficio", {
       defaultValue: INSCRIPCION_MARKETING_COPY.beneficio,
     }),
@@ -161,7 +110,7 @@ const CertificationPrice = () => {
     <>
       <section
         id="certificacion_internacional"
-        className="relative py-5 z-10 bg-gradient-to-r from-blue to-green"
+        className="relative py-5 z-10 bg-gradient-to-r from-[#005a72] to-[#15604e]"
       >
         <h2 className="mx-auto max-w-7xl px-6 pb-10 pt-10 lg:px-12 xl:px-6 2xl:px-0">
           <span className="text-white text-2xl md:text-6xl font-bold">
@@ -172,6 +121,9 @@ const CertificationPrice = () => {
           id="prices"
           className="relative z-10 mb-10 px-4 sm:mx-auto max-w-7xl sm:px-6 lg:px-12 xl:px-6 2xl:px-0 mt-6 lg:mt-8"
         >
+          <div className="mb-6">
+            <ReferenceCurrency coin={coin} choose={choose} />
+          </div>
           <div className="flex flex-col-reverse gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-8 xl:gap-x-10 lg:items-start">
             <div className="min-w-0 space-y-8 lg:col-start-1">
               <div className="bg-white rounded-3xl px-6 py-8 sm:px-8 max-w-3xl">
@@ -192,7 +144,7 @@ const CertificationPrice = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 gap-y-10 justify-items-center">
                 {allCards.map(item => {
-                  const { coin, priceToShow } = getLocalizedPrice(state, item)
+                  const priceToShow = priceFor(item)
                   const wrapperClass = "w-full flex justify-center"
                   const cardKey = item.programaId || item.title
                   const detailRoute = item.programaId
@@ -210,11 +162,7 @@ const CertificationPrice = () => {
                       <div className={wrapperClass} key={cardKey}>
                         <div className="flex w-full max-w-[14rem] flex-col items-center gap-3">
                           {detailPath ? (
-                            <Link
-                              to={detailPath}
-                              aria-label={detailLabel}
-                              className="group block rounded-3xl transition duration-150 ease-in-out hover:scale-[1.02] hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-                            >
+                            <div className="group relative rounded-3xl transition duration-150 ease-in-out hover:scale-[1.02] hover:shadow-xl">
                               <CardCertification
                                 title={item.title}
                                 subtitle={item.subtitle}
@@ -225,10 +173,13 @@ const CertificationPrice = () => {
                                 footer={item.footer}
                                 paymentNote={item.paymentNote}
                               />
-                              <span className="mt-2 block text-center text-sm font-bold text-white underline decoration-white/50 underline-offset-4 group-hover:decoration-white">
-                                {t("programs:common.details")} →
-                              </span>
-                            </Link>
+                              <Link
+                                to={detailPath}
+                                className="mt-2 block text-center text-sm font-bold text-white underline decoration-white/50 underline-offset-4 after:absolute after:inset-0 after:rounded-3xl group-hover:decoration-white focus-visible:after:ring-2 focus-visible:after:ring-yellow"
+                              >
+                                {detailLabel} <span aria-hidden="true">→</span>
+                              </Link>
+                            </div>
                           ) : (
                             <CardCertification
                               title={item.title}
@@ -257,11 +208,7 @@ const CertificationPrice = () => {
                   return (
                     <div className={wrapperClass} key={cardKey}>
                       <div className="flex w-full max-w-[14rem] flex-col items-center gap-3">
-                        <Link
-                          to={detailPath}
-                          aria-label={detailLabel}
-                          className="group block rounded-3xl transition duration-150 ease-in-out hover:scale-[1.02] hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-                        >
+                        <div className="group relative rounded-3xl transition duration-150 ease-in-out hover:scale-[1.02] hover:shadow-xl">
                           <Card
                             title={item.title}
                             subtitle={item.subtitle}
@@ -270,10 +217,13 @@ const CertificationPrice = () => {
                             text={item.text}
                             time={item.duration}
                           />
-                          <span className="mt-2 block text-center text-sm font-bold text-white underline decoration-white/50 underline-offset-4 group-hover:decoration-white">
-                            {t("programs:common.details")} →
-                          </span>
-                        </Link>
+                          <Link
+                            to={detailPath}
+                            className="mt-2 block text-center text-sm font-bold text-white underline decoration-white/50 underline-offset-4 after:absolute after:inset-0 after:rounded-3xl group-hover:decoration-white focus-visible:after:ring-2 focus-visible:after:ring-yellow"
+                          >
+                            {detailLabel} <span aria-hidden="true">→</span>
+                          </Link>
+                        </div>
                         <ProgramCheckoutLink
                           programaId={item.programaId}
                           title={item.title}
@@ -309,10 +259,7 @@ const CertificationPrice = () => {
             <div className="flex justify-center lg:col-start-2 lg:row-start-1 lg:justify-end lg:sticky lg:top-24 z-20 shrink-0">
               <div className="w-full max-w-sm shadow-2xl rounded-3xl ring-2 ring-white/50 lg:w-72 xl:w-80">
                 {(() => {
-                  const { coin, priceToShow } = getLocalizedPrice(
-                    state,
-                    inscripcion
-                  )
+                  const priceToShow = priceFor(inscripcion)
                   return (
                     <CardInscription
                       title={inscripcion.title}

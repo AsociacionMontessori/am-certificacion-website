@@ -4,7 +4,6 @@ import { Trans, useTranslation } from "react-i18next"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 import img1 from '../images/rox.jpg'
-import Nav from "../components/nav"
 import RoxanaBooksSection from "../components/RoxanaBooksSection"
 import { StaticImage } from "gatsby-plugin-image"
 import { getT } from "../i18n"
@@ -22,8 +21,7 @@ const Roxana = () => {
 
     return (
         <Layout>
-            <Nav textColor="dark:text-white text-black" />
-            <main className="py-10 lg:py-40 bg-gradient-to-r from-blue via-purple to-green pt-5 w-full  overflow-x-hidden">
+            <div className="py-10 lg:py-40 bg-gradient-to-r from-blue via-purple to-green pt-5 w-full  overflow-x-hidden">
                 <section className="bg-gradient-to-r from-blue via-purple to-green">
                     <div className="container px-6 lg:pb-12 pb-6 mx-auto">
                         <h1 className="tpx-6 mt-2 text-2xl font-bold md:text-4xl dark:text-white text-center">
@@ -83,7 +81,7 @@ const Roxana = () => {
                     </div>
                 </section>
                 <RoxanaBooksSection />
-            </main>
+            </div>
         </Layout>
     )
 }

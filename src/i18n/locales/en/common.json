@@ -1,5 +1,10 @@
 {
+  "currency": { "reference": "Reference prices" },
   "nav": {
+    "alumnos": "Students",
+    "cerrarMenu": "Close menu",
+    "saltar": "Skip to content",
+    "principal": "Main navigation",
     "diplomados": "DIPLOMA COURSES",
     "publicaciones": "PUBLICATIONS",
     "escuelaParaNinos": "KALPILLI MONTESSORI SCHOOL",

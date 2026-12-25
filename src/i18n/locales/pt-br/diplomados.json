@@ -198,19 +198,19 @@
       "cardTitle": "Fundamental I e II",
       "cardSubtitle": "Certificação internacional",
       "duration": "20 meses",
-      "priceNote": "Taxa de inscrição de $4,900 (1 vez) + mensalidade"
+      "priceNote": "Taxa de inscrição de ${{inscripcion}} {{coin}} (1 vez) + mensalidade"
     },
     "casa": {
       "cardTitle": "Casa das Crianças",
       "cardSubtitle": "Certificação internacional",
       "duration": "17 meses",
-      "priceNote": "Taxa de inscrição de $4,900 (1 vez) + mensalidade"
+      "priceNote": "Taxa de inscrição de ${{inscripcion}} {{coin}} (1 vez) + mensalidade"
     },
     "nido": {
       "cardTitle": "Nido e Comunidade Infantil",
       "cardSubtitle": "Certificação internacional",
       "duration": "16 meses",
-      "priceNote": "Taxa de inscrição de $4,900 (1 vez) + mensalidade"
+      "priceNote": "Taxa de inscrição de ${{inscripcion}} {{coin}} (1 vez) + mensalidade"
     }
   },
   "profesores": {
@@ -314,7 +314,7 @@
       "Participar de pelo menos 80% das aulas",
       "Realizar pelo menos uma prática virtual (palestra ou projeto)"
     ],
-    "cta": "Saiba Mais",
+    "cta": "Solicitar uma bolsa",
     "comite": "Todas as solicitações são analisadas e avaliadas pelo comitê acadêmico",
     "disponibilidad": "Sujeitas a disponibilidade",
     "imagenAlt": "imagem de bolsas de estudo"

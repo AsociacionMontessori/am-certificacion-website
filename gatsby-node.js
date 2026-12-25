@@ -99,7 +99,12 @@ exports.onCreatePage = ({ page, actions }) => {
   })
 }
 
+exports.onCreateWebpackConfig = ({ stage, actions }) => {
+  if (stage === "build-javascript") actions.setWebpackConfig({ devtool: false })
+}
+
 exports.onPostBuild = ({ reporter }) => {
+  const { addScriptPolicy } = require("./scripts/gatsby-script-policy")
   const publicDir = path.join(process.cwd(), "public")
   let sanitizedFiles = 0
 
@@ -112,18 +117,19 @@ exports.onPostBuild = ({ reporter }) => {
       }
       if (!entry.isFile() || !entry.name.endsWith(".html")) return
 
-      const contents = fs.readFileSync(entryPath)
-      if (!contents.includes(0)) return
-
-      fs.writeFileSync(
-        entryPath,
-        contents.filter(byte => byte !== 0)
-      )
-      sanitizedFiles += 1
+      const contents = fs.readFileSync(entryPath, "utf8")
+      const clean = contents.replace(/\0/g, "")
+      if (clean !== contents) sanitizedFiles += 1
+      const output = addScriptPolicy(clean, path.relative(publicDir, entryPath))
+      if (output !== contents) fs.writeFileSync(entryPath, output)
     })
   }
 
   sanitizeDirectory(publicDir)
+
+  const { directoryView } = require("./src/utils/directoryView")
+  const directory = JSON.parse(fs.readFileSync(path.join(publicDir, "schools.json"), "utf8"))
+  fs.writeFileSync(path.join(publicDir, "schools-directory.json"), JSON.stringify(directoryView(directory)))
   if (sanitizedFiles > 0) {
     reporter.info(
       `Removed NUL bytes from ${sanitizedFiles} generated HTML files`

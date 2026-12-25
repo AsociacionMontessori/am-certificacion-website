@@ -1,4 +1,4 @@
-import { neuroCheckout } from "../../data/programasOferta"
+import { useNeuroCheckout } from "../../hooks/useNeuroCheckout"
 import * as React from "react"
 import { Link } from "gatsby"
 import { useTranslation } from "react-i18next"
@@ -10,7 +10,7 @@ import { DATOS_BANCARIOS_INSCRIPCION } from "../../data/datosBancarios"
 import { useVisitorGeo } from "../../hooks/useVisitorGeo"
 
 const InscripcionTransferenciaPage = ({ location }) => {
-  const neuro = neuroCheckout(location.search)
+  const neuro = useNeuroCheckout(location.search)
   const amount = neuro ? "$" + neuro.priceMx : undefined
   const { t } = useTranslation("checkout")
   const { localizedPath } = useLocalization()
@@ -43,7 +43,7 @@ const InscripcionTransferenciaPage = ({ location }) => {
     <div className="mt-8 flex flex-col gap-3">
       <Link
         to={localizedPath("/inscripcion/completar")}
-        className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-blue"
+        className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-[#006579]"
       >
         {t("transferPage.confirmedReference")}
       </Link>

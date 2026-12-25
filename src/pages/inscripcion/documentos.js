@@ -82,7 +82,7 @@ const InscripcionDocumentosPage = () => {
             type="button"
             onClick={() => loadOrden(ordenInput)}
             disabled={loading}
-            className="min-h-[48px] w-full rounded-full font-semibold text-white bg-blue disabled:opacity-60"
+            className="min-h-[48px] w-full rounded-full font-semibold text-white bg-[#006579] disabled:opacity-60"
           >
             {loading ? t("completePage.verifyLoading") : t("common.continue")}
           </button>
@@ -113,8 +113,8 @@ const InscripcionDocumentosPage = () => {
             {t("documentsPage.receivedText")}
           </p>
           <a
-            href={context.portalUrl || PORTAL_ALUMNOS_URL}
-            className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-blue"
+            href={PORTAL_ALUMNOS_URL}
+            className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-[#006579]"
             target="_blank"
             rel="noopener noreferrer"
           >

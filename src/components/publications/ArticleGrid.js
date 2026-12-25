@@ -3,26 +3,32 @@ import { useTranslation } from "react-i18next"
 import ArticleCard from "./ArticleCard"
 
 const {
-  fetchRecentWordPressPosts,
-} = require("../../services/wordpressPosts")
+  fetchWordPressRows,
+  samePublishedRevisions,
+} = require("../../services/wordpressRequest")
 
-const ArticleGrid = ({ initialPosts = [] }) => {
+const emptyPosts = []
+const ArticleGrid = ({ initialPosts = emptyPosts }) => {
   const { t } = useTranslation("publicaciones")
   const [posts, setPosts] = React.useState(initialPosts)
 
   React.useEffect(() => {
-    let active = true
+    const controller = new AbortController()
+    const { signal } = controller
 
-    fetchRecentWordPressPosts({ limit: 12 })
-      .then(freshPosts => {
-        if (active && freshPosts.length) setPosts(freshPosts)
-      })
-      .catch(() => {})
-
-    return () => {
-      active = false
+    // Gatsby already provides the latest articles at build time. Download the
+    // HTML sanitizer only when newer revisions actually need processing.
+    const refresh = async () => {
+      const { rows, count } = await fetchWordPressRows({ limit: 12, signal })
+      if (signal.aborted || !rows.length || samePublishedRevisions(rows, initialPosts)) return
+      const { normalizeWordPressPosts } = await import("../../services/wordpressPosts")
+      if (signal.aborted) return
+      const freshPosts = normalizeWordPressPosts(rows).slice(0, count)
+      if (freshPosts.length) setPosts(freshPosts)
     }
-  }, [])
+    refresh().catch(() => { /* Keep the pre-rendered articles if the feed is offline. */ })
+    return () => controller.abort()
+  }, [initialPosts])
 
   return (
     <section id="articulos" aria-labelledby="articles-heading" className="py-8">

@@ -33,12 +33,12 @@ const BLOOM = [
 const ACCENTS = {
   blue: {
     bar: "bg-blue",
-    chip: "bg-blue/10 text-blue",
+    chip: "bg-blue/10 text-blue dark:bg-blue/25 dark:text-white",
     ring: "border-blue/20 dark:border-blue/40",
   },
   red: {
     bar: "bg-red",
-    chip: "bg-red/10 text-red",
+    chip: "bg-red/10 text-[#9b1448] dark:bg-red/25 dark:text-white",
     ring: "border-red/20 dark:border-red/40",
   },
 };
@@ -56,7 +56,7 @@ function DominioCard({ dominio, accent }) {
         >
           {dominio.code}
         </span>
-        <h3 className="text-lg sm:text-xl font-semibold text-blue dark:text-white mt-3">
+        <h3 className="text-lg sm:text-xl font-semibold text-[#005668] dark:text-white mt-3">
           {dominio.title}
         </h3>
         <p className="mt-3 text-sm sm:text-base text-black/85 dark:text-white/80 leading-relaxed">
@@ -89,7 +89,7 @@ export default function MarcoPedagogico() {
       <div className="container mx-auto w-full max-w-7xl px-6 lg:px-12">
         {/* Encabezado */}
         <div className="max-w-4xl">
-          <p className="text-blue dark:text-green text-sm uppercase tracking-wider mb-2 font-semibold">
+          <p className="text-[#005668] dark:text-green text-sm uppercase tracking-wider mb-2 font-semibold">
             {t("marco.eyebrow")}
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-red dark:text-white">
@@ -99,7 +99,7 @@ export default function MarcoPedagogico() {
             <Trans
               i18nKey="marco.intro"
               ns="home"
-              components={{ destacado: <strong className="text-blue dark:text-green" /> }}
+              components={{ destacado: <strong className="text-[#005668] dark:text-green" /> }}
             />
           </p>
         </div>
@@ -117,7 +117,7 @@ export default function MarcoPedagogico() {
 
         {/* 6 niveles de Bloom */}
         <div className="mt-16">
-          <h3 className="text-2xl sm:text-3xl font-bold text-blue dark:text-white">
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#005668] dark:text-white">
             {t("marco.bloomTitulo")}
           </h3>
           <p className="mt-2 text-base sm:text-lg text-black/70 dark:text-white/70">
@@ -132,7 +132,7 @@ export default function MarcoPedagogico() {
                 <span className="text-2xl font-bold text-red dark:text-green">
                   {i + 1}
                 </span>
-                <span className="mt-1 text-base font-semibold text-blue dark:text-white">
+                <span className="mt-1 text-base font-semibold text-[#005668] dark:text-white">
                   {b.nivel}
                 </span>
                 <span className="mt-1 text-xs sm:text-sm text-black/70 dark:text-white/70 leading-snug">
@@ -152,7 +152,7 @@ export default function MarcoPedagogico() {
                 ns="home"
                 components={{
                   fuerte: <strong className="whitespace-nowrap text-red dark:text-green" />,
-                  codigo: <span className="whitespace-nowrap font-mono font-semibold text-blue dark:text-white" />,
+                  codigo: <span className="whitespace-nowrap font-mono font-semibold text-[#005668] dark:text-white" />,
                 }}
               />
             </p>

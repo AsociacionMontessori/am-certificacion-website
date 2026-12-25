@@ -7,7 +7,7 @@
     "imagenAlt": "Formação Montessori online",
     "eyebrow": "Certificação internacional • Guia Montessori",
     "titulo": "Torne-se Guia Montessori <enLinea>100% online</enLinea>",
-    "descripcion": "Cursos de formação com certificação Montessori internacional emitida pela AMMAC, no seu ritmo e com mentoria de especialistas, para estudar online de qualquer país. Inscreva-se hoje e reserve sua vaga na próxima turma.",
+    "descripcion": "Estude no seu ritmo, de qualquer país, com orientação de especialistas e certificação internacional da Associação Montessori do México (AMMAC).",
     "quienesSomos": "Somos a Associação Montessori do México (Asociación Montessori de México A.C.) — AMMAC, instituição mexicana fundada em 1965 e com projeção internacional: formamos Guias Montessori online para estudantes do mundo todo.",
     "badges": [
       "Certificação Montessori AMMAC",
@@ -17,7 +17,7 @@
       "Padrão de competência CONOCER (SEP)"
     ],
     "ctaInscribete": "Inscreva-se agora",
-    "verProgramas": "Ver todos os programas e preços →"
+    "verProgramas": "Ver cursos e preços"
   },
   "whatsapp": {
     "mensajeDudas": "Olá! Estou conhecendo os cursos de formação Montessori online e tenho algumas dúvidas antes de me inscrever. Vocês podem me orientar?",
@@ -82,7 +82,7 @@
       "eyebrow": "Grandes Lições",
       "titulo": "Educação Cósmica",
       "subtitulo": "Curso de Formação · Grandes Lições Montessori",
-      "notaPrecio": "Programa $2,800 + inscrição $4,900 (só na primeira vez)",
+      "notaPrecio": "Programa ${{precio}} {{coin}} + inscrição ${{inscripcion}} {{coin}} (só na primeira vez)",
       "duracion": "5 meses"
     },
     "neuro": {
@@ -90,7 +90,7 @@
       "eyebrow": "Cérebro e aprendizagem",
       "titulo": "Neuroeducação",
       "subtitulo": "3 meses • No seu ritmo • 100% online",
-      "notaPrecio": "Promoção: $4,500 tudo incluído (programa + inscrição)",
+      "notaPrecio": "Promoção: ${{precio}} {{coin}} tudo incluído (programa + inscrição)",
       "duracion": "3 meses"
     },
     "taller": {
@@ -98,7 +98,7 @@
       "eyebrow": "6 a 12 anos",
       "titulo": "Fundamental I e II",
       "subtitulo": "Certificação internacional emitida pela AMMAC",
-      "notaPrecio": "Inscrição $4,900 (1 vez) + mensalidade",
+      "notaPrecio": "Inscrição ${{inscripcion}} {{coin}} (1 vez) + mensalidade",
       "duracion": "20 meses"
     },
     "casa": {
@@ -106,7 +106,7 @@
       "eyebrow": "3 a 6 anos",
       "titulo": "Casa das Crianças",
       "subtitulo": "Certificação internacional emitida pela AMMAC",
-      "notaPrecio": "Inscrição $4,900 (1 vez) + mensalidade",
+      "notaPrecio": "Inscrição ${{inscripcion}} {{coin}} (1 vez) + mensalidade",
       "duracion": "17 meses"
     },
     "nido": {
@@ -114,7 +114,7 @@
       "eyebrow": "0 a 3 anos",
       "titulo": "Nido e Comunidade Infantil",
       "subtitulo": "Certificação internacional emitida pela AMMAC",
-      "notaPrecio": "Inscrição $4,900 (1 vez) + mensalidade",
+      "notaPrecio": "Inscrição ${{inscripcion}} {{coin}} (1 vez) + mensalidade",
       "duracion": "16 meses"
     }
   },

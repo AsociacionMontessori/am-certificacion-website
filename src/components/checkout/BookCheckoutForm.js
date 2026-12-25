@@ -31,6 +31,7 @@ const BookCheckoutForm = ({ book, purchase = "physical", cancelHref, onCancel })
     // Abrimos la pestaña ya, dentro del gesto de clic, para que el navegador
     // no la bloquee tras el await. El sitio se queda en esta pestaña.
     const stripeTab = typeof window !== "undefined" ? window.open("", "_blank") : null
+    if (stripeTab) stripeTab.opener = null
     try {
       const { url } = await createPublicCheckoutSession({
         sku: selectedSku,

@@ -7,7 +7,7 @@
     "imagenAlt": "Online Montessori training",
     "eyebrow": "International certification • Montessori Guide",
     "titulo": "Become a Montessori Guide <enLinea>100% online</enLinea>",
-    "descripcion": "International Montessori diploma courses issued by AMMAC — at your own pace and with expert mentorship, so you can study online from any country. Enroll today and reserve your spot in the upcoming cohort.",
+    "descripcion": "Study at your own pace from anywhere, with expert guidance and international certification from the Montessori Association of Mexico (AMMAC).",
     "quienesSomos": "We are the Montessori Association of Mexico — AMMAC (Asociación Montessori de México A.C.) — a Mexican institution with international reach: we train Montessori Guides online for students all over the world.",
     "badges": [
       "AMMAC Montessori certification",
@@ -17,7 +17,7 @@
       "CONOCER competency standard (SEP)"
     ],
     "ctaInscribete": "Enroll now",
-    "verProgramas": "See all programs and pricing →"
+    "verProgramas": "View programs and prices"
   },
   "whatsapp": {
     "mensajeDudas": "Hi, I'm looking at your online Montessori diploma courses and have a few questions before enrolling. Could you help me?",
@@ -94,7 +94,7 @@
       "eyebrow": "Great Lessons",
       "titulo": "Cosmic Education",
       "subtitulo": "Diploma Course · The Montessori Great Lessons",
-      "notaPrecio": "Program $2,800 + $4,900 enrollment fee (first time only)",
+      "notaPrecio": "Program ${{precio}} {{coin}} + ${{inscripcion}} {{coin}} enrollment fee (first time only)",
       "duracion": "5 months"
     },
     "neuro": {
@@ -102,7 +102,7 @@
       "eyebrow": "Brain and learning",
       "titulo": "Neuroeducation",
       "subtitulo": "3 months • At your own pace • 100% online",
-      "notaPrecio": "Special offer: $4,500 all-inclusive (program + enrollment fee)",
+      "notaPrecio": "Special offer: ${{precio}} {{coin}} all-inclusive (program + enrollment fee)",
       "duracion": "3 months"
     },
     "taller": {
@@ -110,7 +110,7 @@
       "eyebrow": "Ages 6 to 12",
       "titulo": "Elementary I and II",
       "subtitulo": "International certification issued by AMMAC",
-      "notaPrecio": "$4,900 enrollment fee (one time) + monthly tuition",
+      "notaPrecio": "${{inscripcion}} {{coin}} enrollment fee (one time) + monthly tuition",
       "duracion": "20 months"
     },
     "casa": {
@@ -118,7 +118,7 @@
       "eyebrow": "Ages 3 to 6",
       "titulo": "Children's House",
       "subtitulo": "International certification issued by AMMAC",
-      "notaPrecio": "$4,900 enrollment fee (one time) + monthly tuition",
+      "notaPrecio": "${{inscripcion}} {{coin}} enrollment fee (one time) + monthly tuition",
       "duracion": "17 months"
     },
     "nido": {
@@ -126,7 +126,7 @@
       "eyebrow": "Ages 0 to 3",
       "titulo": "Nido and Infant Community",
       "subtitulo": "International certification issued by AMMAC",
-      "notaPrecio": "$4,900 enrollment fee (one time) + monthly tuition",
+      "notaPrecio": "${{inscripcion}} {{coin}} enrollment fee (one time) + monthly tuition",
       "duracion": "16 months"
     }
   },

@@ -16,12 +16,12 @@ body {
 }
 
 .publications-hero {
-    background-image: linear-gradient(to right, rgba(0,151,178,0.92), rgba(0,151,178,0.80), rgba(126,217,87,0.92)), url('/backgrounds/publicaciones-mobile.webp');
+    background-image: linear-gradient(to right, rgba(0,76,93,.96), rgba(0,74,92,.9), rgba(14,81,62,.96)), url('/backgrounds/publicaciones-mobile.webp');
 }
 
 @media (min-width: 768px) {
     .publications-hero {
-        background-image: linear-gradient(to right, rgba(0,151,178,0.92), rgba(0,151,178,0.80), rgba(126,217,87,0.92)), url('/backgrounds/publicaciones.webp');
+        background-image: linear-gradient(to right, rgba(0,76,93,.96), rgba(0,74,92,.9), rgba(14,81,62,.96)), url('/backgrounds/publicaciones.webp');
     }
 }
 
@@ -35,35 +35,6 @@ h6 {
 }
 
 
-
-.marquee-left {
-  position: relative;
-  animation: rightleft 150s linear infinite;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-@keyframes rightleft {
-  0% {
-    left: 0;
-  }
-
-  100% {
-    left: -120%;
-  }
-}
-
-@media (max-width: 640px) {
-  @keyframes rightleft {
-    0% {
-      left: 0;
-    }
-
-    100% {
-      left: -1200%;
-    }
-  }
-}
 
 @keyframes bounce {
   0%,
@@ -156,5 +127,81 @@ h6 {
   .program-album-card,
   .program-album-cover {
     transition: none;
+  }
+}
+
+
+/* Keep all entry points usable at 320px and at enlarged text sizes. */
+.ammac-head { position: relative; z-index: 25; background: white; color: #263d48; }
+.ammac-toolbar, .ammac-menu, .ammac-languages {
+    display: flex; align-items: center;
+}
+.ammac-toolbar {
+    max-width: 90rem; margin: auto; padding: .6rem 1.5rem;
+    gap: 1rem; flex-wrap: wrap; justify-content: space-between;
+}
+.ammac-skip { position: absolute; left: 1rem; top: -10rem; }
+.ammac-skip:focus { top: 1rem; background: white; padding: .75rem; z-index: 2; }
+.ammac-logo { width: 3.75rem; line-height: 0; }
+.ammac-menu { gap: clamp(.75rem, 1.6vw, 2rem); font-size: .8rem; font-weight: 700; }
+.ammac-menu a { padding: .875rem 0; }
+.ammac-menu a:hover, .ammac-menu [aria-current] {
+    color: #006175; text-decoration: underline; text-underline-offset: .35em;
+}
+.ammac-toggle { display: none; padding: .5rem; }
+.ammac-toggle svg { width: 1.5rem; height: 1.5rem; }
+.ammac-languages { gap: .25rem; }
+.ammac-languages a, .ammac-students {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 2.5rem; border-radius: .625rem; font-weight: 700;
+}
+.ammac-languages a {
+    gap: .25rem; padding: .25rem .45rem; border: 1px solid transparent;
+    font-size: .75rem; min-width: 2.25rem;
+}
+.ammac-languages a:hover, .ammac-languages [aria-current] {
+    color: #005364; background: #ebf9fa; border-color: #00758a;
+}
+.ammac-flag { width: 1rem; height: 1rem; border-radius: 50%; overflow: hidden; }
+.ammac-students { padding: .5rem 1.125rem; color: white; background: #006579; font-size: .95rem; }
+.ammac-students:hover { background: #004b5a; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid #005364; outline-offset: 3px; box-shadow: 0 0 0 3px #fff;
+}
+#contenido:focus { outline: none; box-shadow: none; }
+:where(input, button, select, textarea, a, [id]) { scroll-margin-block: 1rem calc(1rem + var(--consent-height, 0px)); }
+footer a { overflow-wrap: anywhere; }
+@media (max-width: 78rem) {
+    .ammac-toolbar { gap: .5rem; padding: .5rem 1rem; }
+    .ammac-logo { margin-right: auto; width: 3.125rem; }
+    .ammac-toggle { display: flex; order: 3; }
+    .ammac-menu {
+        order: 4; flex-basis: 100%; align-items: stretch; flex-direction: column;
+        gap: 0; font-size: .9rem;
+    }
+    .ammac-menu a { border-top: 1px solid #d9e4e5; }
+    .ammac-menu[data-open="false"] { display: none; }
+}
+@media (max-width: 30rem) {
+    .ammac-toolbar { gap: .25rem; padding: .5rem .625rem; }
+    .ammac-logo { width: 2.625rem; }
+    .ammac-students { padding-inline: .75rem; font-size: .875rem; }
+    .ammac-languages { gap: .125rem; }
+    .ammac-languages a { padding-inline: .25rem; }
+    .ammac-flag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html:focus-within, .program-album-rail { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Keep the payment form light on small screens. */
+@media (min-width: 768px) {
+  .checkout-surface {
+    --checkout-background: url("/backgrounds/home.webp");
   }
 }

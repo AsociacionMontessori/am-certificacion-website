@@ -176,6 +176,7 @@ const InscriptionCheckoutForm = ({
     setLoading(true)
     // Abrimos la pestaña dentro del gesto de clic (evita el bloqueo de popups).
     const stripeTab = typeof window !== "undefined" ? window.open("", "_blank") : null
+    if (stripeTab) stripeTab.opener = null
 
     try {
       const payload = {

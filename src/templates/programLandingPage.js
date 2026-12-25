@@ -4,7 +4,6 @@ import { Link } from "gatsby"
 import { CheckIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline"
 import { useTranslation } from "react-i18next"
 import Layout from "../components/layout"
-import Nav from "../components/nav"
 import Seo from "../components/seo"
 import ProfessorsSection from "../components/professorsSection"
 import ProgramDirectory from "../components/programs/ProgramDirectory"
@@ -67,7 +66,6 @@ const ProgramLandingPage = ({ pageContext }) => {
             className="absolute inset-0 -z-10 bg-gray/85"
             aria-hidden="true"
           />
-          <Nav textColor="text-white" />
           <div className="mx-auto grid max-w-6xl gap-9 px-5 pb-14 pt-4 sm:px-6 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-12">
             <div className="min-w-0 pt-2">
               <Link

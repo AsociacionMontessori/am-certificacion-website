@@ -1,6 +1,5 @@
 import BuenFinOffers from "../components/promotions/BuenFinOffers"
 import React, { useState, useEffect } from "react"
-import Nav from "../components/nav"
 import { StaticImage } from "gatsby-plugin-image"
 import Layout from "../components/layout"
 import CertificationPrice from "../components/certificationPrice"
@@ -36,10 +35,9 @@ export default function Landing() {
   return (
     <>
       <Layout>
-        <main className="bottom-0 right-0 left-0 w-full max-w-full overflow-x-hidden bg-gradient-to-r from-blue via-purple to-green -z-20">
-          <Nav textColor="text-white" />
-          <main className="min-w-0 overflow-x-hidden overflow-y-visible selection:text-white selection:bg-green selection:bg-opacity-20">
-            <section id="home" className="relative flex pb-24 md:pb-32">
+        <div className="bottom-0 right-0 left-0 w-full max-w-full overflow-x-hidden bg-gradient-to-r from-[#005a72] via-[#116677] to-[#15604e] -z-20">
+          <div className="min-w-0 overflow-x-hidden overflow-y-visible selection:text-white selection:bg-green selection:bg-opacity-20">
+            <section id="home" className="relative flex pb-14 md:pb-20">
               {/* <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-b from-white/0 via-gray/20 to-gray"></div> */}
               {/* <img src={imagen} className="fixed inset-0 h-full w-full object-cover" alt="woman in dark" width="4160" height="6240" /> */}
               <div
@@ -54,11 +52,11 @@ export default function Landing() {
                   className="w-full h-full absolute opacity-75 bg-black"
                 ></span>
               </div>
-              <div className="container pt-20 relative mx-auto w-full max-w-full px-4">
+              <div className="container pt-8 md:pt-14 relative mx-auto w-full max-w-full px-4">
                 <div className="flex flex-wrap min-w-0">
                   <div className="w-full min-w-0 lg:w-6/12 lg:w-10/12 px-4 ml-auto mr-auto lg:text-center">
                     <div>
-                      <p className="text-sm sm:text-base uppercase tracking-widest text-green-300/90 mb-2">
+                      <p className="text-sm sm:text-base uppercase tracking-widest text-[#acf3ce] mb-2">
                         {t("hero.kicker")}
                       </p>
                       <h1
@@ -81,7 +79,7 @@ export default function Landing() {
                       </p>
                       <a
                         href="#certificacion_internacional"
-                        className="inline-flex items-center gap-2 mt-6 sm:mt-8 px-6 py-3 rounded-full bg-white text-blue font-semibold hover:bg-green hover:text-white transition-all duration-300 shadow-lg"
+                        className="inline-flex items-center gap-2 mt-6 sm:mt-8 px-6 py-3 rounded-full bg-white text-[#005668] font-semibold hover:bg-green hover:text-white transition-all duration-300 shadow-lg"
                       >
                         {t("ctaProgramasPrecios")}
                         <svg
@@ -152,18 +150,10 @@ export default function Landing() {
                           </div>
                           <div className="flex items-center justify-center gap-6 sm:gap-8">
                             <div className="h-7 w-20 flex items-center justify-center">
-                              <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg"
-                                alt={t("hero.card.altGemini")}
-                                className="h-full w-auto max-w-full object-contain object-center opacity-95"
-                              />
+                              <span className="text-sm font-semibold text-white">Gemini</span>
                             </div>
                             <div className="h-7 w-24 flex items-center justify-center">
-                              <img
-                                src="https://upload.wikimedia.org/wikipedia/commons/5/57/NotebookLM_logo.svg"
-                                alt={t("hero.card.altNotebookLm")}
-                                className="h-full w-auto max-w-full object-contain object-center opacity-95 invert"
-                              />
+                              <span className="text-sm font-semibold text-white">NotebookLM</span>
                             </div>
                           </div>
                         </div>
@@ -173,8 +163,8 @@ export default function Landing() {
                 </div>
               </div>
             </section>
-          </main>
-          <div className="relative bg-gradient-to-r from-blue via-purple to-green pb-32 flex content-center items-center justify-center">
+          </div>
+          <div className="relative bg-gradient-to-r from-[#005a72] via-[#116677] to-[#15604e] pb-32 flex content-center items-center justify-center">
             <div
               className="top-auto bottom-0 left-0 right-0 w-full absolute pointer-events-none overflow-hidden"
               style={{ height: "70px" }}
@@ -196,61 +186,17 @@ export default function Landing() {
             </div>
           </div>
 
-          <section className="relative bg-gradient-to-r from-blue via-purple to-green pb-20 -mt-24 z-20 overflow-hidden">
+          <section className="relative bg-gradient-to-r from-[#005a72] via-[#116677] to-[#15604e] pb-20 -mt-24 z-20 overflow-hidden">
             <div className="container mx-auto w-full max-w-full px-4">
               <div className="flex flex-wrap items-center min-w-0">
-                {/* <div className="w-full md:w-5/12 px-4 mr-auto ml-auto">
-                  <div className="text-gray-600 p-3 text-center inline-flex items-center justify-center w-16 h-16 mb-6 shadow-lg rounded-full bg-red">
-                    <svg viewBox="0 0 24 24" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"><defs>
-                    </defs><path style={{ fill: "none", stroke: "white", strokeMiterLimit: 10, strokeWidth: "1.91px" }} d="M17.73,9.61A8.1,8.1,0,0,1,4.4,15.81a8.11,8.11,0,1,1,13.33-6.2Z" /><path style={{ fill: "none", stroke: "white", strokeMiterLimit: 10, strokeWidth: "1.91px" }} d="M10.09,9.61a.5.5,0,0,1-.17.37.47.47,0,0,1-.31.11.47.47,0,0,1-.47-.48.48.48,0,0,1,.95,0Z" /><path style={{ fill: "none", stroke: "white", strokeMiterLimit: 10, strokeWidth: "1.91px" }} d="M15.12,15.54a3.82,3.82,0,0,1,1.65,3.14V22.5H2.45V18.68a3.8,3.8,0,0,1,1.66-3.14" /><polyline style={{ fill: "none", stroke: "white", strokeMiterLimit: 10, strokeWidth: "1.91px" }} points="21.55 9.14 21.55 19.64 16.77 19.64" /><circle style={{ fill: "none", stroke: "white", strokeMiterLimit: 10, strokeWidth: "1.91px" }} cx="21.55" cy="9.14" r="0.95" /></svg>
-                  </div>
-                  <h3 className="text-3xl mb-2 font-semibold leading-normal text-white">
-                    Estructura del Programa
-                  </h3>
-                  <p className="text-md md:text-xl  font-light leading-relaxed mt-4 mb-4 text-white">
-                    Nuestros Diplomados son de tipo seminario, se basan en la participación activa de los alumnos y comunicación con tu catedrático.
-                  </p>
-                </div> */}
 
-                {/* <div className="w-full md:w-4/12 px-4 mr-auto ml-auto">
-                  <div className="relative flex flex-col min-w-0 break-words dark:bg-black bg-white w-full mb-6 shadow-lg rounded-lg bg-red">
-                    <img
-                      alt="..."
-                      src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1051&q=80"
-                      className="w-full align-middle rounded-t-lg"
-                    />
-                    <blockquote className="relative p-8 pt-4 mb-4">
-                      <svg
-                        preserveAspectRatio="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 583 95"
-                        className="absolute left-0 w-full block"
-                        style={{
-                          height: "95px",
-                          top: "-94px"
-                        }}
-                      >
-                        <polygon
-                          points="-30,95 583,95 583,65"
-                          className="text-red fill-current opacity-80"
-                        ></polygon>
-                      </svg>
-                      <h4 className="text-xl -mx-10 dark:py-5 px-10 font-bold text-red dark:text-white dark:bg-red">
-                        Sobre las clases
-                      </h4>
-                      <p className="text-sm font-light mt-2 text-black dark:text-white">
-                        Las clases se dividen en 2 bloques, cada materia en aproximadamente 9 sesiones (una por semana) donde se te entregará toda la información y algunas actividades, tendrás siempre la guía de tu catedrático que estará al pendiente en cualquier duda, debate o análisis crítico que tengas.
-                      </p>
-                    </blockquote>
-                  </div>
-                </div> */}
-                <div className="w-full px-4 mr-auto ml-auto mt-32">
-                  <p className="text-green-300/90 text-sm uppercase tracking-wider mb-2">
+                                <div className="w-full px-4 mr-auto ml-auto mt-32">
+                  <p className="text-[#acf3ce] text-sm uppercase tracking-wider mb-2">
                     {t("contenido.kicker")}
                   </p>
-                  <h3 className="text-3xl sm:text-4xl lg:text-6xl mb-2 font-semibold leading-tight text-white">
+                  <h2 className="text-3xl sm:text-4xl lg:text-6xl mb-2 font-semibold leading-tight text-white">
                     {t("contenido.titulo")}
-                  </h3>
+                  </h2>
                   <p className="text-md md:text-xl font-light leading-relaxed mt-4 mb-4 text-white/90 max-w-4xl">
                     {t("contenido.descripcion")}
                   </p>
@@ -263,9 +209,9 @@ export default function Landing() {
                 <div className="w-1/2 min-w-0 md:w-4/12 px-2">
                   <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-8 shadow-xl rounded-lg overflow-hidden">
                     <div className="hover:bg-red hover:bg-opacity-10 px-2 md:px-4 lg:px-6 py-5 flex-auto">
-                      <h6 className="text-sm md:text-xl font-semibold text-red">
+                      <h3 className="text-sm md:text-xl font-semibold text-red">
                         {t("contenido.materias.filosofia.nombre")}
-                      </h6>
+                      </h3>
                       <p className="text-xs md:text-sm lg:text-base mt-2 mb-4 text-black">
                         {t("contenido.materias.filosofia.descripcion")}
                       </p>
@@ -275,9 +221,9 @@ export default function Landing() {
                 <div className="w-1/2 min-w-0 md:w-4/12 px-2 ">
                   <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-8 shadow-xl rounded-lg overflow-hidden">
                     <div className="hover:bg-blue hover:bg-opacity-10 px-2 md:px-4 lg:px-6 py-5 flex-auto">
-                      <h6 className="text-sm md:text-xl font-semibold text-blue">
+                      <h3 className="text-sm md:text-xl font-semibold text-[#005668]">
                         {t("contenido.materias.observacion.nombre")}
-                      </h6>
+                      </h3>
                       <p className="text-xs md:text-sm lg:text-base mt-2 mb-4 text-black">
                         {t("contenido.materias.observacion.descripcion")}
                       </p>
@@ -287,9 +233,9 @@ export default function Landing() {
                 <div className="-mt-5 md:mt-0 w-1/2 min-w-0 md:w-4/12 px-2 ">
                   <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-8 shadow-xl rounded-lg overflow-hidden">
                     <div className="hover:bg-orange hover:bg-opacity-10 px-2 md:px-4 lg:px-6 py-5 flex-auto">
-                      <h6 className="text-sm md:text-xl font-semibold text-orange">
+                      <h3 className="text-sm md:text-xl font-semibold text-[#98411d]">
                         {t("contenido.materias.neuroeducacion.nombre")}
-                      </h6>
+                      </h3>
                       <p className="text-xs md:text-sm lg:text-base mt-2 mb-4 text-black">
                         {t("contenido.materias.neuroeducacion.descripcion")}
                       </p>
@@ -299,9 +245,9 @@ export default function Landing() {
                 <div className="w-1/2 min-w-0 md:w-4/12 px-2 ">
                   <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-8 shadow-xl rounded-lg overflow-hidden">
                     <div className="hover:bg-green hover:bg-opacity-10 px-2 md:px-4 lg:px-6 py-5 flex-auto">
-                      <h6 className="text-sm md:text-xl font-semibold text-green">
+                      <h3 className="text-sm md:text-xl font-semibold text-emerald-900">
                         {t("contenido.materias.psicologia.nombre")}
-                      </h6>
+                      </h3>
                       <p className="text-xs md:text-sm lg:text-base mt-2 mb-4 text-black">
                         {t("contenido.materias.psicologia.descripcion")}
                       </p>
@@ -311,9 +257,9 @@ export default function Landing() {
                 <div className="-mt-10 md:mt-0 w-1/2 min-w-0 md:w-4/12 px-2 ">
                   <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-8 shadow-xl rounded-lg overflow-hidden">
                     <div className="hover:bg-red hover:bg-opacity-10 px-2 md:px-4 lg:px-6 py-5 flex-auto">
-                      <h6 className="text-sm md:text-xl font-semibold text-red">
+                      <h3 className="text-sm md:text-xl font-semibold text-red">
                         {t("contenido.materias.musicoterapia.nombre")}
-                      </h6>
+                      </h3>
                       <p className="text-xs md:text-sm lg:text-base mt-2 mb-4 text-black">
                         {t("contenido.materias.musicoterapia.descripcion")}
                       </p>
@@ -323,9 +269,9 @@ export default function Landing() {
                 <div className="w-1/2 min-w-0 md:w-4/12 px-2 ">
                   <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-8 shadow-xl rounded-lg overflow-hidden">
                     <div className="hover:bg-blue hover:bg-opacity-10 px-2 md:px-4 lg:px-6 py-5 flex-auto">
-                      <h6 className="text-sm md:text-xl font-semibold text-blue">
+                      <h3 className="text-sm md:text-xl font-semibold text-[#005668]">
                         {t("contenido.materias.psicomotricidad.nombre")}
-                      </h6>
+                      </h3>
                       <p className="text-xs md:text-sm lg:text-base mt-2 mb-4 text-black">
                         {t("contenido.materias.psicomotricidad.descripcion")}
                       </p>
@@ -335,9 +281,9 @@ export default function Landing() {
                 <div className="-mt-5 lg:mt-0 md:w-2/3 w-1/2 min-w-0 px-2 ">
                   <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-8 shadow-xl rounded-lg overflow-hidden">
                     <div className="hover:bg-orange hover:bg-opacity-10 px-2 md:px-4 lg:px-6 py-5 flex-auto">
-                      <h6 className="text-sm md:text-xl font-semibold text-orange">
+                      <h3 className="text-sm md:text-xl font-semibold text-[#98411d]">
                         {t("contenido.materias.inclusiva.nombre")}
-                      </h6>
+                      </h3>
                       <p className="text-xs md:text-sm lg:text-base mt-2 mb-4 text-black">
                         {t("contenido.materias.inclusiva.descripcion")}
                       </p>
@@ -347,9 +293,9 @@ export default function Landing() {
                 <div className="w-1/2 min-w-0 md:w-1/3 px-2 ">
                   <div className="relative flex flex-col min-w-0 break-words bg-white w-full mb-8 shadow-xl rounded-lg overflow-hidden">
                     <div className="hover:bg-green hover:bg-opacity-10 px-2 md:px-4 lg:px-6 py-5 flex-auto">
-                      <h6 className="text-sm md:text-xl font-semibold text-green">
+                      <h3 className="text-sm md:text-xl font-semibold text-emerald-900">
                         {t("contenido.materias.creativa.nombre")}
-                      </h6>
+                      </h3>
                       <p className="text-xs md:text-sm lg:text-base mt-2 mb-4 text-black">
                         {t("contenido.materias.creativa.descripcion")}
                       </p>
@@ -360,9 +306,9 @@ export default function Landing() {
 
               <div className="flex flex-wrap items-center ">
                 <div className="w-full px-4 mr-auto ml-auto mt-12">
-                  <h3 className="text-3xl lg:text-5xl mb-2 font-semibold leading-tight text-white">
+                  <h2 className="text-3xl lg:text-5xl mb-2 font-semibold leading-tight text-white">
                     {t("practica.titulo")}
-                  </h3>
+                  </h2>
                   <p className="text-md md:text-xl font-light leading-relaxed mt-4 mb-4 text-white/90">
                     {t("practica.descripcion")}
                   </p>
@@ -374,7 +320,7 @@ export default function Landing() {
             </div>
           </section>
 
-          <section className="relative overflow-hidden bg-gradient-to-r from-blue via-purple to-green pb-20 pt-5">
+          <section className="relative overflow-hidden bg-gradient-to-r from-[#005a72] via-[#116677] to-[#15604e] pb-20 pt-5">
             <div
               className="bottom-auto top-0 left-0 right-0 w-full absolute pointer-events-none overflow-hidden -mt-20"
               style={{ height: "80px" }}
@@ -398,12 +344,12 @@ export default function Landing() {
                   >
                     <stop
                       offset="0%"
-                      className="text-blue"
+                      className="text-[#005668]"
                       style={{ stopColor: "currentColor" }}
                     />
                     <stop
                       offset="100%"
-                      className="text-green"
+                      className="text-emerald-900"
                       style={{ stopColor: "currentColor" }}
                     />
                   </linearGradient>
@@ -421,10 +367,13 @@ export default function Landing() {
             <div className="container mx-auto w-full max-w-full px-4">
               <div className="items-center flex flex-wrap min-w-0">
                 <div className="w-full min-w-0 md:w-4/12 ml-auto mr-auto px-4">
-                  <img
-                    alt="..."
+                  <StaticImage
+                    src="../images/elements/maths.webp"
+                    alt=""
+                    aria-hidden="true"
+                    placeholder="none"
                     className="max-w-full rounded-lg shadow-lg"
-                    src="https://i0.wp.com/montessorifromtheheart.com/wp-content/uploads/2022/05/Lang-math-Bundle-Beads.jpg?resize=1024%2C683&ssl=1"
+                    width={640}
                   />
                 </div>
                 <div className="w-full md:w-5/12 ml-auto mr-auto px-4">
@@ -446,12 +395,12 @@ export default function Landing() {
                         />
                       </svg>
                     </div>
-                    <p className="text-green-300/90 text-sm uppercase tracking-wider mb-2">
+                    <p className="text-[#acf3ce] text-sm uppercase tracking-wider mb-2">
                       {t("modalidad.kicker")}
                     </p>
-                    <h3 className="pt-4 text-3xl font-semibold text-white">
+                    <h2 className="pt-4 text-3xl font-semibold text-white">
                       {t("modalidad.titulo")}
-                    </h3>
+                    </h2>
                     <p className="mt-4 text-lg leading-relaxed text-white/90">
                       {t("modalidad.intro")}
                     </p>
@@ -586,11 +535,11 @@ export default function Landing() {
           <ProgramDirectory />
 
           <section
-            id=""
-            className="relative overflow-hidden bg-gradient-to-r from-blue to-green pb-20 pt-6"
+
+            className="relative overflow-hidden bg-gradient-to-r from-[#005a72] to-[#15604e] pb-20 pt-6"
           >
             <div className="container mx-auto w-full max-w-full px-4 text-center mb-8">
-              <p className="text-green-300/90 text-sm uppercase tracking-wider mb-2">
+              <p className="text-[#acf3ce] text-sm uppercase tracking-wider mb-2">
                 {t("programasSeccion.kicker")}
               </p>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">
@@ -607,7 +556,7 @@ export default function Landing() {
 
           <MarcoPedagogico />
 
-          <section className="relative block overflow-hidden bg-blue">
+          <section className="relative block overflow-hidden bg-[#005668]">
             <div
               className="bottom-auto top-[1px] left-0 right-0 w-full absolute pointer-events-none overflow-hidden -mt-20"
               style={{ height: "80px" }}
@@ -631,7 +580,7 @@ export default function Landing() {
             <div className="container mx-auto w-full max-w-full px-4 lg:pt-24 lg:pb-32">
               <div className="flex flex-wrap min-w-0 text-center justify-center text-white">
                 <div className="w-full lg:w-6/12 px-4">
-                  <p className="text-green-300/90 text-sm uppercase tracking-wider mb-2">
+                  <p className="text-[#acf3ce] text-sm uppercase tracking-wider mb-2">
                     {t("inscripcionSeccion.kicker")}
                   </p>
                   <h2 className="text-4xl font-semibold text-white">
@@ -651,7 +600,7 @@ export default function Landing() {
                           ),
                         }}
                         components={{
-                          verde: <span className="text-green-300" />,
+                          verde: <span className="text-[#b9f6cf]" />,
                         }}
                       />
                     </p>
@@ -663,7 +612,7 @@ export default function Landing() {
                     href={FORM_INSCRIPCION}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-full bg-white text-blue font-semibold hover:bg-green hover:text-white transition-all duration-300"
+                    className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-full bg-white text-[#005668] font-semibold hover:bg-green hover:text-white transition-all duration-300"
                   >
                     {t("inscripcionSeccion.ctaFormulario")}
                     <svg
@@ -687,13 +636,13 @@ export default function Landing() {
                   <div className="text-red p-3 w-12 h-12 shadow-lg rounded-full bg-white inline-flex items-center justify-center">
                     1
                   </div>
-                  <h6 className="text-xl mt-5 font-semibold text-white">
+                  <h3 className="text-xl mt-5 font-semibold text-white">
                     {t("inscripcionSeccion.paso1.titulo")}
-                  </h6>
+                  </h3>
                   <p className="mt-2 mb-4 text-white/90 text-sm">
                     {t("inscripcionSeccion.paso1.texto")}
                     <a
-                      className="text-green-300 hover:underline block mt-1"
+                      className="text-[#b9f6cf] hover:underline block mt-1"
                       href={FORM_INSCRIPCION}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -706,9 +655,9 @@ export default function Landing() {
                   <div className="text-red p-3 w-12 h-12 shadow-lg rounded-full bg-white inline-flex items-center justify-center">
                     2
                   </div>
-                  <h5 className="text-xl mt-5 font-semibold text-white">
+                  <h3 className="text-xl mt-5 font-semibold text-white">
                     {t("inscripcionSeccion.paso2.titulo")}
-                  </h5>
+                  </h3>
                   <p className="mt-2 text-sm mb-4 text-white/90">
                     {t("inscripcionSeccion.paso2.intro")}
                     <span className="pt-3 block text-white">
@@ -723,7 +672,7 @@ export default function Landing() {
                     <span className="block text-white">
                       {t("inscripcionSeccion.paso2.docs.certificado")}
                     </span>
-                    <span className="text-xs block mt-3 text-white/70">
+                    <span className="text-xs block mt-3 text-white/95">
                       {t("inscripcionSeccion.paso2.nota")}
                     </span>
                   </p>
@@ -732,9 +681,9 @@ export default function Landing() {
                   <div className="text-red p-3 w-12 h-12 shadow-lg rounded-full bg-white inline-flex items-center justify-center">
                     3
                   </div>
-                  <h5 className="text-xl mt-5 font-semibold text-white">
+                  <h3 className="text-xl mt-5 font-semibold text-white">
                     {t("inscripcionSeccion.paso3.titulo")}
-                  </h5>
+                  </h3>
                   <p className="mt-2 mb-4 text-white/90 text-sm">
                     <Trans
                       i18nKey="inscripcionSeccion.paso3.texto"
@@ -748,10 +697,10 @@ export default function Landing() {
               </div>
             </div>
           </section>
-          <section id="" className="relative bg-white p-10 ">
+          <section className="relative bg-white p-10 ">
             <Scholarship />
           </section>
-        </main>
+        </div>
       </Layout>
     </>
   )

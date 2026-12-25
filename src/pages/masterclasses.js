@@ -2,7 +2,6 @@ import * as React from "react"
 
 import Layout from "../components/layout"
 import Seo from "../components/seo"
-import Nav from "../components/nav"
 import src from "../images/gifs/output-onlinegiftools.gif"
 
 const masterclasses = () => {
@@ -10,7 +9,6 @@ const masterclasses = () => {
     <div>
       <Layout>
         <div className="bg-gradient-to-r from-blue via-purple to-green -z-20">
-          <Nav textColor="text-white" />
           {/* <section className="relative pl-10 h-10 sm:h-auto md:pl-28 lg:pl-40 xl:pl-60 pt-10 md:pt-20 selection:text-white selection:bg-green selection:bg-opacity-20">
             <div className="w-full m-1">
               <h1 style={{ fontFamily: "Alice", letterSpacing: ".4rem" }} className="text-[1.5rem] sm:text-[2rem] md:text-[3rem] lg:text-[5rem] xl:text-[10rem] text-white body-font">

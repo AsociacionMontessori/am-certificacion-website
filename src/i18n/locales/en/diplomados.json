@@ -198,19 +198,19 @@
       "cardTitle": "Elementary I and II",
       "cardSubtitle": "International certification",
       "duration": "20 months",
-      "priceNote": "$4,900 enrollment fee (one-time) + monthly tuition"
+      "priceNote": "${{inscripcion}} {{coin}} enrollment fee (one-time) + monthly tuition"
     },
     "casa": {
       "cardTitle": "Children's House",
       "cardSubtitle": "International certification",
       "duration": "17 months",
-      "priceNote": "$4,900 enrollment fee (one-time) + monthly tuition"
+      "priceNote": "${{inscripcion}} {{coin}} enrollment fee (one-time) + monthly tuition"
     },
     "nido": {
       "cardTitle": "Nido and Infant Community",
       "cardSubtitle": "International certification",
       "duration": "16 months",
-      "priceNote": "$4,900 enrollment fee (one-time) + monthly tuition"
+      "priceNote": "${{inscripcion}} {{coin}} enrollment fee (one-time) + monthly tuition"
     }
   },
   "profesores": {
@@ -314,7 +314,7 @@
       "Attend at least 80% of the classes",
       "Complete at least one virtual practice session (conference or project)"
     ],
-    "cta": "Learn More",
+    "cta": "Apply for a scholarship",
     "comite": "All applications are reviewed and evaluated by the academic committee",
     "disponibilidad": "Subject to availability",
     "imagenAlt": "scholarships image"

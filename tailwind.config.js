@@ -36,6 +36,11 @@ module.exports = {
         },
         green: "#7ED957",
       },
+      // Keep the original blue for artwork, borders and accents, and use
+      // a darker ink for small blue text on light surfaces.
+      textColor: {
+        blue: "#006579",
+      },
       spacing: {
         "-241": "-241px",
         144: "144px",

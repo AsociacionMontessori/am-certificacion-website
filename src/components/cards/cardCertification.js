@@ -1,6 +1,5 @@
 import * as React from "react"
-import Clock from "../../images/gifs/clock.gif"
-import E from "../../images/e.png"
+import { ClockIcon, BanknotesIcon } from "@heroicons/react/24/outline"
 
 const CardCertification = ({ title, subtitle, price, coin, footer, text, time, paymentNote }) => {
     return (
@@ -12,10 +11,10 @@ const CardCertification = ({ title, subtitle, price, coin, footer, text, time, p
                 <div className="text-gray w-2/3 text-center selection:text-black selection:bg-blue selection:bg-opacity-20">
                     {subtitle}
                 </div>
-                <div className="text-blue pt-2.5 pr-16 selection:text-black selection:bg-blue selection:bg-opacity-20">
+                <div className="text-[#006579] pt-2.5 pr-16 selection:text-black selection:bg-blue selection:bg-opacity-20">
                     {coin}
                 </div>
-                <div className="text-blue text-2xl pt-1 font-semibold selection:text-white selection:bg-blue selection:bg-opacity-90">
+                <div className="text-[#006579] text-2xl pt-1 font-semibold selection:text-white selection:bg-blue selection:bg-opacity-90">
                     {price}
                 </div>
                 {text && (
@@ -26,7 +25,7 @@ const CardCertification = ({ title, subtitle, price, coin, footer, text, time, p
                 {time && (
                     <div className="flex mt-4 w-full justify-center">
                         <div className="ml-10">
-                            <img src={Clock} className="w-5 h-5" alt="Duración" />
+                            <ClockIcon className="h-5 w-5" aria-hidden="true" />
                         </div>
                         <div className="flex-grow flex justify-center items-center mr-12 selection:text-black selection:bg-blue selection:bg-opacity-20">
                             {time}
@@ -35,11 +34,11 @@ const CardCertification = ({ title, subtitle, price, coin, footer, text, time, p
                 )}
                 <div className="flex mt-4 w-full justify-center mb-5">
                     <div className="ml-10">
-                        <img src={E} className="w-4 h-5" alt="Pago" />
+                        <BanknotesIcon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div className="flex-grow flex justify-center items-center mr-12">
                         <p className="selection:text-black selection:bg-blue selection:bg-opacity-20">
-                            <span className="text-blue selection:text-black selection:bg-blue selection:bg-opacity-20">
+                            <span className="text-[#006579] selection:text-black selection:bg-blue selection:bg-opacity-20">
                                 {price}
                             </span>{" "}
                             {coin}{" "}

@@ -1,7 +1,6 @@
 import * as React from "react"
-import { useEffect, useRef, useState } from "react"
+import { useRef } from "react"
 import { Link } from "gatsby"
-import axios from "axios"
 import { StaticImage } from "gatsby-plugin-image"
 import { useTranslation, Trans } from "react-i18next"
 import DiplomadoCountdown from "./DiplomadoCountdown"
@@ -13,26 +12,23 @@ import {
 } from "../../data/marketingPrograms"
 import { buildWhatsAppUrl } from "../../data/contactoWhatsApp"
 import { useLocalization } from "../../i18n"
-import { getLocalizedPrice, isMexico } from "../../utils/localizedPrice"
-
-// Fondo del hero (servido desde static/). Reemplaza la imagen anterior.
-const imagen = "/backgrounds/home.webp"
+import ReferenceCurrency, { useReferenceCurrency } from "../ReferenceCurrency"
 
 const PROGRAM_VISUALS = {
   inscripcion: {
     eyebrow: "Inicio",
     coverClass: "from-blue via-green to-yellow",
-    panelClass: "bg-blue/90",
+    panelClass: "bg-[#006579]",
   },
   cosmica: {
     eyebrow: "Grandes Lecciones",
     coverClass: "from-red via-yellow to-green",
-    panelClass: "bg-red/90",
+    panelClass: "bg-[#b81157]",
   },
   neuro: {
     eyebrow: "Cerebro y aprendizaje",
     coverClass: "from-green via-blue to-white",
-    panelClass: "bg-green/90",
+    panelClass: "bg-[#116341]",
   },
   taller: {
     eyebrow: "6 a 12 años",
@@ -42,12 +38,12 @@ const PROGRAM_VISUALS = {
   casa: {
     eyebrow: "3 a 6 años",
     coverClass: "from-yellow via-orange to-red",
-    panelClass: "bg-orange/90",
+    panelClass: "bg-[#9a421c]",
   },
   nido: {
     eyebrow: "0 a 3 años",
     coverClass: "from-green via-yellow to-white",
-    panelClass: "bg-green/90",
+    panelClass: "bg-[#116341]",
   },
 }
 
@@ -81,13 +77,13 @@ const PaymentClarity = ({ coin, inscripcionPrice, useMxn }) => {
 
   return (
     <div className="mt-4 border-t border-white/15 pt-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-green">
+      <p className="text-xs font-semibold uppercase tracking-wide text-[#a1f3dc]">
         {t("pagos.titulo")}
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <p className="text-sm font-bold text-white">{t("pagos.hoy.titulo")}</p>
-          <p className="text-xs leading-relaxed text-white/75">
+          <p className="text-xs leading-relaxed text-white/90">
             <Trans
               i18nKey="pagos.hoy.texto"
               ns="home"
@@ -98,7 +94,7 @@ const PaymentClarity = ({ coin, inscripcionPrice, useMxn }) => {
         </div>
         <div className="space-y-1">
           <p className="text-sm font-bold text-white">{t("pagos.despues.titulo")}</p>
-          <p className="text-xs leading-relaxed text-white/75">
+          <p className="text-xs leading-relaxed text-white/90">
             <Trans
               i18nKey="pagos.despues.texto"
               ns="home"
@@ -114,6 +110,7 @@ const PaymentClarity = ({ coin, inscripcionPrice, useMxn }) => {
 
 const ProgramAlbumCard = ({ programa, coin, useMxn }) => {
   const { t } = useTranslation("home")
+  const { localizedPath } = useLocalization()
   const price = useMxn ? programa.priceMx : programa.priceUsd
   const anchor = useMxn ? programa.anchorPriceMx : programa.anchorPriceUsd
   const isExternal = programa.cta.startsWith("http")
@@ -124,7 +121,7 @@ const ProgramAlbumCard = ({ programa, coin, useMxn }) => {
     <div className="program-album-card grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-lg bg-white text-black shadow-2xl shadow-black/30 ring-1 ring-white/30 transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow">
       <div className={`program-album-cover relative min-h-[176px] bg-gradient-to-br ${visual.coverClass} p-4 transition duration-200`}>
         <div className="absolute inset-y-0 left-0 w-8 bg-black/20" aria-hidden="true" />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/10" aria-hidden="true" />
         <div className="relative flex h-full flex-col justify-between">
           <div className="flex items-start">
             <span className="rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-bold uppercase text-gray">
@@ -145,7 +142,7 @@ const ProgramAlbumCard = ({ programa, coin, useMxn }) => {
       <div className="flex min-h-[250px] flex-col p-4">
         <div className="flex flex-col gap-2 text-xs font-semibold text-gray">
           {programa.duration && (
-            <span className="inline-flex w-fit shrink-0 whitespace-nowrap rounded-md bg-blue/10 px-2.5 py-1 text-blue">
+            <span className="inline-flex w-fit shrink-0 whitespace-nowrap rounded-md bg-blue/10 px-2.5 py-1 text-[#005668]">
               {t(`programas.${programa.id}.duracion`, { defaultValue: programa.duration })}
             </span>
           )}
@@ -155,20 +152,25 @@ const ProgramAlbumCard = ({ programa, coin, useMxn }) => {
         </div>
         <div className="mt-4 flex items-end gap-2">
           {anchor && <span className="text-sm text-gray line-through">${anchor}</span>}
-          <span className="text-3xl font-bold text-blue">${price}</span>
+          <span className="text-3xl font-bold text-[#005668]">${price}</span>
           <span className="mb-1 text-xs font-semibold text-gray">{coin}</span>
         </div>
         <p className="mt-2 text-xs leading-relaxed text-gray">
-          {t(`programas.${programa.id}.notaPrecio`, { defaultValue: programa.priceNote })}
+          {t(`programas.${programa.id}.notaPrecio`, {
+            defaultValue: programa.priceNote,
+            coin,
+            precio: price,
+            inscripcion: useMxn ? INSCRIPCION_MARKETING.priceMx : INSCRIPCION_MARKETING.priceUsd,
+          })}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {programa.featured && programa.id === "cosmica" && (
-            <span className="rounded-md bg-green/20 px-2 py-1 text-xs font-semibold text-green">
+            <span className="rounded-md bg-green/20 px-2 py-1 text-xs font-semibold text-emerald-900">
               {t("programaCard.masAccesible")}
             </span>
           )}
           {programa.promoInscripcionIncluida && (
-            <span className="rounded-md bg-green/20 px-2 py-1 text-xs font-semibold text-green">
+            <span className="rounded-md bg-green/20 px-2 py-1 text-xs font-semibold text-emerald-900">
               {t("programaCard.inscripcionIncluida")}
             </span>
           )}
@@ -200,7 +202,7 @@ const ProgramAlbumCard = ({ programa, coin, useMxn }) => {
   }
 
   return (
-    <Link to={programa.cta} className={className}>
+    <Link to={localizedPath(programa.cta)} className={className}>
       {inner}
     </Link>
   )
@@ -216,20 +218,20 @@ const ProgramAlbumDeck = ({ coin, useMxn }) => {
     if (!rail) return
     const card = rail.querySelector(".program-album-link")
     const amount = card ? card.getBoundingClientRect().width + 16 : 320
-    rail.scrollBy({ left: direction * amount, behavior: "smooth" })
+    rail.scrollBy({ left: direction * amount, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
   }
 
   return (
     <div className="mt-10 lg:mt-12">
       <div className="mb-4 flex flex-col gap-3 px-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase text-green">
+          <p className="text-xs font-semibold uppercase text-[#a1f3dc]">
             {t("catalogo.eyebrow")}
           </p>
           <h2 className="mt-1 text-xl font-bold text-white sm:text-2xl">
             {t("catalogo.titulo")}
           </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-white/75">
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-white/90">
             {t("catalogo.descripcion")}
           </p>
         </div>
@@ -252,7 +254,7 @@ const ProgramAlbumDeck = ({ coin, useMxn }) => {
           </button>
           <Link
             to={`${localizedPath("/diplomados/")}#certificacion_internacional`}
-            className="min-h-[40px] rounded-lg bg-white px-3 py-2 text-sm font-bold text-blue transition hover:bg-white/90"
+            className="min-h-[40px] rounded-lg bg-white px-3 py-2 text-sm font-bold text-[#005668] transition hover:bg-white/90"
           >
             {t("catalogo.comparar")}
           </Link>
@@ -280,60 +282,10 @@ const ProgramAlbumDeck = ({ coin, useMxn }) => {
 const HomeMarketingHero = () => {
   const { t } = useTranslation("home")
   const { localizedPath } = useLocalization()
-  const [geo, setGeo] = useState({ countryCode: "MX", countryName: "Mexico" })
-  const [decorOffset, setDecorOffset] = useState({ x: 0, y: 0 })
-  const heroRef = useRef(null)
-
-  useEffect(() => {
-    axios
-      .get("https://ipapi.co/json/")
-      .then((response) => {
-        const data = response.data
-        setGeo({
-          countryCode: (data.country_code || "MX").toUpperCase(),
-          countryName: data.country_name || "Mexico",
-        })
-      })
-      .catch(() => {
-        setGeo({ countryCode: "MX", countryName: "Mexico" })
-      })
-  }, [])
-
-  useEffect(() => {
-    const hero = heroRef.current
-    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined
-
-    let frame = null
-
-    const updateDecorOffset = (event) => {
-      const rect = hero.getBoundingClientRect()
-      const x = ((event.clientX - rect.left) / rect.width - 0.5) * -42
-      const y = ((event.clientY - rect.top) / rect.height - 0.5) * -42
-
-      if (frame) window.cancelAnimationFrame(frame)
-      frame = window.requestAnimationFrame(() => {
-        setDecorOffset({ x, y })
-      })
-    }
-
-    const resetDecorOffset = () => setDecorOffset({ x: 0, y: 0 })
-
-    hero.addEventListener("pointermove", updateDecorOffset)
-    hero.addEventListener("pointerleave", resetDecorOffset)
-
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame)
-      hero.removeEventListener("pointermove", updateDecorOffset)
-      hero.removeEventListener("pointerleave", resetDecorOffset)
-    }
-  }, [])
-
-  const useMxn = isMexico(geo)
-  const { coin, price: inscripcionPrice } = getLocalizedPrice(
-    geo,
-    INSCRIPCION_MARKETING.priceMx,
-    INSCRIPCION_MARKETING.priceUsd
-  )
+  const { coin, choose, useMxn } = useReferenceCurrency()
+  const inscripcionPrice = useMxn
+    ? INSCRIPCION_MARKETING.priceMx
+    : INSCRIPCION_MARKETING.priceUsd
   const anchorInscripcion = useMxn
     ? INSCRIPCION_MARKETING.anchorPriceMx
     : INSCRIPCION_MARKETING.anchorPriceUsd
@@ -348,83 +300,60 @@ const HomeMarketingHero = () => {
   return (
     <section
       id="home"
-      ref={heroRef}
-      className="relative min-h-[92vh] flex items-end overflow-hidden sm:items-center"
+      className="relative isolate overflow-hidden bg-[#112b30]"
     >
-      <img
-        src={imagen}
-        className="fixed inset-0 h-full w-full object-cover"
+      <StaticImage
+        src="../../../static/backgrounds/home.webp"
+        layout="fullWidth"
+        breakpoints={[840, 1200, 1672]}
+        loading="eager"
+        placeholder="none"
+        formats={["auto"]}
+        className="!absolute inset-0 h-[54rem] w-full"
         alt={t("hero.imagenAlt")}
-        width="1672"
-        height="941"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[1] bg-gradient-to-b from-black/65 via-black/70 to-black/85"
+        className="absolute inset-x-0 top-0 h-[54rem] bg-gradient-to-b from-black/75 via-black/65 to-[#112b30]"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] overflow-hidden opacity-80"
-      >
-        <div
-          className="absolute -inset-10 transition-transform duration-150 ease-out"
-          style={{ transform: "translate3d(" + decorOffset.x + "px, " + decorOffset.y + "px, 0)" }}
-        >
-          <StaticImage
-            src="../../images/elements/decorwall.png"
-            placeholder="none"
-            alt=""
-            className="h-full w-full"
-            imgClassName="h-full w-full object-cover"
-          />
-        </div>
-      </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-10 pt-24 sm:px-6 sm:pb-16 lg:px-12 lg:pt-28">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-8 sm:px-8 sm:pb-16 lg:px-12 lg:pt-16">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-10 lg:items-start">
           {/* Columna principal — mensaje de marketing */}
-          <div className="space-y-5">
-            <p className="text-xs sm:text-sm uppercase tracking-widest text-green font-semibold">
+          <div className="space-y-4 lg:space-y-6">
+            <p className="text-xs sm:text-sm uppercase tracking-widest text-[#aceda0] font-semibold">
               {t("hero.eyebrow")}
             </p>
             <h1 className="text-3xl font-bold text-white sm:text-5xl lg:text-6xl leading-tight">
               <Trans
                 i18nKey="hero.titulo"
                 ns="home"
-                components={{ enLinea: <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue to-green" /> }}
+                components={{ enLinea: <span className="text-[#a1f3dc]" /> }}
               />
             </h1>
-            <p className="text-base sm:text-lg text-white/90 max-w-xl leading-relaxed">
+            <p className="text-base sm:text-lg text-white max-w-xl leading-relaxed">
               {t("hero.descripcion")}
             </p>
-            <p className="text-sm text-white/75 max-w-xl leading-relaxed">
-              {t("hero.quienesSomos")}
-            </p>
-
-            <ul className="flex flex-wrap gap-2">
-              {TRUST_BADGES.map((badge, index) => (
-                <li
-                  key={badge}
-                  className="rounded-full bg-white/15 backdrop-blur-sm px-3 py-1 text-xs text-white border border-white/20"
-                >
-                  ✓ {t(`hero.badges.${index}`, { defaultValue: badge })}
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+              <Link
+                to={localizedPath("/diplomados/#prices")}
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 py-3 text-center font-bold text-[#005668] hover:bg-teal-50"
+              >
+                {t("hero.verProgramas")}
+              </Link>
               <Link
                 to={localizedPath("/inscripcion/pagar")}
-                className="min-h-[48px] inline-flex items-center justify-center px-8 py-3 rounded-full font-bold text-white bg-gradient-to-r from-blue to-green shadow-lg hover:scale-[1.02] transition-transform text-center"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/60 bg-[#006579] px-6 py-3 text-center font-bold text-white hover:bg-[#004b5a]"
               >
                 {t("hero.ctaInscribete")}
               </Link>
+            </div>
+            <div className="flex flex-col sm:items-start">
               <a
                 href={whatsappDudasUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white border-2 border-white/40 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors text-center gap-2"
-                aria-label={t("whatsapp.ariaLabel")}
+                className="min-h-[48px] inline-flex items-center justify-center px-4 py-2 rounded-full font-semibold text-white border border-white/50 bg-black/20 hover:bg-black/40 transition-colors text-center gap-2"
               >
                 <span aria-hidden="true" className="text-lg leading-none">
                   💬
@@ -437,12 +366,21 @@ const HomeMarketingHero = () => {
                 </span>
               </a>
             </div>
-            <Link
-              to={localizedPath("/diplomados/")}
-              className="inline-block text-sm text-white/90 underline underline-offset-4 hover:text-white"
-            >
-              {t("hero.verProgramas")}
-            </Link>
+            <p className="text-sm text-white/90 max-w-xl leading-relaxed">
+              {t("hero.quienesSomos")}
+            </p>
+
+            <ul className="flex flex-wrap gap-2">
+              {TRUST_BADGES.map((badge, index) => (
+                <li
+                  key={badge}
+                  className="rounded-full bg-black/25 px-3 py-1 text-xs text-white border border-white/20"
+                >
+                  ✓ {t(`hero.badges.${index}`, { defaultValue: badge })}
+                </li>
+              ))}
+            </ul>
+
           </div>
 
           {/* Columna oferta + countdown */}
@@ -459,15 +397,18 @@ const HomeMarketingHero = () => {
               </p>
 
               <DiplomadoCountdown variant="dark" />
+              <div className="mt-4">
+                <ReferenceCurrency coin={coin} choose={choose} />
+              </div>
 
               <div className="mt-5 rounded-2xl bg-gradient-to-r from-green/25 to-blue/25 border border-white/20 p-4">
                 <p className="text-xs text-white/90 mb-1">{t("oferta.inscripcionPortal")}</p>
                 <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-lg text-white/60 line-through">${anchorInscripcion}</span>
+                  <span className="text-lg text-white/90 line-through">${anchorInscripcion}</span>
                   <span className="text-4xl font-bold text-white">${inscripcionPrice}</span>
                   <span className="text-sm text-white/80">{coin}</span>
                 </div>
-                <p className="text-xs text-white/75 mt-2">
+                <p className="text-xs text-white/90 mt-2">
                   {t("oferta.beneficioNota", {
                     beneficio: t("oferta.beneficioUnica", {
                       defaultValue: INSCRIPCION_MARKETING.beneficioUnica,

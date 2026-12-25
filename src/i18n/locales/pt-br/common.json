@@ -1,5 +1,10 @@
 {
+  "currency": { "reference": "Preços de referência" },
   "nav": {
+    "alumnos": "Alunos",
+    "cerrarMenu": "Fechar menu",
+    "saltar": "Pular para o conteúdo",
+    "principal": "Navegação principal",
     "diplomados": "CURSOS DE FORMAÇÃO",
     "publicaciones": "PUBLICAÇÕES",
     "escuelaParaNinos": "ESCOLA MONTESSORI KALPILLI",

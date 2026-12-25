@@ -7,11 +7,10 @@ import { createPublicCheckoutSession } from "../../utils/stripeCheckout"
 import { INSCRIPCION_PUBLIC } from "../../data/inscripcionPublic"
 import { getCuentaContableId } from "../../data/datosBancarios"
 import ComprobanteFiscalMexico from "./ComprobanteFiscalMexico"
-import { useVisitorGeo } from "../../hooks/useVisitorGeo"
 
 const { trackEvent } = require("../../utils/analytics")
 
-const ApartarInscripcionForm = ({ neuro, coin = "MXN", price, cancelHref = "/" }) => {
+const ApartarInscripcionForm = ({ neuro, visitanteEnMexico, coin = "MXN", price, cancelHref = "/" }) => {
   const { t } = useTranslation("checkout")
   const { language, localizedPath } = useLocalization()
   const [nombre, setNombre] = useState("")
@@ -21,21 +20,28 @@ const ApartarInscripcionForm = ({ neuro, coin = "MXN", price, cancelHref = "/" }
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
   const [checkoutUrl, setCheckoutUrl] = useState("")
-  const { esMexico: visitanteEnMexico } = useVisitorGeo()
   const permiteFacturaFiscal = visitanteEnMexico && language === "es"
 
   useEffect(() => {
     if (!permiteFacturaFiscal) setRequiereFacturaFiscal(false)
   }, [permiteFacturaFiscal])
 
+  useEffect(() => {
+    // Never offer a stale payment link after the customer changes currency.
+    setCheckoutUrl("")
+    setError("")
+  }, [coin])
+
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (loading) return
     setError("")
     setCheckoutUrl("")
     setLoading(true)
     // Abrimos la pestaña dentro del gesto de clic (evita el bloqueo de popups
     // tras el await). El sitio se queda abierto en esta pestaña.
     const stripeTab = typeof window !== "undefined" ? window.open("", "_blank") : null
+    if (stripeTab) stripeTab.opener = null
     try {
       const { url } = await createPublicCheckoutSession({
         ...(neuro
@@ -72,7 +78,7 @@ const ApartarInscripcionForm = ({ neuro, coin = "MXN", price, cancelHref = "/" }
       <div className="rounded-xl border border-blue/25 bg-blue/5 px-4 py-4 space-y-1">
         <p className="text-sm text-gray leading-relaxed">
           {neuro ? <strong>{price} {coin} · {t("neuroPay.included")}</strong> : <>
-          <strong className="text-blue">{t("apartarForm.introStrong")}</strong> {t("apartarForm.intro")}
+          <strong className="text-[#005668]">{t("apartarForm.introStrong")}</strong> {t("apartarForm.intro")}
           {price ? <> ({coin} {price})</> : null}. {t("apartarForm.introAfter")}
           </>}
         </p>
@@ -100,12 +106,13 @@ const ApartarInscripcionForm = ({ neuro, coin = "MXN", price, cancelHref = "/" }
           </label>
           <input
             id="apartar-nombre"
+            maxLength={150}
             type="text"
             required
             minLength={2}
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
-            className="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-gray/25 text-black text-base bg-white"
+            className="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-500 text-black text-base bg-white"
             autoComplete="name"
           />
         </div>
@@ -115,11 +122,12 @@ const ApartarInscripcionForm = ({ neuro, coin = "MXN", price, cancelHref = "/" }
           </label>
           <input
             id="apartar-email"
+            maxLength={254}
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-gray/25 text-black text-base bg-white"
+            className="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-500 text-black text-base bg-white"
             autoComplete="email"
           />
         </div>
@@ -129,10 +137,11 @@ const ApartarInscripcionForm = ({ neuro, coin = "MXN", price, cancelHref = "/" }
           </label>
           <input
             id="apartar-tel"
+            maxLength={40}
             type="tel"
             value={telefono}
             onChange={(e) => setTelefono(e.target.value)}
-            className="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-gray/25 text-black text-base bg-white"
+            className="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-500 text-black text-base bg-white"
             autoComplete="tel"
           />
         </div>
@@ -145,7 +154,7 @@ const ApartarInscripcionForm = ({ neuro, coin = "MXN", price, cancelHref = "/" }
       )}
 
       {checkoutUrl && (
-        <p className="text-sm text-blue rounded-lg bg-blue/5 px-3 py-2 leading-relaxed">
+        <p className="text-sm text-[#005668] rounded-lg bg-blue/5 px-3 py-2 leading-relaxed">
           {t("common.openPayment")}{" "}
           <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
             {t("common.openHere")}
@@ -158,7 +167,7 @@ const ApartarInscripcionForm = ({ neuro, coin = "MXN", price, cancelHref = "/" }
         <button
           type="submit"
           disabled={loading}
-          className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-blue to-green disabled:opacity-60"
+          className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-[#005a72] to-[#15604e] disabled:opacity-60"
         >
           {loading
             ? t("common.redirecting")
@@ -169,7 +178,7 @@ const ApartarInscripcionForm = ({ neuro, coin = "MXN", price, cancelHref = "/" }
         </button>
         <Link
           to={localizedPath(cancelHref)}
-          className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-medium text-blue border border-blue/30 bg-white text-center"
+          className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-medium text-[#005668] border border-blue/30 bg-white text-center"
         >
           {t("common.cancel")}
         </Link>

@@ -137,7 +137,7 @@ const isLocalizedPath = originalPath =>
  * es-US, es-419, es-MX… → español; en-* → inglés; pt-* → portugués (pt-br);
  * cualquier otro idioma → FALLBACK_LANGUAGE.
  */
-const detectLanguage = browserLanguages => {
+const detectLanguage = (browserLanguages, fallback = FALLBACK_LANGUAGE) => {
   const list = Array.isArray(browserLanguages) ? browserLanguages : []
   for (const entry of list) {
     if (!entry || typeof entry !== "string") continue
@@ -146,7 +146,7 @@ const detectLanguage = browserLanguages => {
     if (primary === "en") return "en"
     if (primary === "pt") return "pt-br"
   }
-  return FALLBACK_LANGUAGE
+  return fallback
 }
 
 module.exports = {

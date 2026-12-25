@@ -41,7 +41,7 @@ const PublicationsTabs = ({ posts }) => {
             key={label}
             className={({ selected }) =>
               `min-h-[44px] px-4 py-2 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-blue ${
-                selected ? "bg-blue text-white" : "text-blue"
+                selected ? "bg-[#006579] text-white" : "text-blue"
               }`
             }
           >
@@ -57,7 +57,7 @@ const PublicationsTabs = ({ posts }) => {
           <RoxanaBooksSection
             id="libros"
             headingId="publicaciones-libros-heading"
-            className="bg-blue py-10"
+            className="bg-[#005768] py-10"
           />
         </Tab.Panel>
       </Tab.Panels>

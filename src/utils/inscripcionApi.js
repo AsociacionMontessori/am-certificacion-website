@@ -1,3 +1,5 @@
+import { documentUrl, privateRequest } from "./documentDestinations.mjs"
+
 const FUNCTIONS_BASE =
   "https://us-central1-certificacionmontessori.cloudfunctions.net"
 
@@ -24,6 +26,7 @@ export const getCanjearCodigoDirectoUrl = () =>
 async function postJson(url, body) {
   const response = await fetch(url, {
     method: "POST",
+    ...privateRequest,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   })
@@ -73,7 +76,8 @@ export async function requestInscripcionUploadUrl(ordenId, docType, file, access
 }
 
 export async function uploadFileToSignedUrl(uploadUrl, file) {
-  const response = await fetch(uploadUrl, {
+  const response = await fetch(documentUrl(uploadUrl), {
+    ...privateRequest,
     method: "PUT",
     headers: { "Content-Type": file.type },
     body: file,

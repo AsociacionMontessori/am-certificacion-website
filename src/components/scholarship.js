@@ -29,10 +29,8 @@ const Scholarship = () => {
                         </ul>
                         <div className="flex flex-col md:flex-row mt-5 items-center">
                             <div className="mr-0 md:mr-10">
-                                <a href="https://docs.google.com/forms/d/e/1FAIpQLScoDebIHpXugyfszH7VsUcVFNSiM-49mhaLkuN0AQoSxjE48g/viewform" target="__blank" >
-                                    <button className="md:w-auto w-10/11 text-center btn-outline hover:text-white hover:bg-blue hover:from-green hover:bg-opacity-70 rounded-full px-4 py-2 text-white bg-gradient-to-r from-blue to-green text-xl font-semibold">
-                                        {t("becas.cta")}
-                                    </button>
+                                <a href="https://docs.google.com/forms/d/e/1FAIpQLScoDebIHpXugyfszH7VsUcVFNSiM-49mhaLkuN0AQoSxjE48g/viewform" target="_blank" rel="noopener noreferrer" className="inline-block md:w-auto w-10/11 text-center btn-outline hover:text-white hover:bg-blue hover:from-green hover:bg-opacity-70 rounded-full px-4 py-2 text-white bg-gradient-to-r from-blue to-green text-xl font-semibold">
+                                    {t("becas.cta")}
                                 </a>
                             </div>
                             <div className="ml-5 mt-5 sm:mt-0 w-full sm:mx-1 sm:w-2/3 text-blue selection:text-blue selection:bg-blue selection:bg-opacity-10">

@@ -1,7 +1,6 @@
 import * as React from "react"
 import Layout from "../../components/layout"
 import Seo from "../../components/seo"
-import Nav from "../../components/nav"
 import { Link } from "gatsby"
 import { Trans, useTranslation } from "react-i18next"
 import { getT, useLocalization } from "../../i18n"
@@ -104,13 +103,12 @@ const CheckoutSuccessPage = () => {
   return (
     <Layout>
       <div
-        className="bg-cover bg-center bg-fixed"
+        className="checkout-surface bg-cover bg-center bg-fixed"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(0,151,178,0.92), rgba(0,151,178,0.80), rgba(126,217,87,0.92)), url('/backgrounds/home.webp')",
+            "linear-gradient(to right, rgba(0,151,178,0.92), rgba(0,151,178,0.80), rgba(126,217,87,0.92)), var(--checkout-background, none)",
         }}
       >
-      <Nav textColor="text-white" />
       <section className="min-h-[60vh] flex items-center justify-center px-6 py-24">
         <article className="max-w-lg w-full bg-white rounded-3xl shadow-xl p-8 text-center">
           <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green/20 flex items-center justify-center">
@@ -237,7 +235,7 @@ const CheckoutSuccessPage = () => {
                                 type="button"
                                 onClick={() => handleDownload(book.digital.stripeSku, format)}
                                 disabled={state.loading}
-                                className="min-h-[44px] w-full rounded-full bg-blue px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+                                className="min-h-[44px] w-full rounded-full bg-[#006579] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
                               >
                                 {state.loading ? t("success.preparing") : t("success.download", { format })}
                               </button>
@@ -272,7 +270,7 @@ const CheckoutSuccessPage = () => {
                 </p>
                 <Link
                   to={completarUrl}
-                  className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-blue to-green text-center"
+                  className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-[#005668] to-[#125847] text-center"
                 >
                   {t("success.createAccount")}
                 </Link>
@@ -289,7 +287,7 @@ const CheckoutSuccessPage = () => {
 
           <Link
             to={localizedPath("/")}
-            className="inline-flex min-h-[44px] items-center justify-center px-8 py-3 rounded-full font-semibold text-white bg-blue hover:bg-blue/90"
+            className="inline-flex min-h-[44px] items-center justify-center px-8 py-3 rounded-full font-semibold text-white bg-[#006579] hover:bg-blue/90"
           >
             {t("success.home")}
           </Link>

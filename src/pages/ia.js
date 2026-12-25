@@ -2,7 +2,6 @@ import * as React from "react"
 import { useTranslation } from "react-i18next"
 
 import Layout from "../components/layout"
-import Nav from "../components/nav"
 import Seo from "../components/seo"
 import { getT, useLocalization } from "../i18n"
 import { LANGUAGES, DEFAULT_LANGUAGE, localizePath, parsePath } from "../i18n/config"
@@ -44,8 +43,7 @@ const AIIndexPage = () => {
   const dataSources = buildDataSources(language)
   return (
     <Layout>
-      <Nav textColor="text-white" />
-      <main className="bg-gradient-to-r from-blue via-purple to-green pt-10 md:pt-20">
+      <div className="bg-gradient-to-r from-[#005a72] via-[#116677] to-[#15604e] [overflow-wrap:anywhere]">
         <section className="mx-auto max-w-6xl px-6 py-12 text-white">
           <div className="max-w-4xl">
             <p className="text-sm uppercase tracking-[0.2em] text-green-300">
@@ -64,7 +62,7 @@ const AIIndexPage = () => {
         </section>
 
         <section className="bg-white">
-          <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 text-black lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-6 py-12 text-black lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
             <div>
               <h2 className="text-3xl font-bold text-blue">{t("queEs.titulo")}</h2>
               <p className="mt-4 text-lg leading-relaxed">
@@ -146,7 +144,7 @@ const AIIndexPage = () => {
             </aside>
           </div>
         </section>
-      </main>
+      </div>
     </Layout>
   )
 }

@@ -1,4 +1,4 @@
-import { neuroCheckout } from "../../data/programasOferta"
+import { useNeuroCheckout } from "../../hooks/useNeuroCheckout"
 import * as React from "react"
 import { Link } from "gatsby"
 import { useTranslation } from "react-i18next"
@@ -11,13 +11,15 @@ import { useVisitorGeo } from "../../hooks/useVisitorGeo"
 import { INSCRIPCION_PRECIO } from "../../data/programasOferta"
 
 const InscripcionPagarPage = ({ location }) => {
-  const neuro = neuroCheckout(location.search)
+  const neuro = useNeuroCheckout(location.search)
   const amount = neuro ? "$" + neuro.priceMx : undefined
   const { t } = useTranslation("checkout")
   const { localizedPath } = useLocalization()
   const { esMexico } = useVisitorGeo()
   const [currency, setCurrency] = React.useState("")
-  const coin = (neuro && currency) || (esMexico ? "MXN" : "USD")
+  // Only the neuro package accepts a currency choice. The regular checkout
+  // uses the fixed catalog SKU; don't display its USD estimate as a charge.
+  const coin = neuro ? currency || (esMexico ? "MXN" : "USD") : "MXN"
   const prices = neuro || INSCRIPCION_PRECIO
   const price = coin === "MXN" ? `$${prices.priceMx}` : `$${prices.priceUsd}`
 
@@ -36,7 +38,7 @@ const InscripcionPagarPage = ({ location }) => {
           </select>
         </label>
       )}
-      <ApartarInscripcionForm key={neuro ? coin : "general"} neuro={neuro} coin={coin} price={price} cancelHref="/diplomados" />
+      <ApartarInscripcionForm key={neuro ? "neuro" : "general"} visitanteEnMexico={esMexico} neuro={neuro} coin={coin} price={price} cancelHref="/diplomados" />
 
       <div className="my-6 flex items-center gap-3" aria-hidden="true">
         <span className="h-px flex-1 bg-gray/20" />
@@ -51,7 +53,7 @@ const InscripcionPagarPage = ({ location }) => {
       <div className="mt-4 space-y-3">
         <Link
           to={localizedPath("/inscripcion/transferencia") + (neuro ? "?programa=neuro" : "")}
-          className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-blue"
+          className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-[#006579]"
         >
           {t("payPage.transferInstructions")}
         </Link>

@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 
 import Layout from "../components/layout"
 import Seo from "../components/seo"
-import Nav from "../components/nav"
 import Questions, { getFaqItems } from "../components/questions"
 import { getT, useLocalization } from "../i18n"
 import TrackedActionLink from "../components/TrackedActionLink"
@@ -18,13 +17,12 @@ const Contact = () => {
     return (
         <>
             <Layout>
-                <main>
+                <div>
                     <section
                         className="relative overflow-hidden bg-cover bg-center text-white"
                         style={{ backgroundImage: "url('/backgrounds/contacto.webp')" }}
                     >
                         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-blue/90 via-purple/85 to-green/90" />
-                        <Nav textColor="text-white" />
                         <div className="container relative z-10 px-6 py-12 mx-auto">
                             <div className="selection:text-white selection:bg-green selection:bg-opacity-20">
                                 <h1 className="mt-2 text-4xl font-semibold text-gray-800 md:text-8xl dark:text-white">{t("hero.title")}</h1>
@@ -67,7 +65,7 @@ const Contact = () => {
                     <section className="flex justify-center bg-gradient-to-r from-blue via-purple to-green">
                         <Questions />
                     </section>
-                </main>
+                </div>
             </Layout>
         </>
     )

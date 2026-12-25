@@ -145,7 +145,7 @@ const InscripcionCompletarPage = () => {
             type="button"
             onClick={() => loadOrden(ordenInput)}
             disabled={loading}
-            className="min-h-[48px] w-full rounded-full font-semibold text-white bg-blue disabled:opacity-60"
+            className="min-h-[48px] w-full rounded-full font-semibold text-white bg-[#006579] disabled:opacity-60"
           >
             {loading ? t("completePage.verifyLoading") : t("common.continue")}
           </button>
@@ -201,12 +201,12 @@ const InscripcionCompletarPage = () => {
           </p>
           <Link
             to={localizedPath(`/inscripcion/documentos?orden=${encodeURIComponent(ordenId)}${accessToken ? `&t=${encodeURIComponent(accessToken)}` : ""}`)}
-            className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-blue to-green"
+            className="min-h-[48px] w-full inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-[#005668] to-[#125847]"
           >
             {t("completePage.continueDocs")}
           </Link>
           <a
-            href={cuentaCreada.portalUrl || PORTAL_ALUMNOS_URL}
+            href={PORTAL_ALUMNOS_URL}
             className="block text-sm text-blue underline"
             target="_blank"
             rel="noopener noreferrer"

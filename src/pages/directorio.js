@@ -1,11 +1,11 @@
 import '../styles/global.css'
 import Layout from "../components/layout"
 import Seo from "../components/seo"
-import Nav from "../components/nav"
 import React, { useEffect, useMemo, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { getT, useLocalization } from '../i18n'
 import { useVisitorGeo } from '../hooks/useVisitorGeo'
+import { schoolWebsite } from '../utils/directoryView'
 import { countryMatchesLanguage } from '../data/directoryLanguages'
 
 const TODOS = 'Todos'
@@ -36,6 +36,7 @@ const Directorio = () => {
   const [scope, setScope] = useState('auto')
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [schools, setSchools] = useState([])
+  const [attempt, setAttempt] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
   const [query, setQuery] = useState('')
@@ -44,12 +45,28 @@ const Directorio = () => {
   const [soloAmmac, setSoloAmmac] = useState(false)
 
   useEffect(() => {
-    fetch('/schools.json')
-      .then(r => { if (!r.ok) throw new Error('fetch'); return r.json() })
-      .then(d => setSchools(Array.isArray(d.schools) ? d.schools : []))
-      .catch(() => setError(true))
-      .finally(() => setLoading(false))
-  }, [])
+    const controller = new AbortController()
+    const source = process.env.NODE_ENV === 'production' ? '/schools-directory.json' : '/schools.json'
+    setLoading(true)
+    setError(false)
+    fetch(source, { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('directory')
+        return response.json()
+      })
+      .then(({ schools: records }) => {
+        if (!Array.isArray(records) || !records.length) throw new Error('directory')
+        if (!controller.signal.aborted) setSchools(records.map((school, index) => ({
+          ...school,
+          key: index,
+          website: schoolWebsite(school.website),
+          search: normalizeCity([school.name, school.address, school.city, school.state, school.country].filter(Boolean).join(' ')),
+        })))
+      })
+      .catch(() => { if (!controller.signal.aborted) setError(true) })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    return () => controller.abort()
+  }, [attempt])
 
   useEffect(() => {
     setScope('auto')
@@ -103,14 +120,13 @@ const Directorio = () => {
   }, [scopedSchools, country, language])
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const q = normalizeCity(query)
     return scopedSchools.filter(s => {
       if (country !== TODOS && s.country !== country) return false
       if (activeCity !== TODOS && cityKey(s) !== activeCity) return false
       if (soloAmmac && !s.ammacCertified) return false
       if (!q) return true
-      return [s.name, s.address, s.city, s.state, s.country]
-        .filter(Boolean).join(' ').toLowerCase().includes(q)
+      return s.search.includes(q)
     })
   }, [scopedSchools, query, country, soloAmmac, activeCity])
 
@@ -122,8 +138,7 @@ const Directorio = () => {
 
   return (
     <Layout>
-      <Nav textColor="text-white" />
-      <main className="bg-gradient-to-r from-blue via-purple to-green min-h-screen">
+      <div className="bg-gradient-to-r from-[#004356] via-[#06515b] to-[#134738] min-h-screen">
         <div className="max-w-screen-xl px-6 md:px-20 pb-16 mx-auto pt-28 md:pt-36">
           <div className="text-white max-w-3xl">
             <p className="text-sm uppercase tracking-[0.2em] text-green-200">{t('header.eyebrow')}</p>
@@ -190,7 +205,7 @@ const Directorio = () => {
                 {t('filtros.todos')}
               </button>
             </div>
-            <p className="text-sm text-white/80">{t(activeScope === 'local' ? 'filtros.descripcionPais' : activeScope === 'others' ? 'filtros.descripcionOtros' : activeScope === 'all' ? 'filtros.descripcionTodos' : 'filtros.descripcionIdioma', { pais: detectedCountry })}</p>
+            <p className="text-sm text-white/95">{t(activeScope === 'local' ? 'filtros.descripcionPais' : activeScope === 'others' ? 'filtros.descripcionOtros' : activeScope === 'all' ? 'filtros.descripcionTodos' : 'filtros.descripcionIdioma', { pais: detectedCountry })}</p>
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('filtros.pais')}>
               {countries.map(c => (
                 <button
@@ -219,12 +234,12 @@ const Directorio = () => {
                 <option value={TODOS}>{t('filtros.todasCiudades')}</option>
                 {cities.map(c => <option key={c.key} value={c.key}>{c.label}</option>)}
               </select>
-              <span id="city-help" className="text-white/80">{t('filtros.descripcionCiudad')}</span>
+              <span id="city-help" className="text-white/95">{t('filtros.descripcionCiudad')}</span>
             </label>
           </div>
 
           {/* Resultados */}
-          <div className="mt-6 text-white/80 text-sm" role="status" aria-live="polite">
+          <div className="mt-6 text-white/95 text-sm" role="status" aria-live="polite">
             {loading
               ? t('resultados.cargando')
               : filtered.length > visibles.length
@@ -233,16 +248,22 @@ const Directorio = () => {
           </div>
 
           {error && (
-            <p className="mt-10 text-white">{t('resultados.error')}</p>
+            <div className="mt-10 text-white" role="alert">
+              <p>{t('resultados.error')}</p>
+              <button className="mt-3 min-h-[44px] rounded-full bg-white px-6 font-semibold text-blue"
+                type="button" onClick={() => setAttempt(value => value + 1)}>
+                {t('resultados.retry')}
+              </button>
+            </div>
           )}
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-6">
-            {visibles.map((s, i) => {
+            {visibles.map(s => {
               const Card = s.website ? 'a' : 'div'
-              const props = s.website ? { href: s.website, target: '_blank', rel: 'noreferrer' } : {}
+              const props = s.website ? { href: s.website, target: '_blank', rel: 'noopener noreferrer' } : {}
               return (
                 <Card
-                  key={s.placeId || `${s.name}-${i}`}
+                  key={s.key}
                   {...props}
                   className={`flex flex-col gap-2 rounded-2xl p-5 text-white backdrop-blur-lg border ${
                     s.ammacCertified
@@ -251,17 +272,17 @@ const Directorio = () => {
                   } transition`}
                 >
                   {s.ammacCertified && (
-                    <span className="self-start rounded-full bg-green-400 text-blue-900 text-xs font-bold px-3 py-0.5">
+                    <span className="self-start rounded-full bg-[#bdedb0] text-[#004356] text-xs font-bold px-3 py-0.5">
                       {t('tarjeta.certificacion')}
                     </span>
                   )}
                   <div className="font-semibold text-lg leading-tight">{s.name}</div>
                   {s.address && <div className="text-sm text-white/85">{s.address}</div>}
-                  <div className="mt-auto pt-2 text-sm text-white/70">
+                  <div className="mt-auto pt-2 text-sm text-white/95">
                     {flagOf(s.country) && <span className="mr-1">{flagOf(s.country)}</span>}
                     {[s.city, s.state, s.country].filter(Boolean).join(' · ')}
                   </div>
-                  {s.phone && <div className="text-sm text-white/80">{t('tarjeta.telefono', { telefono: s.phone })}</div>}
+                  {s.phone && <div className="text-sm text-white/95">{t('tarjeta.telefono', { telefono: s.phone })}</div>}
                 </Card>
               )
             })}
@@ -295,14 +316,14 @@ const Directorio = () => {
                 )}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block mt-4 rounded-full bg-green-400 text-blue-900 font-semibold px-6 py-2 hover:bg-green-300 transition"
+                className="inline-block mt-4 rounded-full bg-[#bdedb0] text-[#004356] font-semibold px-6 py-2 hover:bg-green-300 transition"
               >
                 {t('cobertura.boton', { termino: query ? `"${query}"` : t('cobertura.terminoPorDefecto') })}
               </a>
             </div>
           )}
         </div>
-      </main>
+      </div>
     </Layout>
   )
 }

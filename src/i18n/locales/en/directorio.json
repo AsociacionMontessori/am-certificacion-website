@@ -32,6 +32,7 @@
     "cargando": "Loading schools…",
     "muchas": "{{total}} schools found — showing {{limite}}.",
     "contador": "{{total}} school(s) found",
+    "retry": "Try again",
     "error": "We couldn't load the directory. Please try again later.",
     "vacio": "We have no schools on record for that search.",
     "cargarMas": "Load more"

@@ -260,3 +260,15 @@ body.analytics-consent-open #wa .wa__btn_popup {
         height: 120px;
     }
 }
+
+#wa .wa__btn_popup { left: auto; right: 1rem; bottom: 1rem; }
+#wa .wa__btn_popup_icon { display: block; background-color: #098340; }
+#wa a:focus-visible .wa__btn_popup_icon {
+    outline: 3px solid #005364; outline-offset: 3px; box-shadow: 0 0 0 3px #fff;
+}
+@media (max-width: 48rem) {
+    #wa .wa__btn_popup_icon, #wa .wa__btn_popup { width: 48px; height: 48px; }
+    body.analytics-consent-open #wa, body:has(form :focus) #wa { display: none; }
+}
+/* The checkout shell already has an in-flow help link next to the form. */
+body:has([data-enrollment-help]) #wa { display: none; }

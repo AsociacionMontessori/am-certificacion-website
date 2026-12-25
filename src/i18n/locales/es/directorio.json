@@ -32,6 +32,7 @@
     "cargando": "Cargando escuelas…",
     "muchas": "{{total}} escuelas encontradas — mostrando {{limite}}.",
     "contador": "{{total}} escuela(s) encontradas",
+    "retry": "Volver a intentar",
     "error": "No se pudo cargar el directorio. Intenta de nuevo más tarde.",
     "vacio": "No tenemos escuelas registradas para esa búsqueda.",
     "cargarMas": "Cargar más"

@@ -1,5 +1,10 @@
 {
+  "currency": { "reference": "Precios de referencia" },
   "nav": {
+    "alumnos": "Alumnos",
+    "cerrarMenu": "Cerrar menú",
+    "saltar": "Saltar al contenido",
+    "principal": "Navegación principal",
     "diplomados": "DIPLOMADOS",
     "publicaciones": "PUBLICACIONES",
     "escuelaParaNinos": "ESCUELA PARA NIÑOS",
