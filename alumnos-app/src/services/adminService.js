@@ -1,317 +1,125 @@
-import { 
+import { deleteApp, initializeApp } from 'firebase/app';
+import {
   createUserWithEmailAndPassword,
+  inMemoryPersistence,
+  initializeAuth,
   updateProfile,
-  signOut
 } from 'firebase/auth';
-import { 
-  doc, 
-  setDoc, 
-  addDoc,
-  collection,
-  serverTimestamp 
-} from 'firebase/firestore';
+import { collection, doc, getDocFromServer, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { auth, db } from '../config/firebase';
 import { getMateriasPorNivel } from '../data/materiasPorNivel';
 import { buildNivelEntry } from '../utils/alumnos';
 import { generarFolio, generarCodigoVerificacion } from './certificadoService';
 
-/**
- * Crea un nuevo usuario en Firebase Authentication y su documento en Firestore
- * Nota: Después de crear el usuario, Firebase automáticamente inicia sesión con el nuevo usuario.
- * Este servicio cierra la sesión del nuevo usuario para que el admin no quede logueado como el nuevo usuario.
- */
-export const crearUsuarioAlumno = async (datosUsuario) => {
-  // Guardar el usuario actual (admin) antes de crear el nuevo usuario
-  const adminUserBefore = auth.currentUser;
-  const adminEmail = adminUserBefore?.email;
-
-  try {
-    const { email, password, nombre, ...datosAdicionales } = datosUsuario;
-
-    // 1. Crear usuario en Firebase Authentication
-    // Nota: createUserWithEmailAndPassword automáticamente inicia sesión con el nuevo usuario
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    const user = userCredential.user;
-
-    // 2. Actualizar el perfil del usuario con el nombre
-    if (nombre) {
-      await updateProfile(user, {
-        displayName: nombre
-      });
-    }
-
-    const fechaIngresoFirestore = datosAdicionales.fechaIngreso
-      ? new Date(datosAdicionales.fechaIngreso)
-      : serverTimestamp();
-    const fechaIngresoNivel = datosAdicionales.fechaIngreso
-      ? new Date(datosAdicionales.fechaIngreso)
-      : new Date();
-
-    // 3. Crear documento en Firestore en la colección 'alumnos'
-    const alumnoData = {
-      nombre: nombre || '',
-      email: email,
-      matricula: datosAdicionales.matricula || null,
-      emailContacto: datosAdicionales.emailContacto || null,
-      telefono: datosAdicionales.telefono || null,
-      nivel: datosAdicionales.nivel || null,
-      nivelActualId: null,
-      niveles: [],
-      fechaIngreso: fechaIngresoFirestore,
-      fechaEgresoEstimada: datosAdicionales.fechaEgresoEstimada ? new Date(datosAdicionales.fechaEgresoEstimada) : null,
-      estado: datosAdicionales.estado || 'Activo',
-      mailClassroom: datosAdicionales.mailClassroom || null,
-      passwordClassroom: datosAdicionales.passwordClassroom || null,
-      // Guardar la contraseña para que el admin pueda iniciar sesión como este usuario
-      passwordTemporal: password,
-      fechaCreacion: serverTimestamp(),
-      creadoPor: datosAdicionales.creadoPor || null,
-    };
-
-    // Emitir folio y código de verificación desde la creación: sin ellos las
-    // reglas de Firestore bloquean el acceso público a certificado/constancia
-    const folioCertificado = generarFolio(user.uid);
-    alumnoData.folioCertificado = folioCertificado;
-    alumnoData.codigoVerificacion = generarCodigoVerificacion(user.uid, folioCertificado);
-    alumnoData.fechaEmisionCertificado = serverTimestamp();
-
-    if (datosAdicionales.nivel) {
-      const nivelInicial = buildNivelEntry({
-        nombre: datosAdicionales.nivel,
-        estado: 'activo',
-        fechaInicio: fechaIngresoNivel
-      });
-      alumnoData.nivelActualId = nivelInicial.id;
-      alumnoData.niveles = [nivelInicial];
-    }
-
-    await setDoc(doc(db, 'alumnos', user.uid), alumnoData);
-
-    // 4. Inicializar materias para el alumno según su nivel
-    if (datosAdicionales.nivel) {
-      try {
-        const materias = getMateriasPorNivel(datosAdicionales.nivel);
-        const materiasCollection = collection(db, 'materias');
-        const promises = materias.map((nombreMateria) => {
-          return addDoc(materiasCollection, {
-            alumnoId: user.uid,
-            nombre: nombreMateria,
-            nivel: datosAdicionales.nivel,
-            fechaInicio: null,
-            fechaFin: null,
-            profesor: null,
-            aula: null,
-            horario: null,
-            estado: 'Pendiente',
-            fechaCreacion: serverTimestamp(),
-            fechaActualizacion: serverTimestamp()
-          });
-        });
-        await Promise.all(promises);
-      } catch (materiasError) {
-        console.warn('No se pudieron inicializar las materias:', materiasError);
-      }
-    }
-
-    // 5. La contraseña ya está guardada en Firestore en el campo passwordTemporal
-    // NO cerrar sesión automáticamente - el admin puede elegir si quiere iniciar sesión como el nuevo usuario
-    // Si el admin quiere volver a su sesión, puede hacerlo manualmente
-
-    return {
-      success: true,
-      uid: user.uid,
-      email: user.email,
-      message: 'Usuario creado exitosamente',
-      adminEmail: adminEmail, // Devolver el email del admin para referencia
-      password: password // Devolver la contraseña para uso inmediato
-    };
-  } catch (error) {
-    console.error('Error al crear usuario:', error);
-    // Si hay un error, intentar restaurar la sesión del admin si estaba logueado
-    if (adminUserBefore && auth.currentUser?.uid !== adminUserBefore.uid) {
-      try {
-        await signOut(auth);
-      } catch (signOutError) {
-        console.warn('Error al cerrar sesión después de error:', signOutError);
-      }
-    }
-    return {
-      success: false,
-      error: error.message,
-      code: error.code
-    };
-  }
+const perfiles = {
+  alumno: 'alumnos',
+  directivo: 'directivos',
+  catedratico: 'catedraticos',
+  grupos: 'grupos',
 };
 
-/**
- * Crea un nuevo administrador
- */
-export const crearUsuarioAdmin = async (datosAdmin) => {
-  try {
-    const { email, password, nombre } = datosAdmin;
+function prepararAlumno(batch, user, { nombre, email, ...datosAdicionales }) {
+  const fechaIngresoFirestore = datosAdicionales.fechaIngreso
+    ? new Date(datosAdicionales.fechaIngreso)
+    : serverTimestamp();
+  const fechaIngresoNivel = datosAdicionales.fechaIngreso
+    ? new Date(datosAdicionales.fechaIngreso)
+    : new Date();
 
-    // Crear usuario en Authentication
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    const user = userCredential.user;
+  // 3. Crear documento en Firestore en la colección 'alumnos'
+  const alumnoData = {
+    nombre: nombre || '',
+    email: email,
+    matricula: datosAdicionales.matricula || null,
+    emailContacto: datosAdicionales.emailContacto || null,
+    telefono: datosAdicionales.telefono || null,
+    nivel: datosAdicionales.nivel || null,
+    nivelActualId: null,
+    niveles: [],
+    fechaIngreso: fechaIngresoFirestore,
+    fechaEgresoEstimada: datosAdicionales.fechaEgresoEstimada ? new Date(datosAdicionales.fechaEgresoEstimada) : null,
+    estado: datosAdicionales.estado || 'Activo',
+    mailClassroom: datosAdicionales.mailClassroom || null,
+    fechaCreacion: serverTimestamp(),
+    creadoPor: auth.currentUser.uid,
+  };
 
-    // Actualizar perfil
-    if (nombre) {
-      await updateProfile(user, {
-        displayName: nombre
-      });
-    }
+  // Emitir folio y código de verificación desde la creación: sin ellos las
+  // reglas de Firestore bloquean el acceso público a certificado/constancia
+  const folioCertificado = generarFolio(user.uid);
+  alumnoData.folioCertificado = folioCertificado;
+  alumnoData.codigoVerificacion = generarCodigoVerificacion(user.uid, folioCertificado);
+  alumnoData.fechaEmisionCertificado = serverTimestamp();
 
-    // Crear documento en Firestore en la colección 'admins'
-    await setDoc(doc(db, 'admins', user.uid), {
-      nombre: nombre || '',
-      email: email,
-      rol: 'admin',
-      fechaCreacion: serverTimestamp(),
-      activo: true
+  if (datosAdicionales.nivel) {
+    const nivelInicial = buildNivelEntry({
+      nombre: datosAdicionales.nivel,
+      estado: 'activo',
+      fechaInicio: fechaIngresoNivel
     });
-
-    return {
-      success: true,
-      uid: user.uid,
-      email: user.email,
-      message: 'Administrador creado exitosamente'
-    };
-  } catch (error) {
-    console.error('Error al crear administrador:', error);
-    return {
-      success: false,
-      error: error.message,
-      code: error.code
-    };
+    alumnoData.nivelActualId = nivelInicial.id;
+    alumnoData.niveles = [nivelInicial];
   }
-};
 
-/**
- * Crea un nuevo directivo (solo lectura)
- */
-export const crearUsuarioDirectivo = async (datosDirectivo) => {
+  batch.set(doc(db, 'alumnos', user.uid), alumnoData);
+  if (!datosAdicionales.nivel) return;
+  for (const materia of getMateriasPorNivel(datosAdicionales.nivel)) {
+    batch.set(doc(collection(db, 'materias')), {
+      alumnoId: user.uid, nombre: materia, nivel: datosAdicionales.nivel,
+      fechaInicio: null, fechaFin: null, profesor: null, aula: null, horario: null,
+      estado: 'Pendiente', fechaCreacion: serverTimestamp(), fechaActualizacion: serverTimestamp(),
+    });
+  }
+}
+
+// La identidad temporal no sustituye la sesión del operador. Firestore conserva
+// el usuario administrador y valida el lote; no se persisten contraseñas.
+async function crearCuenta(rol, datos) {
+  const operador = auth.currentUser;
+  const denegado = { success: false, error: 'Se necesita una sesión de administrador activa.' };
+  if (!operador || !Object.hasOwn(perfiles, rol)) return denegado;
+  let app;
+  let creada = false;
   try {
-    const { email, password, nombre } = datosDirectivo;
-
-    // Crear usuario en Authentication
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    const user = userCredential.user;
-
-    // Actualizar perfil
-    if (nombre) {
-      await updateProfile(user, {
-        displayName: nombre
+    const perfil = await getDocFromServer(doc(db, 'admins', operador.uid));
+    if (!perfil.exists() || perfil.data().activo === false || auth.currentUser !== operador) return denegado;
+    app = initializeApp(auth.app.options, 'alta-' + crypto.randomUUID());
+    const temporal = initializeAuth(app, { persistence: inMemoryPersistence });
+    const email = datos.email.trim();
+    const nombre = datos.nombre?.trim() || '';
+    const { user } = await createUserWithEmailAndPassword(temporal, email, datos.password);
+    creada = true;
+    if (nombre) await updateProfile(user, { displayName: nombre });
+    if (auth.currentUser !== operador) throw new Error('Sesión cambiada');
+    const batch = writeBatch(db);
+    if (rol === 'alumno') {
+      prepararAlumno(batch, user, { ...datos, email, nombre });
+    } else {
+      batch.set(doc(db, perfiles[rol], user.uid), {
+        nombre, email, rol, activo: true, fechaCreacion: serverTimestamp(),
+        ...(rol === 'grupos' ? { alumnosAsignados: [] } : {}),
       });
     }
-
-    // Crear documento en Firestore en la colección 'directivos'
-    await setDoc(doc(db, 'directivos', user.uid), {
-      nombre: nombre || '',
-      email: email,
-      rol: 'directivo',
-      fechaCreacion: serverTimestamp(),
-      activo: true
-    });
-
-    return {
-      success: true,
-      uid: user.uid,
-      email: user.email,
-      message: 'Directivo creado exitosamente'
-    };
+    await batch.commit();
+    return { success: true, uid: user.uid };
   } catch (error) {
-    console.error('Error al crear directivo:', error);
-    return {
-      success: false,
-      error: error.message,
-      code: error.code
-    };
-  }
-};
-
-/**
- * Crea un nuevo catedrático (solo lectura sin acceso a pagos)
- */
-export const crearUsuarioCatedratico = async (datosCatedratico) => {
-  try {
-    const { email, password, nombre } = datosCatedratico;
-
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    const user = userCredential.user;
-
-    if (nombre) {
-      await updateProfile(user, {
-        displayName: nombre
-      });
+    if (creada) {
+      // Auth y Firestore no comparten transacción. No repetir un alta incierta.
+      return { success: false, error: 'La cuenta existe, pero no se confirmó el perfil. Revisa el alta antes de volver a intentarlo.' };
     }
-
-    await setDoc(doc(db, 'catedraticos', user.uid), {
-      nombre: nombre || '',
-      email,
-      rol: 'catedratico',
-      fechaCreacion: serverTimestamp(),
-      activo: true
-    });
-
-    return {
-      success: true,
-      uid: user.uid,
-      email: user.email,
-      message: 'Catedrático creado exitosamente'
-    };
-  } catch (error) {
-    console.error('Error al crear catedrático:', error);
-    return {
-      success: false,
-      error: error.message,
-      code: error.code
-    };
+    const mensaje = {
+      'auth/email-already-in-use': 'Ya existe una cuenta con ese correo. Revisa la ficha antes de continuar.',
+      'auth/invalid-email': 'Revisa el formato del correo.',
+      'auth/weak-password': 'Usa una contraseña más larga.',
+      'auth/network-request-failed': 'No pudimos confirmar el alta. Revisa tu conexión y comprueba si ya existe la cuenta.',
+    }[error.code];
+    return { success: false, error: mensaje || 'No se pudo confirmar el alta. Verifica el estado de la cuenta.' };
+  } finally {
+    if (app) await deleteApp(app);
   }
-};
+}
 
-/**
- * Crea un nuevo usuario de grupos
- * Los usuarios de grupos pueden ver solo los alumnos que les asigne el administrador
- */
-export const crearUsuarioGrupos = async (datosGrupos) => {
-  try {
-    const { email, password, nombre } = datosGrupos;
-
-    // Crear usuario en Authentication
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    const user = userCredential.user;
-
-    // Actualizar perfil
-    if (nombre) {
-      await updateProfile(user, {
-        displayName: nombre
-      });
-    }
-
-    // Crear documento en Firestore en la colección 'grupos'
-    // alumnosAsignados es un array vacío inicialmente, el admin lo llenará después
-    await setDoc(doc(db, 'grupos', user.uid), {
-      nombre: nombre || '',
-      email: email,
-      rol: 'grupos',
-      alumnosAsignados: [], // Array de IDs de alumnos que puede ver
-      fechaCreacion: serverTimestamp(),
-      activo: true
-    });
-
-    return {
-      success: true,
-      uid: user.uid,
-      email: user.email,
-      message: 'Usuario de grupos creado exitosamente'
-    };
-  } catch (error) {
-    console.error('Error al crear usuario de grupos:', error);
-    return {
-      success: false,
-      error: error.message,
-      code: error.code
-    };
-  }
-};
-
+export const crearUsuarioAlumno = datos => crearCuenta('alumno', datos);
+export const crearUsuarioDirectivo = datos => crearCuenta('directivo', datos);
+export const crearUsuarioCatedratico = datos => crearCuenta('catedratico', datos);
+export const crearUsuarioGrupos = datos => crearCuenta('grupos', datos);

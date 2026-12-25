@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { crearUsuarioAlumno, crearUsuarioAdmin, crearUsuarioDirectivo, crearUsuarioGrupos, crearUsuarioCatedratico } from '../../services/adminService';
+import { crearUsuarioAlumno, crearUsuarioDirectivo, crearUsuarioGrupos, crearUsuarioCatedratico } from '../../services/adminService';
 import { UserPlusIcon, ArrowLeftIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import useCanEdit from '../../hooks/useCanEdit';
 import { obtenerNiveles } from '../../services/nivelesService';
@@ -19,6 +19,7 @@ const CrearUsuario = ({ previewMode = false }) => {
   }, [canEdit, navigate, previewMode]);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
+  const [createdId, setCreatedId] = useState(null);
   const [niveles, setNiveles] = useState([]);
   const [loadingNiveles, setLoadingNiveles] = useState(true);
   const [formData, setFormData] = useState({
@@ -35,7 +36,6 @@ const CrearUsuario = ({ previewMode = false }) => {
     fechaEgresoEstimada: '',
     estado: 'Activo',
     mailClassroom: '',
-    passwordClassroom: '',
   });
 
   // Cargar niveles desde Firestore
@@ -108,6 +108,7 @@ const CrearUsuario = ({ previewMode = false }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading || (!canEdit && !previewMode)) return;
     setError('');
     setSuccess(false);
     setLoading(true);
@@ -148,14 +149,7 @@ const CrearUsuario = ({ previewMode = false }) => {
           fechaEgresoEstimada: formData.fechaEgresoEstimada,
           estado: formData.estado,
           mailClassroom: formData.mailClassroom,
-          passwordClassroom: formData.passwordClassroom,
           creadoPor: currentUser?.uid,
-        });
-      } else if (formData.rol === 'admin') {
-        resultado = await crearUsuarioAdmin({
-          nombre: formData.nombreCompleto,
-          email: formData.email,
-          password: formData.password,
         });
       } else if (formData.rol === 'directivo') {
         resultado = await crearUsuarioDirectivo({
@@ -179,16 +173,13 @@ const CrearUsuario = ({ previewMode = false }) => {
 
       if (resultado?.success) {
         setSuccess(true);
-        // Guardar información del usuario creado
-        if (resultado.uid && resultado.email) {
-          sessionStorage.setItem('lastCreatedUserId', resultado.uid);
-          sessionStorage.setItem('lastCreatedUserEmail', resultado.email);
-        }
+        setCreatedId(resultado.uid);
+        setFormData(prev => ({ ...prev, password: '', confirmPassword: '' }));
       } else {
         setError(resultado?.error || 'Error al crear el usuario');
       }
-    } catch (error) {
-      setError(error.message || 'Error al crear el usuario');
+    } catch {
+      setError('No se pudo confirmar el alta. Revisa el estado de la cuenta.');
     } finally {
       setLoading(false);
     }
@@ -200,19 +191,19 @@ const CrearUsuario = ({ previewMode = false }) => {
         <div className="admin-form-surface border-green/30 bg-green/5 p-8 text-center">
           <UserPlusIcon className="w-16 h-16 mx-auto mb-4" />
           <h2 className="text-2xl font-bold mb-2">¡Usuario creado exitosamente!</h2>
-          <p className="mb-4">El alumno ha sido registrado correctamente.</p>
+          <p className="mb-4">Tu sesión de administración sigue abierta.</p>
           <p className="mb-4 text-sm opacity-90">
             {formData.rol === 'alumno' 
-              ? 'El alumno ha sido registrado correctamente. Actualmente estás logueado como el nuevo usuario.'
+              ? 'El alumno puede entrar con su cuenta del portal.'
               : formData.rol === 'grupos'
               ? 'El usuario de grupos ha sido registrado correctamente. Puedes asignarle alumnos desde la gestión de grupos.'
               : `El ${formData.rol === 'admin' ? 'administrador' : formData.rol === 'directivo' ? 'directivo' : 'catedrático'} ha sido registrado correctamente.`
             }
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            {formData.rol === 'alumno' && (
+            {formData.rol === 'alumno' && createdId && (
               <Link
-                to={`/admin/alumno/${sessionStorage.getItem('lastCreatedUserId')}`}
+                to={`/admin/alumno/${createdId}`}
                 className="inline-block px-6 py-2 bg-white text-green rounded-lg hover:bg-gray-100 transition-colors"
               >
                 Ver Detalles del Alumno
@@ -277,7 +268,7 @@ const CrearUsuario = ({ previewMode = false }) => {
                 <option value="alumno">Alumno</option>
                 <option value="directivo">Directivo</option>
                 <option value="catedratico">Catedrático</option>
-                <option value="admin">Administrador</option>
+                <option value="admin" disabled>Administrador (solo desde la consola autorizada)</option>
                 <option value="grupos">Grupos</option>
               </select>
             </div>
@@ -478,41 +469,16 @@ const CrearUsuario = ({ previewMode = false }) => {
           </div>
         </section>
 
-        {/* Credenciales de Google Classroom - Solo para alumnos */}
         {formData.rol === 'alumno' && (
-          <section>
-            <h2 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-4">
-              Credenciales de Google Classroom
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Mail de Classroom
-                </label>
-                <input
-                  type="email"
-                  name="mailClassroom"
-                  value={formData.mailClassroom}
-                  onChange={handleChange}
-                  placeholder="ejemplo@classroom.com"
-                  className="w-full px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue focus:border-blue transition-all duration-200"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Contraseña de Classroom
-                </label>
-                <input
-                  type="password"
-                  name="passwordClassroom"
-                  value={formData.passwordClassroom}
-                  onChange={handleChange}
-                  placeholder="Contraseña de Classroom"
-                  className="w-full px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue focus:border-blue transition-all duration-200"
-                />
-              </div>
-            </div>
-          </section>
+          <div className="space-y-2">
+            <label htmlFor="mailClassroom" className="block text-sm font-semibold">
+              Correo de Google Classroom (opcional)
+            </label>
+            <input id="mailClassroom" type="email" name="mailClassroom"
+              value={formData.mailClassroom} onChange={handleChange}
+              className="apple-input" autoComplete="off" />
+            <p className="text-sm">No registres contraseñas de Classroom en el expediente.</p>
+          </div>
         )}
 
         {/* Botones */}
